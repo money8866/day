@@ -8,7 +8,7 @@
 
 分组维度：
   1) 总体
-  2) 类型A（T0_PULLBACK_HOLD）/ 类型B（T0_REBREAK）
+  2) 信号类型：T0_Breakout（突破买点，原类型A/B 合并）/ T0_Pullback（突破后回踩再入，类型C）
   3) 市场环境（BULL / RECOVERY / RANGE / BEAR）—— 类型A 在 BEAR 下被质量门阻断
   4) 执行状态（w7_status）
 
@@ -31,8 +31,10 @@ REPORT_DIR = os.path.join(SOLO, "report_daily")
 STRATEGY_ID = "w7_ab_hvt"
 INDEX_CODE = "000001.SH"
 HORIZONS = (1, 3, 5, 10, 20)
-TYPE_CN = {"T0_PULLBACK_HOLD": "类型A-回踩后突破T0最高价",
-           "T0_REBREAK": "类型B-放量突破T0最高价"}
+TYPE_CN = {"T0_Breakout": "T0_Breakout-突破买点(类型A/B)",
+           "T0_Pullback": "T0_Pullback-突破后回踩再入(类型C)",
+           "T0_PULLBACK_HOLD": "类型A-回踩后突破T0最高价(旧信号名)",
+           "T0_REBREAK": "类型B-放量突破T0最高价(旧信号名)"}
 
 
 def load_rows():
@@ -179,8 +181,8 @@ def build_report(rows, idx, min_n):
     L.append("")
     L.append("| 类型 | 说明 |")
     L.append("| -- | -- |")
-    L.append("| T0_PULLBACK_HOLD | 类型A-回踩后收盘突破T0最高价×1.01，且当日量≥1.2×20日均量 |")
-    L.append("| T0_REBREAK | 类型B-回踩后放量收盘突破T0最高价×1.01 |")
+    L.append("| T0_Breakout | 收盘突破 T0 最高价×1.01（类型A 放量≥1.2×／类型B 放量≥2.2×20日均量）；20261129 起统一信号名 |")
+    L.append("| T0_Pullback | 突破后高质量回踩再入：回踩段缩量≤0.8×突破日量、低点守 T0最高×0.995、今日收复突破收盘（与 hvt_bull PULLBACK_RE 同算法） |")
     L.append("")
     for h in (3, 10):
         blocks = group_stats(rows, idx, lambda r: r["signal"], "类型", h)

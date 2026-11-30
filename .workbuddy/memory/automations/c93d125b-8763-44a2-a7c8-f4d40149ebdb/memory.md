@@ -192,3 +192,14 @@
 - PDF 转换必须用 PowerShell 工具（Bash 沙箱内 Edge 子进程被回收）
 - 「一句话信号」与「高量滞涨」口径来自 theme3_heat_score.py 的 advice/risks 生成逻辑（滞涨判定：5日均额>200亿 且 中位5日<0），可从 JSON 的 advice 字段或 HTML 提取，与报告保持一致
 - SendMessage 只用 file_refs 传附件，不要混用 attachments；禁止 body_markdown 字段；无人值守用 skip_confirmation=true
+
+## 2026-11-30 第19次执行：成功
+- 触发时先做幂等检查：无当日 theme3 产物，sent 邮件当日仅有盘后复盘/全球晨报（主题不同），正常全流程执行
+- 步骤1 成分股：成功（16m51s，与 11-24~11-27 同偏慢，单只拉取模式；74 主题 5644 条 / 2826 只股票，K线指标 2770 / 市值 2810，数据正常）
+- 步骤2 热度报告：成功，输出 theme3_heat_20261130.{html,json,csv}
+- 步骤3 PDF：成功（PowerShell html2pdf.ps1，2,558,752 字节 ≈ 2.56MB）
+- 步骤4 邮件：已发 stock1975@qq.com，主题「【主题热度日报】20261130」，附 PDF+CSV（file_refs、skip_confirmation=true、body_format=HTML）；ListMessages(sent) 核验 msg_CsiAiXYGtPzKFEdIEXCh7TF8Pu_X14NJOal07TApKaT8wA has_attachments=true
+- 当日市场：涨停记录 740 条，最高 4 板（高速铜连接），主题成分总成交 11701 亿；一级目录 高潮5/主升7/发酵1/蓄势1，子主题 10 个高潮且 Top10 全部高潮
+- Top 子主题：AI算力芯片 90.4 / 先进封装 89.8 / 功率半导体 89.0 / 晶圆代工与IDM 88.2（60涨停）/ 芯片设计 87.2；Top10 十席全部来自半导体与 AI 算力链
+- 风险提示转向情绪端：高量滞涨几乎消失（仅银行 447亿/-0.65%，14 目录无一触发），但 12/14 目录处高潮/主升、宽度 91%~100%、5日中位 +9%~+13%，涨停高度仅 2-4 板，强调只做龙头、一致加速兑现；资源 44.0（0涨停）、化工 46.2（4涨停）无承接
+- 无需重试/失败通知。

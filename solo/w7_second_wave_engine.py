@@ -25,7 +25,7 @@ MAIN_EVENT_PCT = 99.0  # 主事件门槛：量能+成交额历史分位双≥P99
 MAX_EVENT_AGE = 60  # 近 60 天内出现过天量事件即入候选池
 WATCH_MIN_T120 = 60  # V4.3：WATCH 状态 T120 下限，低于此分值的低分兜底票不输出
 ANCHORS = {"中际旭创": ("300308.SZ", "20250508"), "华正新材": ("603186.SH", "20250812")}
-STATES = ["DOWNTREND", "BASE", "IMPULSE", "EXTREME_CHURN", "ABSORPTION", "DRYUP", "RE_EXPANSION", "BREAKOUT_CONFIRM", "SECOND_WAVE", "T0_CONFIRM", "BREAKOUT_RETEST", "MIDLINE_HOLD", "SHAKEOUT_HOLD", "RIGHT_BOTTOM", "SQUAT_SHRINK", "T0_PULLBACK_HOLD", "T0_REBREAK", "DISTRIBUTION", "FAILED"]
+STATES = ["DOWNTREND", "BASE", "IMPULSE", "EXTREME_CHURN", "ABSORPTION", "DRYUP", "RE_EXPANSION", "BREAKOUT_CONFIRM", "SECOND_WAVE", "T0_CONFIRM", "BREAKOUT_RETEST", "MIDLINE_HOLD", "SHAKEOUT_HOLD", "RIGHT_BOTTOM", "SQUAT_SHRINK", "T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK", "DISTRIBUTION", "FAILED"]
 # V5.1：当日买点五态（同步下游 stock_pick_db / tushare 均只取这几态，与报告「今日可操作榜」口径一致）
 # 20260914 新增 BREAKOUT_RETEST：放量突破后缩量回踩买点（移远通信：8/14 天量T0 → 8/31 放量突破 → 9/9 起缩量回踩）
 # 20260930 新增 MIDLINE_HOLD「W7-不破中位」：放量长阳（须创60日新高）后缩量回踩、收盘不破长阳半分位（中红医疗 9/23~9/24）
@@ -38,7 +38,11 @@ STATES = ["DOWNTREND", "BASE", "IMPULSE", "EXTREME_CHURN", "ABSORPTION", "DRYUP"
 #   类型B T0_REBREAK「回踩后放量突破 T0 最高价×1.01」→ 二波买点（突破当日即买）
 # 旧 5 形态（BREAKOUT_RETEST/MIDLINE_HOLD/SHAKEOUT_HOLD/RIGHT_BOTTOM/SQUAT_SHRINK）
 # 已从可操作集合中移除（判定函数保留在模块内供 hvt_bull 独立扫描与历史回测复用）。
-ACTION_BUY_STATES = ("T0_PULLBACK_HOLD", "T0_REBREAK")
+# 20261129 用户口径：落库信号名与内涵对齐——两类突破买点统一写 T0_Breakout，
+# 新增「突破后高质量回踩再入」T0_PULLBACK（与 hvt_bull 的 pb_verdict=GOOD / PULLBACK_RE 同算法）写 T0_Pullback。
+ACTION_BUY_STATES = ("T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK")
+SIGNAL_LABEL = {"T0_PULLBACK_HOLD": "T0_Breakout", "T0_REBREAK": "T0_Breakout",
+                "T0_PULLBACK": "T0_Pullback"}
 # 20261028 用户口径「只要写跟踪库，后面再统一复查」：
 # 新口径（类型A/类型B）信号落独立 strategy_id = w7_ab，与旧口径 w7_hvt 的 144 条历史彻底隔离。
 # 原因：旧口径的 BREAKOUT_RETEST / RIGHT_BOTTOM / MIDLINE_HOLD / SHAKEOUT_HOLD / SQUAT_SHRINK
@@ -372,7 +376,10 @@ W7_REGIME_BLOCK_TYPE_B = ("BEAR",)   # 阻断类型B（T0_REBREAK）的市场环
 #     故 RANGE 升级为「不产可操作信号」（仍写入报告「过滤观察」节留档，便于后续复查）。
 #   剔除 RANGE 后类型A n=2171：T+3 -0.21%、T+5 -0.12%、T+10 +0.32%（由负转正）。
 #   关闭本开关即恢复 20261028 口径（RANGE 仅在报告提示、不阻断）。
-W7_GATE_REGIME_RANGE = True
+#   20261128 用户口径：关闭 RANGE 阻断，震荡市照常产出信号（与 hvt_bull 无环境门对齐）。
+#   代价已知：全市场回测 RANGE 下类型A T+5/T+10 超额 -1.25%/-1.49%、三年全负；
+#   关闭后 RANGE 日信号须按「少量、短持有」对待，复查时需按环境单独归因。
+W7_GATE_REGIME_RANGE = False
 # 20261122 P2 事件级去重（全市场回测：2918 条类型A 信号 → 2089 个 (code,t0_date) 事件，1.40× 重复）：
 #   同一 (code, t0_date, state) 事件在连续回踩日内会被重复落库/推送，等于把同一笔交易重复计数。
 #   在落库与下游 JSON 层去重：窗口 W7_DEDUP_DAYS 个交易日内同键只保留评分最高一条。
@@ -394,6 +401,21 @@ W7_T0_A_BREAK_VOLR = 1.20  # 类型A 突破日量比下限（hvt TE「EXECUTION�
 #    全面优于基线（n=1610，胜率 55.7%、均值 +5.61%）。W7 两类信号此前无任何个股相对强度过滤。
 W7_GATE_RS20 = True
 W7_T0_MIN_RS20 = 70.0
+# 20261129 2026 全年标定（2083 条 Pullback / 347 条 Breakout）：RS20 对两类方向相反——
+#   T0_Pullback（回踩再入）：RS20<70 组 T+5 -0.93%、超额 -0.77%（n=54）；
+#     70~85 组 +1.84%/+1.97%（n=35）、85~95 组 +2.39%/+2.83% → 保留下限 70，不抬高。
+#   T0_Breakout（右侧突破）：RS20<70 组 T+10 -0.14%、超额 +0.78%；70~85 -1.36%、
+#     85~95 -4.69%、≥95 -4.05% → 高位 RS 说明突破前已透支，改为「RS20<70」上限。
+W7_T0_BREAK_RS20_MAX = 70.0
+# 20261129 换手过热剔除（仅 T0_Pullback）：20 日均换手率 >4% 直接否决。
+# 2026 标定（量比≥1.8 + 供给≥12，n=84）：叠加 to20<4 后 n=60，
+#   T+5 +1.94%（基线 +1.78%）、T+10 +2.82%（+1.35%）、T+10 超额 +3.67%（+2.02%），止损 47%（基线 51%）。
+# 该组 20 日换手 90 分位为 6.1%、最高 13%，to20>4 约剔除信号池换手最高的三成。
+W7_T0_PB_TO20_MAX = 4.0
+# 20261129 持有期统一 3~5 个交易日：T+3 起分批止盈、T+5 收盘强制了结
+# （2026 全年回测：T+3~T+5 为收益最稳区间，T+10 起显著衰减；写入跟踪库 time_stop_days=5）。
+W7_HOLD_TARGET_DAYS = 3
+W7_HOLD_MAX_DAYS = 5
 # ③ 失效位 ATR 缓冲 + 收盘确认（hvt stop=max(T0高×0.95, 买点−1.2×ATR)）：
 #    本引擎取 max(结构位×0.98, 现价−1.2×ATR14)（两者取较近者＝较紧止损），
 #    跟踪层写 stop_mode=close → 收盘跌破才记 STOP_HIT（原盘中插针即止损）。
@@ -406,6 +428,31 @@ W7_TRACK_STOP_CLOSE = True
 W7_GATE_HARD_VETO = True
 W7_VETO_SHADOW_CLOSE_POS = 0.50
 W7_VETO_SHADOW_VOLR = 2.0
+# 20261129 类型C「T0_Pullback-突破后高质量回踩再入」——与 hvt_bull 完全同算法
+# （hvt_bull/engine.py `_eval_pullback`：pb_verdict=GOOD；daily.py 决策点 PULLBACK/PULLBACK_RE）：
+#   突破日 b＝T0 之后首个「收盘 > T0最高×1.01」且随后 3 日内未连续 2 日收盘跌回 T0最高 下方；
+#   回踩段＝b+1..今日；
+#   GOOD ＝ 缩量（回踩段均量 ≤0.8×突破日量）
+#          且 最低价 ≥T0最高×0.995（守住突破位）
+#          且 今日收盘 ≥max(突破日收盘×0.98, T0最高)（收复突破收盘）。
+# 与类型A/B 的区别：A/B 是「今日突破」右侧追入，C 是「突破已完成、今日回踩确认」再入。
+W7_T0_PB_SHRINK = 0.80        # 回踩段均量 / 突破日量
+W7_T0_PB_KEEP = 0.995         # 回踩段最低 ≥ T0最高×0.995
+W7_T0_PB_RECLAIM_BREAK = 0.98 # 今日收盘 ≥ 突破日收盘×0.98
+W7_T0_PB_MAX_AGE = 40         # T0→今日 决策窗口上限（与 hvt t0+40 一致）
+# 20261129 用户口径「加质量门和市值门槛」：
+# ① 市值门槛回到 30 亿（总市值，对齐 hvt config min_market_cap；20261023 曾按用户口径去掉，现恢复）；
+# ② PRIMARY 质量门（对齐 hvt 第一梯队四要素）：供给吸收≥12/15、突破日放量 A/A+（≥1.5×20日均量）、
+#    基本面≥50（W7 以「非营收+净利双降」表达，已有硬否决）。RS20≥70 仍只作用于类型A/B。
+W7_MIN_TOTAL_MV = 300000.0    # 万元，即 30 亿（daily_basic_cache.total_mv 单位）
+W7_GATE_SUPPLY = True
+W7_MIN_SUPPLY_ABS = 12.0      # 供给吸收分下限（满分 15）
+W7_GATE_BREAK_VOL_GRADE = True
+W7_MIN_BREAK_VOLR_A = 1.5     # 突破类（T0_Breakout）突破日量比下限（hvt grade_volume：A=1.5×）
+# 20261129 2026 全年标定（3964 股池 / 298 条样本）：Pullback 量比门槛 1.8 处为陡峭分界——
+# ≥1.8 样本 102、T+5 +1.29%、T+10 +1.14%、超额 +1.62%、止损 42.2%；1.0~1.8 各段 T+10 全负；
+# 2.2 以上衰减（T+10 +0.12%）。突破类全年样本仅 24 条，1.8 后只剩 2 条，故保留 1.5。
+W7_MIN_BREAK_VOLR_PB = 1.8
 # 20261002 阈值标定（全市场总市值 ≥80 亿 2078 只，2026-09 全月）：命中 40 只 / 66 次，
 # 9/11 全市场 7 只、9/30 当日 3 只 → 属可人工复核规模；301080 全历史仅 7/29、9/11 两次（均事后成立）。
 # V5.2 质量过滤（20260917 加入三条；20260930 复检后只保留①，②③废止）。
@@ -514,6 +561,10 @@ def w7_priority(x):
         else:
             # 量能门槛已关闭 → 结构确认因子占位（恒命中）
             hits += 1
+    elif x.get("state") == "T0_PULLBACK":
+        # 类型C：量能因子＝收复日不缩量（当日量 ≥20日均量，收复突破收盘有承接）
+        if finite(x.get("volr"), 0.0) >= 1.0:
+            hits += 1
     elif x.get("state") == "T0_PULLBACK_HOLD":
         # 20261127 hvt 移植后类型A 亦是右侧突破买入 → 量能因子改为「突破日放量」
         if finite(x.get("volr"), 0.0) >= W7_T0_A_BREAK_VOLR:
@@ -564,12 +615,15 @@ def w7_fail_line(x):
     """各形态自身结构失效位（20261028 统一两类口径，20261127 hvt 移植加缓冲）：
       T0_PULLBACK_HOLD＝T0 开盘价（跌破＝本轮量能激活失效）；
       T0_REBREAK＝突破前回踩最低价（跌破＝突破失败）；
-      两类均优先用 stop_ref（max(结构位×0.98, 现价−1.2×ATR14)）；其余=MA20。
+      T0_PULLBACK＝T0 最高价（跌破＝突破位失守、回踩确认失效）；
+      三类均优先用 stop_ref（max(结构位×0.98, 现价−1.2×ATR14)）；其余=MA20。
     返回 (失效位价格, 名称)；位缺失时返回 (0.0, 名称)。"""
-    if x.get("state") in ("T0_PULLBACK_HOLD", "T0_REBREAK"):
+    if x.get("state") in ("T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK"):
         ref = finite(x.get("stop_ref"), 0.0)
         if ref > 0:
             return ref, "结构位×0.98/ATR"
+    if x.get("state") == "T0_PULLBACK" and finite(x.get("t0_high"), 0.0) > 0:
+        return finite(x["t0_high"]), "T0最高价"
     if x.get("state") == "T0_PULLBACK_HOLD" and finite(x.get("t0_open"), 0.0) > 0:
         return finite(x["t0_open"]), "T0开盘价"
     if x.get("state") == "T0_REBREAK" and finite(x.get("pull_low"), 0.0) > 0:
@@ -607,6 +661,9 @@ def w7_exec_status(x):
         return "INVALID", fail_line, fail_name
     if x.get("state") == "T0_PULLBACK_HOLD":
         # 类型A（20261127 起为右侧突破买点）：探测器已保证收盘≥T0最高×1.01 且放量，当日即执行
+        return "EXECUTION", fail_line, fail_name
+    if x.get("state") == "T0_PULLBACK":
+        # 类型C（20261129）：探测器已保证今日收盘收复突破收盘且守住 T0 最高，回踩确认日即执行
         return "EXECUTION", fail_line, fail_name
     if x.get("state") == "T0_REBREAK" and not W7_GATE_B_BREAK_VOLR:
         # 20261028 用户口径「T0 后不对量能进行约束」：类型B 突破日的放量确认门槛已取消，
@@ -851,7 +908,10 @@ class CacheReader:
             df["circ_mv"] = df.get("total_mv", np.nan)
         df = df[df.ts_code.str.endswith((".SZ", ".SH"), na=False)]
         df = df[~df.ts_code.str.startswith(("8", "43", "83", "87", "92"), na=False)]
-        # 20261023：市值阀门已按用户口径去掉，不再按流通市值过滤
+        # 20261023：市值阀门曾按用户口径去掉；20261129 用户口径「加市值门槛」恢复，
+        # 与 hvt config.min_market_cap=30亿 对齐（total_mv 单位万元）。
+        if W7_MIN_TOTAL_MV > 0 and "total_mv" in df:
+            df = df[df["total_mv"].fillna(0) >= W7_MIN_TOTAL_MV]
         if "name" not in df:
             df["name"] = np.nan
         if "industry" not in df:
@@ -1479,6 +1539,96 @@ def t0_rebreak(df, event_idx, end):
     }
 
 
+def t0_pullback(df, event_idx, end):
+    """类型C「T0_Pullback-突破后高质量回踩再入」买点识别（20261129 用户口径）。
+
+    与 hvt_bull 完全同算法（hvt_bull/engine.py `_eval_pullback`，pb_verdict=GOOD）：
+      突破日 b：T0 之后首个「收盘 > T0最高×1.01」且随后 3 日内未出现连续 2 日收盘
+                跌回 T0最高 下方（持有检验，失败则跳过该次突破继续找）；
+      回踩段＝b+1..今日（含今日）；
+      GOOD ＝ 缩量（回踩段均量 ≤W7_T0_PB_SHRINK×突破日量）
+             且 回踩段最低价 ≥T0最高×W7_T0_PB_KEEP
+             且 今日收盘 ≥max(突破日收盘×W7_T0_PB_RECLAIM_BREAK, T0最高)。
+    满足即今日为有效买点（回踩确认日收盘买、次日执行），失效位＝T0最高×0.98 与 现价−1.2ATR 取较近者。
+    """
+    if event_idx is None or end - event_idx < 3 or end - event_idx > W7_T0_PB_MAX_AGE:
+        return False, None
+    lv = _t0_levels(df, event_idx)
+    t0_close, t0_vol, t0_high = lv["t0_close"], lv["t0_vol"], lv["t0_high"]
+    if t0_close <= 0 or t0_vol <= 0 or t0_high <= 0:
+        return False, None
+    # T0 须为放量激活日（与类型A/B 同前置）
+    vol20_pre = safe_mean(df.vol.iloc[max(0, event_idx - 20):event_idx])
+    if vol20_pre <= 0 or t0_vol < vol20_pre * 1.3:
+        return False, None
+    closes = df.close.to_numpy(dtype=float)
+    level = t0_high * (1 + W7_T0_HVT_BUY_EXT)
+    # 找 T0 之后、今日之前的首个确认突破日（今日若也是突破日，由类型A/B 负责，不归类型C）
+    b = -1
+    j = event_idx + 1
+    while j < end:
+        if np.isfinite(closes[j]) and closes[j] > level:
+            below = 0
+            ok = True
+            for k in range(j + 1, min(end + 1, j + 4)):
+                if np.isfinite(closes[k]) and closes[k] < t0_high:
+                    below += 1
+                    if below >= 2:
+                        ok = False
+                        break
+                else:
+                    below = 0
+            if ok:
+                b = j
+                break
+            j += 3
+        else:
+            j += 1
+    if b < 0 or end - b < 1:
+        return False, None
+    b_close = float(closes[b])
+    b_vol = finite(df.vol.iloc[b], 0.0)
+    if b_close <= 0 or b_vol <= 0:
+        return False, None
+    seg = df.iloc[b + 1:end + 1]
+    if seg.empty:
+        return False, None
+    seg_vol = seg.vol.to_numpy(dtype=float)
+    seg_low = seg.low.to_numpy(dtype=float)
+    if not np.isfinite(seg_vol).any() or not np.isfinite(seg_low).any():
+        return False, None
+    v_ratio = float(np.nanmean(seg_vol) / b_vol)
+    min_low = float(np.nanmin(seg_low))
+    latest = df.iloc[end]
+    c = finite(latest.close, 0.0)
+    if c <= 0:
+        return False, None
+    # GOOD 三条件（hvt 口径逐条对齐）
+    if v_ratio > W7_T0_PB_SHRINK:
+        return False, None
+    if min_low < t0_high * W7_T0_PB_KEEP:
+        return False, None
+    if c < b_close * W7_T0_PB_RECLAIM_BREAK or c < t0_high:
+        return False, None
+    low_rel = int(np.nanargmin(seg_low))
+    return True, {
+        "t0_open": lv["t0_open"], "t0_close": t0_close, "t0_high": t0_high,
+        "t0_date": lv["t0_date"], "t0_vol": t0_vol, "t0_pct": lv["t0_pct"],
+        "pull_low": min_low,
+        "pull_low_date": str(seg.iloc[low_rel].trade_date),
+        "pull_bars": len(seg),
+        "pull_vol_ratio": v_ratio,
+        "breakout_date": str(df.iloc[b].trade_date),
+        "breakout_close": b_close,
+        "breakout_volr": b_vol / safe_mean(df.vol.iloc[max(0, b - 20):b])
+        if safe_mean(df.vol.iloc[max(0, b - 20):b]) > 0 else 0.0,
+        "break_volr": finite(latest.vol) / safe_mean(df.vol.iloc[max(0, end - 20):end])
+        if safe_mean(df.vol.iloc[max(0, end - 20):end]) > 0 else 0.0,
+        "buy_break": False,
+        "stall": "突破后回踩",
+    }
+
+
 def midline_hold(df, end):
     """「W7-不破中位」买点识别（返回 (成立, 放量长阳日 index or -1)）。
 
@@ -1795,6 +1945,50 @@ def big_bar_alt(df, event_idx, end):
     return bool((fin >= BIG_BAR_PCT).any()) and bool((fin <= -BIG_BAR_PCT).any())
 
 
+def supply_absorption(df, event_idx, end, breakout_done):
+    """hvt V3§六⑥「供给吸收」分（0~15）移植——20261129 用户口径「加质量门」。
+
+    口径（hvt_bull/engine.py `_expansion_subscores` r6）：
+      base 4；
+      锁筹 +5：T0 后 5 日均量 ≤0.60×T0 量、该段最低 ≥T0收盘×0.93、第 5 日收盘 ≥T0收盘×0.95；
+      强锁筹 +3：5 日均量 ≤0.50×T0 量、第 5 日收盘 ≥T0收盘×0.97；
+      T0 后最大回撤（按收盘）≤4% +3、≤8% +1.5；
+      已出现二次突破 +2。
+    hvt 第一梯队要求 ≥12/15。数据不足时按 0 分处理（不冒充合格）。
+    """
+    if event_idx is None or end < event_idx + 3:
+        return 0.0
+    close = df.close.to_numpy(dtype=float)
+    low = df.low.to_numpy(dtype=float)
+    vol = df.vol.to_numpy(dtype=float)
+    t0_close = float(close[event_idx])
+    t0_vol = float(vol[event_idx])
+    if not (np.isfinite(t0_close) and np.isfinite(t0_vol)) or t0_close <= 0 or t0_vol <= 0:
+        return 0.0
+    w_end = min(end, event_idx + 6)
+    r = 4.0
+    if w_end >= event_idx + 4:
+        v5w = np.nanmean(vol[event_idx + 1:w_end])
+        ratio = float(v5w / t0_vol) if np.isfinite(v5w) else 1.0
+        lows_w = low[event_idx + 1:w_end]
+        min_low = float(np.nanmin(lows_w)) if len(lows_w) else t0_close
+        last_close = float(close[w_end - 1])
+        if ratio <= 0.60 and min_low >= t0_close * 0.93 and last_close >= t0_close * 0.95:
+            r += 5.0
+        if ratio <= 0.50 and last_close >= t0_close * 0.97:
+            r += 3.0
+    post = close[event_idx + 1:min(end + 1, event_idx + 31)]
+    if len(post) and np.isfinite(post).any():
+        dd = (t0_close - float(np.nanmin(post))) / t0_close * 100.0
+        if dd <= 4.0:
+            r += 3.0
+        elif dd <= 8.0:
+            r += 1.5
+    if breakout_done:
+        r += 2.0
+    return round(min(15.0, max(0.0, r)), 1)
+
+
 def state_and_features(df, event_idx, event_percentile, end=None):
     end = len(df) - 1 if end is None else min(end, len(df) - 1)
     base = behavior_features(df, event_idx, event_percentile, end=end)
@@ -1881,16 +2075,22 @@ def state_and_features(df, event_idx, event_percentile, end=None):
     # 但不再进入 W7 主链的状态判定——避免同一标的被重复归入多个低吸形态。
     t0_ph, t0_ph_info = (False, None)
     t0_rb, t0_rb_info = (False, None)
+    t0_pb, t0_pb_info = (False, None)
     if not persistent_sell_block:
         t0_rb, t0_rb_info = t0_rebreak(df, event_idx, end)
         if not t0_rb:
             t0_ph, t0_ph_info = t0_pullback_hold(df, event_idx, end)
+        if not t0_rb and not t0_ph:
+            # 类型C：今日不是突破日，而是「突破后高质量回踩」确认日（hvt pb_verdict=GOOD）
+            t0_pb, t0_pb_info = t0_pullback(df, event_idx, end)
     if t0_rb_info:
         base.update(t0_rb_info)
     if t0_ph_info:
         base.update(t0_ph_info)
+    if t0_pb_info:
+        base.update(t0_pb_info)
     base["breakout_now"] = breakout_now
-    if len(post) < 5 and not t0_hold and not t0_ph and not t0_rb:
+    if len(post) < 5 and not t0_hold and not t0_ph and not t0_rb and not t0_pb:
         # V4.2 放宽：事件太新不判死，仅持续放量抛压标记观察；其余等待验证期
         # 标签沿用 persistent_sell（新口径下为纯价格结构标注）；是否阻断形态由 persistent_sell_block 决定
         state = "FAILED" if persistent_sell else "EXTREME_CHURN"
@@ -1900,6 +2100,10 @@ def state_and_features(df, event_idx, event_percentile, end=None):
     elif t0_ph:
         # 20261028 类型A「回踩后收盘突破 T0 最高价×1.01 + 放量」：突破当日即买点（20261127 hvt 移植）
         state = "T0_PULLBACK_HOLD"
+    elif t0_pb:
+        # 20261129 类型C「突破后高质量回踩再入」：今日回踩确认（缩量+守住突破位+收复突破收盘），
+        # 与 hvt_bull 的 pb_verdict=GOOD / PULLBACK_RE 同算法；落库信号名 T0_Pullback。
+        state = "T0_PULLBACK"
     elif breakout and len(post) >= 5 and (pp_ok or reexp) and base["lock"] >= 70 and alt_ok:
         state = "SECOND_WAVE"
     elif (breakout or reexp) and alt_ok:
@@ -1930,6 +2134,11 @@ def state_and_features(df, event_idx, event_percentile, end=None):
         _th = finite(_info.get("t0_high"), 0.0)
         if _th > 0:
             pressure = round(_th * (1 + W7_T0_HVT_BUY_EXT), 3)
+    elif state == "T0_PULLBACK":
+        # 20261129 类型C：突破已完成、今日回踩确认；触发价＝T0 最高价（收复即买）
+        _th = finite((t0_pb_info or {}).get("t0_high"), 0.0)
+        if _th > 0:
+            pressure = round(_th, 3)
     return base, state, pp, pp_ok, reexp, breakout, major_risk, drawdown, pressure
 
 
@@ -2247,10 +2456,11 @@ def rank_score_v5(score, lc, dist_risk, drawdown):
 
 def hvt_type(state, lc, dist_risk):
     """V5 生命周期类型：DISTRIBUTION（派发）/ CORE（低位）/ MID（中段）/ EXT（高位延续）"""
-    if state == "T0_PULLBACK_HOLD":
+    if state in ("T0_PULLBACK_HOLD", "T0_PULLBACK"):
         # 20261028 类型A 缩量回踩止跌低吸：T0 锚定但买点位于回踩低位，
         # dist_risk（天量后量价派发）在本形态上系统性偏高（回踩期缩量反而被计为派发），
         # 故改按生命周期涨幅定档（同旧 RIGHT_BOTTOM / SHAKEOUT_HOLD 的处理）。
+        # 20261129 类型C（突破后回踩再入）同属「买点在回踩日」，同一处理。
         if lc["extension"] < 0.80:
             return "CORE"
         if lc["extension"] < 1.50:
@@ -2536,6 +2746,12 @@ def analyze(code, name, industry, df, anchors, reader=None, mkt=None, sector_str
     _s20 = finite(latest_bar.close, 0.0) / _c20 - 1 if _c20 > 0 else 0.0
     _mr20 = mkt.ret(_dates[last - 20], _dates[last]) if (mkt is not None and last >= 20) else 0.0
     rs20 = clip(50 + (_s20 - _mr20) * 250)
+    # 20 日均换手率（换手过热剔除用）；CacheReader 已从 daily_basic_cache 并入该列
+    to20 = 0.0
+    if "turnover_rate" in df.columns:
+        _tv = pd.to_numeric(df.turnover_rate.iloc[max(0, last - 19):last + 1], errors="coerce")
+        _tv = _tv[np.isfinite(_tv)]
+        to20 = float(_tv.mean()) if len(_tv) else 0.0
     _trs = []
     for _i in range(max(1, last - 13), last + 1):
         _hi = finite(df.iloc[_i].high, 0.0)
@@ -2557,16 +2773,16 @@ def analyze(code, name, industry, df, anchors, reader=None, mkt=None, sector_str
     legacy_watch = ((tp == "DISTRIBUTION")
                     or (state not in ACTION_BUY_STATES and fallback == "WATCH")
                     or (state in ACTION_BUY_STATES and score < 70.0))
-    if state in ("T0_PULLBACK_HOLD", "T0_REBREAK"):
+    if state in ("T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK"):
         # 20261028 统一两类信号：HVT-V3 分族（天量/锁筹/吸收/平台压缩）对「T0 锚定的回踩/突破」
         # 这类结构天然给低分（回踩期回撤会压低天量维度），故不套用「买点态 score<70」的低分剔除；
         # 但不能像旧 RIGHT_BOTTOM/SHAKEOUT 那样完全无条件豁免——那会让万凯新材这类
         # score=15.5 的票凭形态入选。改为「BaseScore ≥ W7_T0_MIN_BASE_SCORE」的硬底线，
-        # 底线之上仍由两类信号的十条/九条硬条件 + w7_quality_gate 共同把关。
+        # 底线之上仍由各类信号的硬条件 + w7_quality_gate 共同把关。
         legacy_watch = False
     if legacy_watch and base_score < WATCH_MIN_SCORE:
         return None
-    if state in ("T0_PULLBACK_HOLD", "T0_REBREAK") and base_score < W7_T0_MIN_BASE_SCORE:
+    if state in ("T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK") and base_score < W7_T0_MIN_BASE_SCORE:
         return None
     event_date = str(df.iloc[event_idx].trade_date)
     core = f"Ac{base['acceptance']:.0f}/CQ{base['cq']:.0f}/SIM{hvt:.0f}/回撤{drawdown * 100:.0f}%"
@@ -2583,6 +2799,12 @@ def analyze(code, name, industry, df, anchors, reader=None, mkt=None, sector_str
         reason = (f"类型B·放量突破T0最高（{base.get('t0_date', '')}量能激活日高{finite(base.get('t0_high'), 0):.2f}，"
                   f"回踩至{base.get('pull_low', 0):.2f}不破开{base.get('t0_open', 0):.2f}后收盘突破T0最高×"
                   f"{1 + W7_T0_HVT_BUY_EXT:.2f}，突破量比{base.get('break_volr', 0):.2f}×20日均量）："
+                  f"{core}；{ext_txt}；ENTRY={entry:.0f}")
+    elif state == "T0_PULLBACK":
+        reason = (f"类型C·突破后回踩再入（{base.get('t0_date', '')}量能激活日高{finite(base.get('t0_high'), 0):.2f}，"
+                  f"{base.get('breakout_date', '')}收盘突破，回踩至{base.get('pull_low', 0):.2f}守住T0最高，"
+                  f"今日收复突破收盘{finite(base.get('breakout_close'), 0):.2f}；"
+                  f"回踩量{base.get('pull_vol_ratio', 0):.2f}×突破日量）："
                   f"{core}；{ext_txt}；ENTRY={entry:.0f}")
     elif state == "T0_CONFIRM":
         reason = (f"T0天量确认买点（{event_date}锚，重夺T0收盘站稳≥2日，收盘未破"
@@ -2612,8 +2834,11 @@ def analyze(code, name, industry, df, anchors, reader=None, mkt=None, sector_str
     pull_low = finite(base.get("pull_low"), 0.0) or None    # 类型B 防线（回踩低点）
     # 20261127 hvt 移植：失效位缓冲 = max(结构位×0.98, 现价−1.2×ATR14)，跟踪按收盘跌破判定
     stop_ref = None
-    if state in ("T0_PULLBACK_HOLD", "T0_REBREAK"):
-        _raw = t0_open if state == "T0_PULLBACK_HOLD" else (pull_low or t0_open)
+    if state in ("T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK"):
+        # 类型C 的防守位＝T0 最高价（hvt：跌破突破位＝回踩确认失效）
+        _raw = (t0_open if state == "T0_PULLBACK_HOLD"
+                else (finite(base.get("t0_high"), 0.0) if state == "T0_PULLBACK"
+                      else (pull_low or t0_open)))
         _cls = finite(latest_bar.close, 0.0)
         if _raw and _raw > 0:
             _cands = [_raw * W7_T0_STOP_FLOOR]
@@ -2630,6 +2855,11 @@ def analyze(code, name, industry, df, anchors, reader=None, mkt=None, sector_str
         _hit = df.index[df["trade_date"].astype(str) == t0_date_txt]
         if len(_hit):
             t0_age = int(last - int(_hit[-1]))
+    # 20261129 质量门：hvt 供给吸收分（三类可操作信号统一计算，供 quality_gate ⑨ 使用）
+    supply_abs = 0.0
+    if state in ACTION_BUY_STATES:
+        _bo = bool(base.get("buy_break") or state == "T0_PULLBACK")
+        supply_abs = supply_absorption(df, event_idx, len(df) - 1, _bo)
     return {"code": code, "name": name, "industry": industry or "未覆盖", "state": state,
             "close": finite(latest_bar.close, 0.0), "pressure": pressure,
             "ma20": finite(latest_bar.ma_bfq_20, 0.0), "volr": volr, "shake_vr20": shake_vr20,
@@ -2645,8 +2875,10 @@ def analyze(code, name, industry, df, anchors, reader=None, mkt=None, sector_str
             "t0_open": t0_open, "t0_close": t0_close, "pull_low": pull_low,
             "t0_high": finite(base.get("t0_high"), 0.0) or None,
             # 20261127 hvt 移植：RS20 / ATR14 / 收盘位置 / 失效位缓冲 / 基本面增速
-            "rs20": round(rs20, 1), "atr14": round(atr14, 3), "close_pos": round(close_pos, 1),
+            "rs20": round(rs20, 1), "to20": round(to20, 2), "atr14": round(atr14, 3), "close_pos": round(close_pos, 1),
             "stop_ref": stop_ref, "has_fina": has_fina,
+            "supply_abs": supply_abs,
+            "breakout_volr": finite(base.get("breakout_volr"), 0.0),
             "fina_np_yoy": fina_np_yoy, "fina_or_yoy": fina_or_yoy,
             "t0_date": base.get("t0_date") or "",
             "t0_vol": finite(base.get("t0_vol"), 0.0),
@@ -2704,11 +2936,23 @@ def w7_quality_gate(x):
         return False, (f"当日成交额{amt / 10:.0f}万元 < {W7_T0_MIN_AMOUNT / 10:.0f}万元"
                        f"（流动性不足，实盘难成交）")
     # ⑦ 相对强度门（hvt PRIMARY 三要素之一 RS20≥70）
-    if W7_GATE_RS20 and x.get("state") in ACTION_BUY_STATES:
-        _rs = finite(x.get("rs20"), -1.0)
-        if _rs < W7_T0_MIN_RS20:
-            return False, (f"相对强度RS20={_rs:.0f}<{W7_T0_MIN_RS20:.0f}"
-                           f"（hvt PRIMARY 三要素之一；n=724 T+20 胜率 56.6%/均值 +7.14%），不产可操作买点")
+    #    20261129：类型C（T0_Pullback）与 hvt PULLBACK_RE 对齐——hvt 把 RS20 作为打分因子
+    #    而非硬门（11/27 青岛银行 rs20=59.5 仍入 BUY 池），故 C 不受此硬门约束，只影响排序分。
+    if W7_GATE_RS20:
+        _rs = finite(x.get("rs20"), -50.0)
+        if x.get("state") == "T0_PULLBACK":
+            # 回踩再入：保留下限（<70 组 2026 全年 T+5 -0.93%）
+            if _rs < W7_T0_MIN_RS20:
+                return False, (f"T0_Pullback 相对强度RS20={_rs:.1f}<{W7_T0_MIN_RS20:.0f}"
+                               f"（回踩再入需中期强势；2026 标定 <70 组 T+5 -0.93%），不产可操作买点")
+            _to = finite(x.get("to20"), 0.0)
+            if _to > W7_T0_PB_TO20_MAX:
+                return False, (f"T0_Pullback 20日均换手={_to:.1f}%>{W7_T0_PB_TO20_MAX:g}%"
+                               f"（换手过热；2026 标定 to20>4 组 T+10 由 +2.8% 衰减至 +1.4%），不产可操作买点")
+        elif x.get("state") in ("T0_PULLBACK_HOLD", "T0_REBREAK") and _rs >= W7_T0_BREAK_RS20_MAX:
+            # 右侧突破：高 RS 已透支（≥85 组 T+10 超额 -3.2% ~ -3.9%），改为上限
+            return False, (f"T0_Breakout 相对强度RS20={_rs:.1f}≥{W7_T0_BREAK_RS20_MAX:.0f}"
+                           f"（突破前涨幅已透支；2026 标定 ≥85 组 T+10 超额 -3.2%~-3.9%），不产可操作买点")
     # ⑧ 硬否决（hvt hard_veto 移植）
     if W7_GATE_HARD_VETO:
         _cp = finite(x.get("close_pos"), 100.0)
@@ -2726,21 +2970,39 @@ def w7_quality_gate(x):
                        "胜率 41.2%、失效位触达 72.6%，T+5/T+10 三年全负），"
                        "本日不产可操作买点，仅保留观察")
     if (_regime in W7_REGIME_BLOCK_TYPE_A
-            and x.get("state") == "T0_PULLBACK_HOLD"):
-        return False, (f"市场环境{_regime}（弱市突破形态期望为负："
+            and x.get("state") in ("T0_PULLBACK_HOLD", "T0_PULLBACK")):
+        return False, (f"市场环境{_regime}（弱市回踩/突破形态期望为负："
                        f"标定 T+10 超额 -1.58%，跟踪库 202610 T+3 -3.19%），只保留类型B 观察")
     if (_regime in W7_REGIME_BLOCK_TYPE_B
             and x.get("state") == "T0_REBREAK"):
         return False, (f"市场环境{_regime}（熊市突破追高期望更差："
                        f"全市场回测 BEAR 日 20 条类型B T+3 超额 -6.79%、胜率 0%），只保留类型A 观察")
-    # ⑥ 结构内生兜底：20261127 hvt 移植后两类均为右侧突破，收盘须站上 T0 最高价×1.01
+    # ⑥ 结构内生兜底：类型A/B 为右侧突破，收盘须站上 T0 最高价×1.01；
+    #    类型C 为突破后回踩再入，收盘须站上 T0 最高价（hvt reclaim 口径）
     st = x.get("state")
-    if st in ("T0_PULLBACK_HOLD", "T0_REBREAK"):
+    if st in ("T0_PULLBACK_HOLD", "T0_REBREAK", "T0_PULLBACK"):
         t0_high = finite(x.get("t0_high"), 0.0)
         c_now = finite(x.get("close"), 0.0)
-        if t0_high > 0 and c_now < t0_high * (1 + W7_T0_HVT_BUY_EXT):
-            return False, (f"信号日收盘{c_now:.2f}<T0最高价{t0_high:.2f}×1.01"
-                           f"（未突破量能激活日最高价，hvt 买点口径）")
+        floor = t0_high * (1 if st == "T0_PULLBACK" else (1 + W7_T0_HVT_BUY_EXT))
+        if t0_high > 0 and c_now < floor:
+            return False, (f"信号日收盘{c_now:.2f}<T0最高价{t0_high:.2f}"
+                           f"{'' if st == 'T0_PULLBACK' else '×1.01'}（未站上量能激活日最高价，hvt 买点口径）")
+    # ⑦ hvt PRIMARY 质量门（20261129 用户口径「加质量门」）
+    #   供给吸收≥12/15：天量后缩量锁筹 + 回撤受控 + 再突破，hvt 第一梯队核心要素
+    if W7_GATE_SUPPLY and st in ACTION_BUY_STATES:
+        supply = finite(x.get("supply_abs"), 0.0)
+        if supply < W7_MIN_SUPPLY_ABS:
+            return False, (f"供给吸收 {supply:.1f}/15 < {W7_MIN_SUPPLY_ABS:.0f}"
+                           f"（hvt PRIMARY：天量后需缩量锁筹+回撤受控+再突破，抛压被吸收）")
+    #   突破日放量等级 A/A+（hvt grade_volume：≥1.5×20日均量）
+    if W7_GATE_BREAK_VOL_GRADE and st in ACTION_BUY_STATES:
+        _is_pb = st == "T0_PULLBACK"
+        bvr = finite(x.get("breakout_volr") if _is_pb else x.get("break_volr"), 0.0)
+        _vmin = W7_MIN_BREAK_VOLR_PB if _is_pb else W7_MIN_BREAK_VOLR_A
+        if bvr < _vmin:
+            return False, (f"突破日量比 {bvr:.2f}× < {_vmin:.1f}×20日均量"
+                           f"（{'T0_Pullback' if _is_pb else 'T0_Breakout'} 放量门槛）")
+    #   基本面≥50：W7 无 hvt 的 0~100 财报表，等价为「非营收+净利双降」（⑧ 已硬否决）
     return True, ""
 
 
@@ -2799,7 +3061,8 @@ def markdown(results, date, theme_meta=None, rb_extra=None):
     n_dist = sum(1 for x in results if x["type"] == "DISTRIBUTION")
     n_typeA = sum(1 for x in actionable if x["state"] == "T0_PULLBACK_HOLD")
     n_typeB = sum(1 for x in actionable if x["state"] == "T0_REBREAK")
-    lines = [f"# W7 二波·两类统一信号（今日可操作 · C池等待）\n\n交易日：{date}　|　候选总数：{len(results)}"]
+    n_typeC = sum(1 for x in actionable if x["state"] == "T0_PULLBACK")
+    lines = [f"# W7 二波·三类统一信号（今日可操作 · C池等待）\n\n交易日：{date}　|　候选总数：{len(results)}"]
     lines.append(f"类型分布：CORE={n_core}　MID={n_mid}　EXT={n_ext}　DISTRIBUTION={n_dist}（DISTRIBUTION=派发风险，仅观察不进可操作榜）")
     if mkt_regime:
         if W7_GATE_REGIME_RANGE and mkt_regime == "RANGE":
@@ -2820,7 +3083,8 @@ def markdown(results, date, theme_meta=None, rb_extra=None):
                            + ("" if W7_GATE_REGIME_RANGE else
                               "；震荡市下突破买点历史偏弱（RANGE T+10 超额 -1.58%），建议控制仓位"))
         lines.append(f"市场环境：{mkt_regime}（{mkt_regime}：指数 r20/r60 判定。{_regime_txt}）")
-    lines.append(f"今日可操作（当日买点）＝ {n_action} 只：类型A 回踩后突破T0最高 {n_typeA} 只 + 类型B 放量突破T0最高 {n_typeB} 只；"
+    lines.append(f"今日可操作（当日买点）＝ {n_action} 只：类型A 回踩后突破T0最高 {n_typeA} 只 + "
+                 f"类型B 放量突破T0最高 {n_typeB} 只 + 类型C 突破后回踩再入 {n_typeC} 只；"
                  f"其余 {len(waiting)} 只等待型仅入 C 池观察不逐列展示。")
     lines.append(f"质量过滤（全市场候选）：当日买点原始 {len(_buy_signal)} 只 → 通过 {n_action} 只、过滤 {n_gated} 只"
                  f"（剔除 SECOND_WAVE/BREAKOUT_CONFIRM/RE_EXPANSION 三态；"
@@ -2829,20 +3093,27 @@ def markdown(results, date, theme_meta=None, rb_extra=None):
                  f"{'/'.join(W7_REGIME_BLOCK_TYPE_B)} 环境下类型B 不产（回测：BEAR 日类型B T+3 超额 -6.79%、胜率 0%）；"
                  + (f"RANGE 震荡市两类均不产（全市场回测 n=747：T+5/T+10 超额 -1.25%/-1.49%，三年全负）；"
                     if W7_GATE_REGIME_RANGE else "") +
-                 f"RS20<{W7_T0_MIN_RS20:.0f}（hvt PRIMARY 相对强度门）、巨量长上影派发、基本面双降不产；"
+                 f"T0_Pullback RS20<{W7_T0_MIN_RS20:.0f} 或 20日均换手>{W7_T0_PB_TO20_MAX:g}%、T0_Breakout RS20≥{W7_T0_BREAK_RS20_MAX:.0f}、"
+                 f"巨量长上影派发、基本面双降不产；"
                  f"买点档 WATCH（三因子 0 命中）与非执行区（TRIGGER_WATCH/PULLBACK_WATCH）不落库。"
                  f"被过滤标的见文末「过滤观察」。）")
     cnt_state = {}
     for x in results:
         cnt_state[x["state"]] = cnt_state.get(x["state"], 0) + 1
-    n_broken = cnt_state.get("T0_PULLBACK_HOLD", 0) + cnt_state.get("T0_REBREAK", 0)
+    n_broken = (cnt_state.get("T0_PULLBACK_HOLD", 0) + cnt_state.get("T0_REBREAK", 0)
+                + cnt_state.get("T0_PULLBACK", 0))
     lines.append(f"状态分布：{'　'.join(f'{s}={c}' for s, c in sorted(cnt_state.items()))}　"
-                 f"（两类统一信号合计 {n_broken} 家，"
+                 f"（三类统一信号合计 {n_broken} 家，"
                  f"T0_PULLBACK_HOLD=回踩后收盘突破T0最高价×1.01且量≥1.2×20日均量，"
-                 f"T0_REBREAK=回踩守住T0起点后放量收盘突破T0最高价×1.01）")
-    lines.append("价格口径（20261127 hvt 移植）：现价/触发价/MA20均为元；触发价＝T0 最高价×1.01（两类统一，右侧突破买点）；"
-                 "失效位＝max(结构位×0.98, 现价−1.2×ATR14)，结构位：类型A＝T0 开盘价、类型B＝突破前回踩低点；"
-                 "跟踪按收盘跌破判定（不再用盘中最低价）；两类均为现价即买点（收盘已突破触发价）；"
+                 f"T0_REBREAK=回踩守住T0起点后放量收盘突破T0最高价×1.01，"
+                 f"T0_PULLBACK=突破后回踩确认（hvt pb_verdict=GOOD口径））")
+    lines.append("价格口径（20261127 hvt 移植 + 20261129 类型C）：现价/触发价/MA20均为元；"
+                 "类型A/B 触发价＝T0 最高价×1.01（右侧突破买点），类型C 触发价＝T0 最高价（回踩再入）；"
+                 "失效位＝max(结构位×0.98, 现价−1.2×ATR14)，结构位：类型A＝T0 开盘价、类型B＝突破前回踩低点、"
+                 "类型C＝T0 最高价；跟踪按收盘跌破判定（不再用盘中最低价）；三类均为现价即买点（收盘已站上触发价）；"
+                 "质量门（20261129）：总市值≥30亿、供给吸收≥12/15、突破日放量 T0_Pullback≥1.8×/T0_Breakout≥1.5×20日均量、"
+                 "基本面非营收+净利双降；相对强度门按类型分向：T0_Pullback 需 RS20≥70、T0_Breakout 需 RS20<70；"
+                 "持有期 3~5 个交易日（T+3 起分批止盈、T+5 收盘强制了结）；"
                  "MA20=总防线；量比=当日量/前20日均量（不含当日）")
     lines.append("")
     if ige_snap:
@@ -2894,10 +3165,12 @@ def markdown(results, date, theme_meta=None, rb_extra=None):
                     f"- 类型A 回踩后突破：收盘{x['close']:.2f} ≥ T0 最高价 {x.get('t0_high') or 0:.2f}×1.01"
                     f"（回踩最低 {x.get('pull_low') or 0:.2f}，守住 T0 开盘价 {x.get('t0_open') or 0:.2f}）",
                     f"- 突破日放量：量比×{x['volr']:.1f}（门槛 ≥{W7_T0_A_BREAK_VOLR:g}），"
-                    f"RS20={x.get('rs20') or 0:.0f}（门槛 ≥{W7_T0_MIN_RS20:.0f}）",
+                    f"RS20={x.get('rs20') or 0:.0f}（T0_Breakout 上限 <{W7_T0_BREAK_RS20_MAX:.0f}）",
                     f"- 结构未破坏（收盘未跌破失效位 {x['w7_fail_line']:.2f}）", "",
                     "操作：",
-                    f"类型A 突破买点，可按计划分批建仓；跌破失效位 {x['w7_fail_line']:.2f}（收盘口径）离场", "",
+                    f"类型A 突破买点，可按计划分批建仓；跌破失效位 {x['w7_fail_line']:.2f}（收盘口径）离场；"
+                    f"持有期 {W7_HOLD_TARGET_DAYS}~{W7_HOLD_MAX_DAYS} 个交易日（T+{W7_HOLD_TARGET_DAYS} 起分批止盈、"
+                    f"T+{W7_HOLD_MAX_DAYS} 收盘强制了结）", "",
                     "失效：", _fail_txt(x)]
         elif st == "EXECUTION" and x.get("state") == "T0_REBREAK":
             # 20261127 hvt 移植：类型B 买点＝放量突破 T0 最高价×1.01 当日
@@ -2908,7 +3181,8 @@ def markdown(results, date, theme_meta=None, rb_extra=None):
                     f"- 结构未破坏（收盘未跌破失效位 {x['w7_fail_line']:.2f}）", "",
                     "操作：",
                     f"类型B 二波突破买点，可按计划建仓；站稳 T0 最高价 {x['pressure']:.2f} 之上持有，"
-                    f"放量（量比≥{W7_VOL_CONFIRM:g}）续攻可加仓", "",
+                    f"放量（量比≥{W7_VOL_CONFIRM:g}）续攻可加仓；"
+                    f"持有期 {W7_HOLD_TARGET_DAYS}~{W7_HOLD_MAX_DAYS} 个交易日（T+{W7_HOLD_MAX_DAYS} 收盘强制了结）", "",
                     "失效：", _fail_txt(x)]
         elif st == "EXECUTION":
             out += ["执行条件：",
@@ -3168,8 +3442,9 @@ def sync_downstream(date, results, output, rb_extra=None):
     # 20261122 P2：同 (code,t0_date,state) 事件窗口去重（落库/下游 JSON 同口径）
     actionable = _dedup_events(date, actionable)
     actionable.sort(key=v52_sort_key)
-    act_cn = {"T0_PULLBACK_HOLD": "类型A-回踩止跌低吸",
-              "T0_REBREAK": "类型B-回踩后突破T0收盘",
+    act_cn = {"T0_PULLBACK_HOLD": "类型A-回踩后突破T0最高价",
+              "T0_REBREAK": "类型B-放量突破T0最高价",
+              "T0_PULLBACK": "类型C-突破后高质量回踩再入",
               "SECOND_WAVE": "二波买点", "BREAKOUT_CONFIRM": "放量突破确认",
               "RE_EXPANSION": "重新扩张", "T0_CONFIRM": "T0天量确认买点",
               "BREAKOUT_RETEST": "放量突破后缩量回踩买点", "MIDLINE_HOLD": "W7-不破中位",
@@ -3184,6 +3459,9 @@ def sync_downstream(date, results, output, rb_extra=None):
         signals.append({
             "code": x["code"], "name": x["name"], "industry": x.get("industry"),
             "state": x["state"], "state_cn": act_cn.get(x["state"], x["state"]),
+            # 20261129 用户口径：落库信号名＝内涵（两类突破统一 T0_Breakout；回踩再入 T0_Pullback）
+            "signal": SIGNAL_LABEL.get(x["state"], x["state"]),
+            "signal_label": SIGNAL_LABEL.get(x["state"], x["state"]),
             "type": x["type"], "level": x["level"], "score": round(float(x["score"]), 1),
             "entry": round(float(x["entry"] or 0), 1), "action": x["buy"],
             "close": x["close"], "pressure": x["pressure"], "ma20": x["ma20"], "volr": x["volr"],
@@ -3193,9 +3471,13 @@ def sync_downstream(date, results, output, rb_extra=None):
             "t0_open": x.get("t0_open"), "t0_close": x.get("t0_close"),
             "t0_high": x.get("t0_high"), "t0_date": x.get("t0_date"),
             # 20261127 hvt 移植：右侧买点/RS20/ATR 缓冲失效位/收盘确认止损
-            "rs20": x.get("rs20"), "atr14": x.get("atr14"), "close_pos": x.get("close_pos"),
+            "rs20": x.get("rs20"), "to20": x.get("to20"),
+            "atr14": x.get("atr14"), "close_pos": x.get("close_pos"),
             "stop_ref": x.get("stop_ref"),
+            "supply_abs": x.get("supply_abs"), "breakout_volr": x.get("breakout_volr"),
             "stop_mode": "close" if W7_TRACK_STOP_CLOSE else "intraday",
+            # 20261129 持有期 3~5 日：T+3 起分批止盈，T+5 收盘强制了结（跟踪层 time_stop_days 生效）
+            "hold_target_days": W7_HOLD_TARGET_DAYS, "time_stop_days": W7_HOLD_MAX_DAYS,
             # 20261122 P4：距 T0 交易日数 + 展示层仓位系数（≤10 日 ×0.5，其余 ×1.0）
             "t0_age": x.get("t0_age"),
             "position_coef": (W7_T0_AGE_POS_COEF if isinstance(x.get("t0_age"), int)
@@ -3241,7 +3523,8 @@ def sync_downstream(date, results, output, rb_extra=None):
             # 20261028：新增 T0 开盘价（类型A 防线）与回踩低点（类型B 防线）两个结构位候选。
             rows.append({
                 "ts_code": x["code"], "stock_name": x["name"], "industry": x.get("industry"),
-                "close": x["close"], "signal": x["state"], "action": f"{x['state_cn']}·{x['action']}",
+                "close": x["close"], "signal": x.get("signal") or SIGNAL_LABEL.get(x["state"], x["state"]),
+                "action": f"{x['state_cn']}·{x['action']}",
                 "score": x["score"], "rank_no": idx,
                 "stop_price": w7_stop_price(x["close"], x["pressure"], x["ma20"], x.get("retest_low"),
                                             x.get("mid_line"), x.get("rb_left_low"), x.get("squat_low"),
@@ -3259,11 +3542,14 @@ def sync_downstream(date, results, output, rb_extra=None):
                 "pull_vol_ratio": x.get("pull_vol_ratio"),
                 "stall": x.get("stall"), "break_volr": x.get("break_volr"),
                 # 20261127 hvt 移植：右侧买点、RS20 门、ATR 缓冲失效位、硬否决输入、收盘确认止损
-                "t0_high": x.get("t0_high"), "rs20": x.get("rs20"), "atr14": x.get("atr14"),
+                "t0_high": x.get("t0_high"), "rs20": x.get("rs20"),
+                "to20": x.get("to20"), "atr14": x.get("atr14"),
                 "close_pos": x.get("close_pos"), "stop_ref": x.get("stop_ref"),
+                "supply_abs": x.get("supply_abs"), "breakout_volr": x.get("breakout_volr"),
                 "has_fina": x.get("has_fina"), "fina_np_yoy": x.get("fina_np_yoy"),
                 "fina_or_yoy": x.get("fina_or_yoy"),
                 "stop_mode": "close" if W7_TRACK_STOP_CLOSE else "intraday",
+                "hold_target_days": W7_HOLD_TARGET_DAYS, "time_stop_days": W7_HOLD_MAX_DAYS,
                 "amount": x.get("amount"), "market_regime": x.get("market_regime"),
                 # 20261002：右底低吸池外标记（不受龙头池限制），随 indicators 一并落库便于复核
                 "rb_offpool": bool(x.get("rb_offpool")),

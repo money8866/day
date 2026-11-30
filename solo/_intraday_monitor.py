@@ -278,6 +278,48 @@ def _v107_intraday(trade_date, mkt, up, dn, zt, dt_, amt_est, idx_proxy,
         return {'error': str(e)}
 
 
+# ── 主要指数实时点位/涨跌幅 ──
+# 新浪 hq.sinajs.cn 必须带 Referer，否则 403（qt.gtimg.cn 亦 403，故用新浪）。
+# 抓取失败返回 []，绝不中断主分析流程。
+INDEX_QUOTES = [
+    ('sh000001', '上证'),
+    ('sz399001', '深成'),
+    ('sz399006', '创业板'),
+    ('sh000688', '科创50'),
+    ('sh000300', '沪深300'),
+    ('sh000905', '中证500'),
+    ('sz399303', '国证2000'),
+]
+
+
+def _fetch_index_quotes():
+    """抓主要指数实时点位与涨跌幅，返回 [{'label','px','pct'}, ...]；失败返回 []。"""
+    import urllib.request
+    codes = ','.join('s_' + c for c, _ in INDEX_QUOTES)
+    url = 'https://hq.sinajs.cn/list=' + codes
+    headers = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://finance.sina.com.cn'}
+    try:
+        txt = urllib.request.urlopen(
+            urllib.request.Request(url, headers=headers), timeout=8).read().decode('gbk')
+    except Exception:
+        return []
+    name_map = dict(INDEX_QUOTES)
+    out = []
+    for line in txt.strip().split(';'):
+        if '=' not in line:
+            continue
+        code = line.split('=')[0].strip().split('_')[-1]
+        v = line.split('=', 1)[1].strip().strip('"').split(',')
+        if len(v) < 4:
+            continue
+        try:
+            px = float(v[1]); pct = float(v[3])
+        except (ValueError, TypeError):
+            continue
+        out.append({'label': name_map.get(code, v[0]), 'px': px, 'pct': pct})
+    return out
+
+
 def analyze(trade_date, slot_key, mkt=None, etf=None, snap=None):
     """核心分析：返回结构化结果
 
@@ -463,6 +505,9 @@ def analyze(trade_date, slot_key, mkt=None, etf=None, snap=None):
 
     cap_after_anchor = cap
 
+    # ---- 主要指数实时点位/涨跌幅（新浪，失败不影响主流程）----
+    index_quotes = _fetch_index_quotes()
+
     # 时点置信折扣：早盘读数不可信 → 但仓位建议本身取整到 5%，
     # 避免出现 19%、28% 这种伪精确数字（真实档位只有 5/20/30/40/60/100）
     if weight > 0 and weight < 1:
@@ -475,6 +520,7 @@ def analyze(trade_date, slot_key, mkt=None, etf=None, snap=None):
         'trade_date': trade_date, 'slot': slot_key, 'slot_time': slot_time,
         'weight': weight, 'note': note,
         'ratio': ratio, 'up': up, 'dn': dn, 'zt': zt, 'dt': dt_,
+        'index_quotes': index_quotes,
         'amt_half': amt_half, 'amt_so_far': amt_so_far, 'ma5': ma5, 'ma20': ma20,
         'breadth_pass': breadth_pass, 'money_pass': money_pass,
         'ma_ok': c_breadth_ma, 'lv_ok': c_breadth_lv,
@@ -510,6 +556,13 @@ def render(r):
     L.append(f"{flag} 盘中动态 · {r['trade_date']} {r['slot_time']}（{r['note']}）")
     L.append("")
     L.append("【实时读数】")
+    # 主要指数点位/涨跌幅（分两行，红涨绿跌用箭头示意）
+    iq = r.get('index_quotes') or []
+    if iq:
+        for _i in range(0, len(iq), 4):
+            seg = iq[_i:_i+4]
+            L.append("　".join(
+                f"{q['label']} {q['px']:.2f} {q['pct']:+.2f}%" for q in seg))
     L.append(f"上涨占比 {r['ratio']*100:.1f}%（{r['up']}↑ / {r['dn']}↓）")
     L.append(f"涨停 {r['zt']} 家　跌停 {r['dt']} 家")
     L.append(f"成交额 {r['amt_so_far']:.0f} 亿（预估全日 {r['amt_half']:.0f} 亿）")

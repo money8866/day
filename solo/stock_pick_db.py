@@ -479,7 +479,18 @@ def _calc_tracking(bars, pick_date, base_close, stop_price, target_price, rules=
     after = bars[bars['trade_date'] > pick_date].reset_index(drop=True)
     n = len(after)
     if n == 0:
-        return None
+        # 选股当日尚无后续 K 线：先建 ACTIVE 占位行（base_close 即当日收盘），
+        # 待下一个交易日的 tracking 回填再更新 T+N 收益与止损/止盈状态。
+        return {
+            'base_close': base_close,
+            'last_date': str(pick_date),
+            'last_close': round(float(base_close), 4),
+            'ret_1d': None, 'ret_3d': None, 'ret_5d': None,
+            'ret_10d': None, 'ret_20d': None,
+            'max_high': None, 'max_low': None,
+            'max_gain': None, 'max_drawdown': None,
+            'status': 'ACTIVE', 'hit_date': None,
+        }
     closes = after['close'].astype(float).values
     highs = after['high'].astype(float).values
     lows = after['low'].astype(float).values
