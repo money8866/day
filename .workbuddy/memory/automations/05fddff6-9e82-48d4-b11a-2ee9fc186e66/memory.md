@@ -2,7 +2,15 @@
 
 > 仅记录高层执行结果供后续运行参考；不放报告正文，不写用户日志/记事体系。
 
-## 2026-11-30（本次）
+## 2026-12-01（本次）
+- 主命令 `python -X utf8 -m zz2000.daily --push` 用 `C:/Users/kongx/AppData/Local/Python/bin/python.exe` 执行成功，exit 0。
+- RESULT JSON：`mail_sent=true`（Agent Mail CLI `{"ok":true,"data":{"queued":true}}`），脚本自身投递成功；未重复发信、未走 mcp 兜底。
+- 数据时点由 20261127 推进到 **20261130**（今日 20261201 周二为交易日，17:20 当日收盘未落库；报告已标注「本报告是 20261130 的收盘信号，不是 20261201 的行情」）。`prev_date=20261127`。
+- **信号发生变化**：`signal_unchanged=false`，动作 **HOLD**，目标敞口 5%→**10%**，delta **+5pp**，`baseline_origin=live`；底仓 5% / 趋势仓 5% / 波段仓 0%。`unknowns=[]`。命中「单日金叉/追涨抑制」需次日确认，故不执行 BUY。
+- ETF `563300.SH` 收盘 **1.213 元（+3.23%）**，成交额 16.06 亿；指数 2645.09（+4.47%）。均线空头排列（MA20/60/120 = 1.198/1.322/1.388，斜率均负）；系统性风险未触发（指数20日 -1.35%）；单日上穿 MA20。情绪过滤 4 项全 PASS（上涨占比 88.9%、涨停229/跌停0、昨涨停次日 +8.73%、晋级率 35.0%）；波段 A/B/C 均未命中。
+- 产物：`zz2000/reports/ZZ2000_Daily_20261130.md` / `.html`；HTML 校验通过（20px 基准、红涨绿跌、无外链 CSS/JS、含「信号不变」与免责声明）。台账 15 个交易日，只记录建议与基准点位，未报告超额。未写 journal/ 或任何每日笔记。
+
+## 2026-11-30（历史）
 - 主命令 `python -X utf8 -m zz2000.daily --push` 用 `C:/Users/kongx/AppData/Local/Python/bin/python.exe` 执行成功，exit 0。
 - RESULT JSON：`mail_sent=true`（Agent Mail CLI `{"ok":true,"data":{"queued":true}}`），脚本自身投递成功；未重复发信、未走 mcp 兜底。
 - 数据时点由 20261126 推进到 **20261127**（今日 20261130 周一为交易日，17:20 当日收盘未落库；报告已标注「本报告是 20261127 的收盘信号，不是 20261130 的行情」）。`prev_date=20261126`。
