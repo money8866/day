@@ -1,0 +1,556 @@
+{
+ "trade_date": "20261202",
+ "universe": 1920,
+ "caliber": "entry_d2",
+ "signal": "E08_回踩2日",
+ "signals": [
+  {
+   "code": "688783.SH",
+   "name": "西安奕材",
+   "industry": "半导体",
+   "grade": "B级",
+   "score": 60.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0363,
+   "gap_top": 15.44,
+   "total_mv_wan": 6856184.0,
+   "t0_pct": 14.42,
+   "t0_vol_mult": 2.74,
+   "n": 2,
+   "vol_avg_ratio": 0.564,
+   "vol_min_ratio": 0.56,
+   "close": 16.98,
+   "entry": [
+    16.98,
+    16.98
+   ],
+   "hard_stop": 15.44,
+   "target1": 21.69,
+   "target2": 26.4,
+   "time_stop_days": 5,
+   "ma5": 16.01,
+   "winner": 0.4258,
+   "ma_bullish": false,
+   "theme_hit": [
+    "半导体"
+   ],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 20,
+     "why": "命中全市场 Top3 主线: 半导体"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "399006.SZ 2484.30 在 MA20 2389.70"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 42.6%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.56×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 10,
+     "why": "缺口幅度 3.63%（>3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 15,
+     "why": "T0 涨停或涨幅 14.42%（≥7%）"
+    }
+   ]
+  },
+  {
+   "code": "603203.SH",
+   "name": "快克智能",
+   "industry": "专用机械",
+   "grade": "观察",
+   "score": 35.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0276,
+   "gap_top": 34.05,
+   "total_mv_wan": 1176095.0,
+   "t0_pct": 6.31,
+   "t0_vol_mult": 2.4,
+   "n": 2,
+   "vol_avg_ratio": 0.54,
+   "vol_min_ratio": 0.477,
+   "close": 35.64,
+   "entry": [
+    35.64,
+    35.64
+   ],
+   "hard_stop": 34.05,
+   "target1": 41.69,
+   "target2": 47.74,
+   "time_stop_days": 5,
+   "ma5": 34.31,
+   "winner": 0.1823,
+   "ma_bullish": false,
+   "theme_hit": [
+    "半导体"
+   ],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 20,
+     "why": "命中全市场 Top3 主线: 半导体"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "000001.SH 3667.76 在 MA20 3608.17"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 18.2%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.54×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 2.76%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 0,
+     "why": "T0 涨幅 6.31%（<7%）"
+    }
+   ]
+  },
+  {
+   "code": "300602.SZ",
+   "name": "飞荣达",
+   "industry": "元器件",
+   "grade": "观察",
+   "score": 30.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0216,
+   "gap_top": 27.8,
+   "total_mv_wan": 1911220.0,
+   "t0_pct": 14.59,
+   "t0_vol_mult": 2.64,
+   "n": 2,
+   "vol_avg_ratio": 0.601,
+   "vol_min_ratio": 0.53,
+   "close": 32.59,
+   "entry": [
+    32.59,
+    32.59
+   ],
+   "hard_stop": 27.8,
+   "target1": 41.64,
+   "target2": 50.69,
+   "time_stop_days": 5,
+   "ma5": 29.24,
+   "winner": 0.2439,
+   "ma_bullish": false,
+   "theme_hit": [],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 0,
+     "why": "未属 Top3 主线"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "399006.SZ 2484.30 在 MA20 2389.70"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 24.4%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.60×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 2.16%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 15,
+     "why": "T0 涨停或涨幅 14.59%（≥7%）"
+    }
+   ]
+  },
+  {
+   "code": "603268.SH",
+   "name": "松发股份",
+   "industry": "船舶",
+   "grade": "观察",
+   "score": 30.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0107,
+   "gap_top": 178.09,
+   "total_mv_wan": 19689761.0,
+   "t0_pct": 8.85,
+   "t0_vol_mult": 1.52,
+   "n": 2,
+   "vol_avg_ratio": 0.539,
+   "vol_min_ratio": 0.523,
+   "close": 193.28,
+   "entry": [
+    193.28,
+    193.28
+   ],
+   "hard_stop": 178.09,
+   "target1": 218.47,
+   "target2": 243.66,
+   "time_stop_days": 5,
+   "ma5": 184.92,
+   "winner": 0.831,
+   "ma_bullish": false,
+   "theme_hit": [],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 0,
+     "why": "未属 Top3 主线"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "000001.SH 3667.76 在 MA20 3608.17"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 83.1%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.54×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 1.07%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 15,
+     "why": "T0 涨停或涨幅 8.85%（≥7%）"
+    }
+   ]
+  },
+  {
+   "code": "002670.SZ",
+   "name": "国盛证券",
+   "industry": "证券",
+   "grade": "观察",
+   "score": 15.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0258,
+   "gap_top": 9.7,
+   "total_mv_wan": 2012488.0,
+   "t0_pct": 6.39,
+   "t0_vol_mult": 4.94,
+   "n": 2,
+   "vol_avg_ratio": 0.594,
+   "vol_min_ratio": 0.511,
+   "close": 10.4,
+   "entry": [
+    10.4,
+    10.4
+   ],
+   "hard_stop": 9.7,
+   "target1": 12.25,
+   "target2": 14.1,
+   "time_stop_days": 5,
+   "ma5": 9.84,
+   "winner": 0.1929,
+   "ma_bullish": false,
+   "theme_hit": [],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 0,
+     "why": "未属 Top3 主线"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "000001.SH 3667.76 在 MA20 3608.17"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 19.3%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.59×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 2.58%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 0,
+     "why": "T0 涨幅 6.39%（<7%）"
+    }
+   ]
+  },
+  {
+   "code": "600268.SH",
+   "name": "国电南自",
+   "industry": "电气设备",
+   "grade": "观察",
+   "score": 15.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0104,
+   "gap_top": 8.64,
+   "total_mv_wan": 895747.0,
+   "t0_pct": 3.13,
+   "t0_vol_mult": 1.67,
+   "n": 2,
+   "vol_avg_ratio": 0.503,
+   "vol_min_ratio": 0.425,
+   "close": 8.82,
+   "entry": [
+    8.82,
+    8.82
+   ],
+   "hard_stop": 8.64,
+   "target1": 9.79,
+   "target2": 10.76,
+   "time_stop_days": 5,
+   "ma5": 8.67,
+   "winner": 0.0477,
+   "ma_bullish": false,
+   "theme_hit": [],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 0,
+     "why": "未属 Top3 主线"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "000001.SH 3667.76 在 MA20 3608.17"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 4.8%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.50×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 1.04%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 0,
+     "why": "T0 涨幅 3.13%（<7%）"
+    }
+   ]
+  },
+  {
+   "code": "600550.SH",
+   "name": "保变电气",
+   "industry": "电气设备",
+   "grade": "观察",
+   "score": 15.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.023,
+   "gap_top": 8.7,
+   "total_mv_wan": 1668425.0,
+   "t0_pct": 4.37,
+   "t0_vol_mult": 2.54,
+   "n": 2,
+   "vol_avg_ratio": 0.499,
+   "vol_min_ratio": 0.468,
+   "close": 9.06,
+   "entry": [
+    9.06,
+    9.06
+   ],
+   "hard_stop": 8.7,
+   "target1": 10.36,
+   "target2": 11.66,
+   "time_stop_days": 5,
+   "ma5": 8.8,
+   "winner": 0.0503,
+   "ma_bullish": false,
+   "theme_hit": [],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 0,
+     "why": "未属 Top3 主线"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "000001.SH 3667.76 在 MA20 3608.17"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 5.0%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.50×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 2.30%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 0,
+     "why": "T0 涨幅 4.37%（<7%）"
+    }
+   ]
+  },
+  {
+   "code": "601179.SH",
+   "name": "中国西电",
+   "industry": "电气设备",
+   "grade": "观察",
+   "score": 15.0,
+   "date_t0": "20261130",
+   "date_entry": "20261202",
+   "gap": 0.0176,
+   "gap_top": 10.24,
+   "total_mv_wan": 5428309.0,
+   "t0_pct": 4.11,
+   "t0_vol_mult": 1.9,
+   "n": 2,
+   "vol_avg_ratio": 0.492,
+   "vol_min_ratio": 0.465,
+   "close": 10.59,
+   "entry": [
+    10.59,
+    10.59
+   ],
+   "hard_stop": 10.24,
+   "target1": 11.86,
+   "target2": 13.13,
+   "time_stop_days": 5,
+   "ma5": 10.34,
+   "winner": 0.0507,
+   "ma_bullish": false,
+   "theme_hit": [],
+   "index_ok": true,
+   "dims": [
+    {
+     "name": "板块效应",
+     "score": 0,
+     "why": "未属 Top3 主线"
+    },
+    {
+     "name": "大盘环境",
+     "score": 15,
+     "why": "000001.SH 3667.76 在 MA20 3608.17"
+    },
+    {
+     "name": "筹码结构",
+     "score": 0,
+     "why": "获利盘 5.1%（<85%）"
+    },
+    {
+     "name": "缩量极致",
+     "score": 0,
+     "why": "回踩 2 日均量 0.49×T0量"
+    },
+    {
+     "name": "均线多头",
+     "score": 0,
+     "why": "均线未完全多头"
+    },
+    {
+     "name": "缺口缓冲",
+     "score": 0,
+     "why": "缺口幅度 1.76%（<3%）"
+    },
+    {
+     "name": "T0 强度",
+     "score": 0,
+     "why": "T0 涨幅 4.11%（<7%）"
+    }
+   ]
+  }
+ ]
+}
