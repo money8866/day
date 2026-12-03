@@ -1,11 +1,11 @@
 {
-  "last_rebalance_date": "2026-11-26",
-  "holding_code": "512690",
-  "holding_name": "酒",
-  "buy_price": 0.43,
-  "score_at_buy": 87.65,
-  "momentum_at_buy": 4.62,
-  "rsi_at_buy": 33.33,
-  "ige_at_buy": 55.654772798213536,
-  "rebalance_count": 12
+  "last_rebalance_date": "2026-12-03",
+  "holding_code": "159516",
+  "holding_name": "半导体设备",
+  "buy_price": 0.585,
+  "score_at_buy": 97.65,
+  "momentum_at_buy": 11.43,
+  "rsi_at_buy": 60.9,
+  "ige_at_buy": 68.82400011668119,
+  "rebalance_count": 13
 }

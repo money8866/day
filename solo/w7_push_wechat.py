@@ -10,7 +10,7 @@ W7 二波引擎 · 每日邮件推送
   python w7_push_wechat.py                # 自动找最新报告
   python w7_push_wechat.py --date 20260929 # 指定日期
 """
-import os, sys, re, glob, subprocess
+import os, sys, re, glob, json, subprocess
 from datetime import datetime
 from dotenv import load_dotenv
 import requests
@@ -311,11 +311,26 @@ def main():
     with open(report_path, 'r', encoding='utf-8') as f:
         md_text = f.read()
 
-    # 1. DeepSeek 精炼
-    ai_text = call_deepseek(summarize_for_ai(md_text), SYSTEM_PROMPT)
-    if not ai_text:
-        # DeepSeek 失败则退回榜单摘要（含B榜价格位，截掉行为解释）
-        ai_text = summarize_for_ai(md_text)[:1500]
+    # 1. 今日可操作数：优先读同源 JSON，缺失时回退报告首行统计
+    n_act = None
+    jpath = os.path.join(REPORT_DIR, f'w7_today_action_{trade_date}.json')
+    try:
+        with open(jpath, 'r', encoding='utf-8') as f:
+            n_act = int(json.load(f).get('count', 0))
+    except (OSError, ValueError, TypeError):
+        m = re.search(r'今日可操作（当日买点）＝\s*(\d+)\s*只', md_text)
+        n_act = int(m.group(1)) if m else None
+
+    # 2. DeepSeek 精炼（count=0 时走确定性零买入动作，避免把观察池误写成买点）
+    if n_act == 0:
+        ai_text = ('【今日结论】今日零买入动作：今日可操作（当日买点）0 只，无买入标的，'
+                   '不追价、不新开仓。')
+        print('今日可操作 0 只，推送零买入动作')
+    else:
+        ai_text = call_deepseek(summarize_for_ai(md_text), SYSTEM_PROMPT)
+        if not ai_text:
+            # DeepSeek 失败则退回榜单摘要（含B榜价格位，截掉行为解释）
+            ai_text = summarize_for_ai(md_text)[:1500]
 
     # 2. 组装推送内容（头部简表 + AI 指令 + 热点主题新增跟踪节）
     header = []
