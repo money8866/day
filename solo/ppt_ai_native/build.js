@@ -398,47 +398,60 @@ divider("01", "组织形态", "从「管人」到「AI 就是人」").render();
 }
 
 // ============================================================
-// 05b 两种组织对比：层级 vs 火锅
+// 05b 两种组织对比：火锅 vs 金字塔
 // ============================================================
 {
-  const s = contentPage("两种组织：金字塔 vs 火锅", "01 · 组织形态");
+  const s = contentPage("多数 AI 转型失败：不是 AI 没用，是组织没变", "01 · 组织形态", { titleSize: 25 });
 
-  // ---------- 左：层级组织 ----------
+  // ---------- 左：新 · 火锅型组织 ----------
   const L = card(s, { x: 0.5, y: 1.56, w: 4.15, h: 3.52 });
-  L.addText("层级组织", {
-    x: 0.28, y: 0.18, w: 3.5, h: 0.32,
-    fontFace: F_BODY, fontSize: 15.5, bold: true, color: C.text, margin: 0, fit: "none",
+  L.addText("新 · 火锅型组织", {
+    x: 0.26, y: 0.16, w: 3.6, h: 0.3,
+    fontFace: F_BODY, fontSize: 14.5, bold: true, color: C.text, margin: 0, fit: "none",
   });
-  L.addText("金字塔结构 · 层层上报", {
-    x: 0.28, y: 0.46, w: 3.5, h: 0.26,
-    fontFace: F_BODY, fontSize: 10, color: C.muted, margin: 0, fit: "none",
+  L.addText("AI 大脑居中 · 岗位环绕外圈", {
+    x: 0.26, y: 0.44, w: 3.6, h: 0.24,
+    fontFace: F_BODY, fontSize: 9.5, color: C.muted, margin: 0, fit: "none",
   });
 
-  const bar = (x, y, w, fill, text) => {
-    const b = s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x, y, w, h: 0.4, rectRadius: 0.05,
-      fill: { color: fill }, line: { color: fill, width: 0 },
-    });
-    b.addText(text, {
-      x: 0, y: 0, w, h: 0.4,
-      fontFace: F_BODY, fontSize: 10.5, bold: true, color: C.cream,
+  const CX = 2.575;
+  const CY = 3.5;
+  const RO = 0.98;
+
+  const roles = [
+    ["销售", 90], ["财务", 45], ["运营", 0], ["客服", 315],
+    ["研发", 270], ["交付", 225], ["HR", 180], ["采购", 135],
+  ];
+  roles.forEach(([label, deg]) => {
+    const rad = (deg * Math.PI) / 180;
+    const nx = CX + RO * Math.cos(rad);
+    const ny = CY - RO * Math.sin(rad);
+    s.addText(label, {
+      x: nx - 0.37, y: ny - 0.13, w: 0.74, h: 0.26,
+      fontFace: F_BODY, fontSize: 8.5, bold: true, color: C.text,
+      fill: { color: C.white }, line: { color: C.line, width: 0.75 },
       align: "center", valign: "middle", margin: 0, fit: "none",
     });
-  };
-  bar(1.65, 2.40, 1.85, C.ink, "决策层 · 一个人拍板");
-  bar(1.2, 3.04, 2.75, C.ink2, "管理层 · 层层汇报");
-  bar(0.75, 3.68, 3.65, "4A525C", "执行层 · 大量岗位");
-
-  [2.84, 3.48].forEach((y) => {
-    s.addShape(pres.shapes.DOWN_ARROW, {
-      x: 2.515, y, w: 0.12, h: 0.18,
-      fill: { color: C.ember }, line: { width: 0 },
-    });
   });
 
-  L.addText("信息层层上报，指令层层下达。\n中间层越多，反应越慢。", {
-    x: 0.28, y: 2.59, w: 3.6, h: 0.8,
-    fontFace: F_BODY, fontSize: 11, color: C.muted, lineSpacingMultiple: 1.35, margin: 0, fit: "none",
+  const core = s.addShape(pres.shapes.OVAL, {
+    x: CX - 0.56, y: CY - 0.56, w: 1.12, h: 1.12,
+    fill: { color: C.ember }, line: { color: C.emberDeep, width: 1 },
+  });
+  core.addText("AI 大脑", {
+    x: 0.06, y: 0.28, w: 1.0, h: 0.3,
+    fontFace: F_BODY, fontSize: 11, bold: true, color: C.white,
+    align: "center", valign: "middle", margin: 0, fit: "none",
+  });
+  core.addText("专家 + AI + 程序", {
+    x: 0.02, y: 0.58, w: 1.08, h: 0.22,
+    fontFace: F_BODY, fontSize: 7.5, color: "F6D9CB",
+    align: "center", valign: "middle", margin: 0, fit: "none",
+  });
+
+  L.addText("大脑直达每个岗位，AI 不被困在局部，也支撑老板决策。", {
+    x: 0.26, y: 3.14, w: 3.6, h: 0.3,
+    fontFace: F_BODY, fontSize: 9.5, color: C.muted, margin: 0, fit: "none",
   });
 
   // ---------- 中：VS ----------
@@ -452,54 +465,49 @@ divider("01", "组织形态", "从「管人」到「AI 就是人」").render();
     align: "center", valign: "middle", margin: 0, fit: "none",
   });
 
-  // ---------- 右：火锅型组织 ----------
+  // ---------- 右：旧 · 层级组织 ----------
   const R = card(s, { x: 5.35, y: 1.56, w: 4.1, h: 3.52 });
-  R.addText("火锅型组织", {
-    x: 0.24, y: 0.18, w: 3.5, h: 0.32,
-    fontFace: F_BODY, fontSize: 15.5, bold: true, color: C.text, margin: 0, fit: "none",
+  R.addText("旧 · 层级组织", {
+    x: 0.24, y: 0.16, w: 3.6, h: 0.3,
+    fontFace: F_BODY, fontSize: 14.5, bold: true, color: C.text, margin: 0, fit: "none",
   });
-  R.addText("大脑居中 · 岗位环绕外圈", {
-    x: 0.24, y: 0.46, w: 3.5, h: 0.26,
-    fontFace: F_BODY, fontSize: 10, color: C.muted, margin: 0, fit: "none",
+  R.addText("层层汇报 · 信息层层失真", {
+    x: 0.24, y: 0.44, w: 3.6, h: 0.24,
+    fontFace: F_BODY, fontSize: 9.5, color: C.muted, margin: 0, fit: "none",
   });
 
-  const CX = 7.4;
-  const CY = 3.62;
-  const RO = 1.15;
-
-  const roles = [
-    ["销售", 90], ["财务", 45], ["运营", 0], ["客服", 315],
-    ["研发", 270], ["交付", 225], ["HR", 180], ["采购", 135],
-  ];
-  roles.forEach(([label, deg]) => {
-    const rad = (deg * Math.PI) / 180;
-    const nx = CX + RO * Math.cos(rad);
-    const ny = CY - RO * Math.sin(rad);
-    s.addText(label, {
-      x: nx - 0.4, y: ny - 0.17, w: 0.8, h: 0.34,
-      fontFace: F_BODY, fontSize: 8.5, bold: true, color: C.text,
-      fill: { color: C.white }, line: { color: C.line, width: 0.75 },
+  const BAR_CX = 7.4;
+  const bar = (w, y, fill, text) => {
+    const b = s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x: BAR_CX - w / 2, y, w, h: 0.32,
+      rectRadius: 0.05, fill: { color: fill }, line: { width: 0 },
+    });
+    b.addText(text, {
+      x: 0, y: 0, w, h: 0.32,
+      fontFace: F_BODY, fontSize: 9.5, bold: true, color: C.cream,
       align: "center", valign: "middle", margin: 0, fit: "none",
+    });
+  };
+  bar(1.35, 2.34, C.ink, "老板 · 决策");
+  bar(1.95, 2.82, C.ink2, "2 高管");
+  bar(2.55, 3.30, "333B45", "3 经理");
+  bar(3.12, 3.78, "414A54", "4 组长");
+  bar(3.62, 4.26, "4F5862", "7 一线 · 大量岗位");
+
+  [2.68, 3.16, 3.64, 4.12].forEach((y) => {
+    s.addShape(pres.shapes.DOWN_ARROW, {
+      x: BAR_CX - 0.06, y, w: 0.12, h: 0.13,
+      fill: { color: C.ember }, line: { width: 0 },
     });
   });
 
-  const core = s.addShape(pres.shapes.OVAL, {
-    x: CX - 0.62, y: CY - 0.62, w: 1.24, h: 1.24,
-    fill: { color: C.ember }, line: { color: C.emberDeep, width: 1 },
-  });
-  core.addText("AI 大脑", {
-    x: 0.12, y: 0.32, w: 1.0, h: 0.36,
-    fontFace: F_BODY, fontSize: 11.5, bold: true, color: C.white,
-    align: "center", valign: "middle", margin: 0, fit: "none",
-  });
-  core.addText("同一套能力", {
-    x: 0.12, y: 0.68, w: 1.0, h: 0.24,
-    fontFace: F_BODY, fontSize: 8, color: "F6D9CB",
-    align: "center", valign: "middle", margin: 0, fit: "none",
+  R.addText("信息层报、指令层达；中间层越多，越慢、越失真。", {
+    x: 0.24, y: 3.14, w: 3.6, h: 0.3,
+    fontFace: F_BODY, fontSize: 9.5, color: C.muted, margin: 0, fit: "none",
   });
 
   s._realSlide.addNotes(
-    "左边是传统金字塔：决策层、管理层、执行层，信息一层层传，人数越多中间层越厚，反应越慢。\n右边是火锅型组织：AI 大脑在圆心，销售、财务、运营、客服、研发、交付、HR、采购等岗位环绕在外圈，每个岗位都直连同一个大脑，不经过中间层。\n一句话总结：层级组织靠「传递」，火锅型组织靠「共享」。"
+    "先给判断：多数 AI 转型失败，不是 AI 没用，是组织没变。\n左边新组织：AI 大脑在圆心，销售、财务、运营、客服、研发、交付、HR、采购八个岗位环绕外圈，每个岗位直连同一个大脑，不经过中间层，AI 也不会被困在某个局部。\n右边旧组织：老板拍板，2 个高管、3 个经理、4 个组长、7 个一线，信息层层上报、指令层层下达，中间层越多，反应越慢、信息越失真。\n一句话总结：层级组织靠「传递」，火锅型组织靠「共享」。"
   );
   s.render();
 }

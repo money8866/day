@@ -731,7 +731,7 @@
     "node_type":"N6",
     "first_detected":"20261204",
     "confirmed_date":"20261204",
-    "invalidated_date":null,
+    "invalidated_date":"20261207",
     "trigger_reason":"FEEDBACK_STRONG_NEG;LADDER_SHRINK;BREADTH_BAD"
   }
 ]

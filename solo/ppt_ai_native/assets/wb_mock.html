@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1600px; height:912px; overflow:hidden; }
+  body {
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    background:#F7F3EC; color:#1F2328; display:flex;
+  }
+  .side { width:222px; background:#14161A; padding:24px 14px 18px; display:flex; flex-direction:column; }
+  .brand { display:flex; align-items:center; gap:9px; padding:0 8px 24px; }
+  .brand i { width:19px; height:19px; background:#D9542B; border-radius:5px; display:block; }
+  .brand b { color:#F7F3EC; font-size:18px; letter-spacing:.4px; }
+  .nav { display:flex; flex-direction:column; gap:3px; }
+  .nav a { display:flex; align-items:center; gap:11px; height:42px; padding:0 12px; border-radius:8px;
+           color:#A79C8E; font-size:13.5px; text-decoration:none; position:relative; }
+  .nav a i { width:15px; height:15px; border:1.4px solid currentColor; border-radius:4px; display:block; opacity:.85; }
+  .nav a.on { background:#232A33; color:#F7F3EC; font-weight:600; }
+  .nav a.on::before { content:""; position:absolute; left:-14px; top:11px; width:3px; height:20px; background:#D9542B; border-radius:0 2px 2px 0; }
+  .side .sect { color:#5E574F; font-size:11px; letter-spacing:1px; margin:24px 12px 8px; }
+  .side .sub a { height:36px; padding-left:26px; font-size:12.5px; }
+  .side .foot { margin-top:auto; border-top:1px solid #262B31; padding:14px 8px 0; display:flex; align-items:center; gap:10px; }
+  .side .foot u { width:28px; height:28px; border-radius:50%; background:#3A4048; color:#E7DED1; font-size:11.5px;
+                  display:flex; align-items:center; justify-content:center; text-decoration:none; flex:none; }
+  .side .foot div { color:#C9BFB2; font-size:12.5px; line-height:1.4; }
+  .side .foot em { display:block; color:#6E665D; font-style:normal; font-size:10.5px; }
+  main { flex:1; display:flex; flex-direction:column; }
+  .top { height:60px; background:#fff; border-bottom:1px solid #E3DACD; display:flex; align-items:center; gap:18px; padding:0 26px; }
+  .crumb { font-size:13px; color:#7A7168; white-space:nowrap; }
+  .crumb b { color:#1F2328; font-weight:600; }
+  .search { flex:1; max-width:420px; height:36px; background:#F4EFE6; border:1px solid #E7DECD; border-radius:8px;
+            display:flex; align-items:center; padding:0 12px; color:#A79C8E; font-size:12.5px; }
+  .top .sp { flex:1; }
+  .bell { width:34px; height:34px; border-radius:8px; background:#F4EFE6; display:flex; align-items:center; justify-content:center; color:#7A7168; font-size:13px; }
+  .ava { width:34px; height:34px; border-radius:50%; background:#D9542B; color:#fff; font-size:12.5px; display:flex; align-items:center; justify-content:center; }
+  .body { flex:1; display:flex; gap:20px; padding:26px 26px 22px; }
+  .col { flex:1; min-width:0; display:flex; flex-direction:column; gap:18px; }
+  h1 { font-size:26px; letter-spacing:.5px; font-weight:700; }
+  .sub { font-size:13px; color:#7A7168; margin-top:7px; }
+  .composer { background:#fff; border:1px solid #E3DACD; border-radius:14px; padding:18px 20px 16px; box-shadow:0 2px 10px rgba(20,22,26,.05); }
+  .ph { font-size:14px; color:#A79C8E; }
+  .chips { display:flex; gap:8px; margin-top:18px; align-items:center; }
+  .chips span { font-size:11.5px; color:#7A7168; background:#F7F3EC; border:1px solid #E7DECD; border-radius:20px; padding:6px 12px; }
+  .chips .send { margin-left:auto; background:#D9542B; color:#fff; border-color:#D9542B; font-weight:600; padding:7px 18px; border-radius:8px; }
+  .sec { display:flex; align-items:baseline; gap:10px; }
+  .sec b { font-size:14.5px; }
+  .sec s { font-size:11.5px; color:#A79C8E; text-decoration:none; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .app { background:#fff; border:1px solid #E3DACD; border-radius:10px; padding:14px 13px 12px; }
+  .app u { display:block; width:30px; height:30px; border-radius:7px; background:#F7F3EC; border:1px solid #EDE3D5; margin-bottom:11px; }
+  .app b { display:block; font-size:12.5px; }
+  .app em { display:block; font-style:normal; font-size:10.5px; color:#A79C8E; margin-top:5px; }
+  .list { background:#fff; border:1px solid #E3DACD; border-radius:10px; overflow:hidden; }
+  .row { display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid #F0E9DD; }
+  .row:last-child { border-bottom:0; }
+  .row b { font-size:12.5px; font-weight:600; }
+  .row em { font-style:normal; font-size:11px; color:#A79C8E; margin-left:auto; }
+  .tag { font-size:10px; color:#A83C1C; background:#F8E9E2; border-radius:4px; padding:2px 7px; }
+  .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .metric { background:#fff; border:1px solid #E3DACD; border-radius:10px; padding:14px 16px; }
+  .metric s { display:block; font-size:11.5px; color:#7A7168; text-decoration:none; }
+  .metric b { font-size:24px; letter-spacing:.5px; }
+  .metric em { font-style:normal; font-size:10.5px; color:#2E7D5B; margin-left:8px; }
+  .rail { width:308px; display:flex; flex-direction:column; gap:16px; }
+  .panel { background:#fff; border:1px solid #E3DACD; border-radius:12px; padding:16px 16px 14px; }
+  .panel .hd { font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .dot { width:7px; height:7px; border-radius:50%; background:#D9542B; }
+  .step { display:flex; gap:10px; padding:8px 0; font-size:12px; color:#4B443C; }
+  .step i { width:15px; height:15px; border-radius:50%; border:1.5px solid #2E7D5B; color:#2E7D5B; font-size:9px;
+            display:flex; align-items:center; justify-content:center; flex:none; margin-top:1px; font-style:normal; }
+  .step.run i { border-color:#D9542B; color:#D9542B; }
+  .step s { text-decoration:none; color:#A79C8E; font-size:10.5px; display:block; margin-top:3px; }
+  .btn { margin-top:12px; height:34px; border:1px solid #E7DECD; border-radius:8px; display:flex; align-items:center;
+         justify-content:center; font-size:12px; color:#4B443C; }
+  .todo { display:flex; gap:9px; padding:10px 0; font-size:12px; align-items:flex-start; }
+  .todo i { width:13px; height:13px; border:1.4px solid #C9BFB2; border-radius:3px; flex:none; margin-top:1px; }
+  .todo em { font-style:normal; display:block; color:#A79C8E; font-size:10.5px; margin-top:3px; }
+  .expert { display:flex; align-items:center; gap:9px; padding:9px 0; font-size:12px; }
+  .expert u { width:6px; height:6px; border-radius:50%; background:#D9542B; text-decoration:none; }
+  .expert s { margin-left:auto; text-decoration:none; font-size:10.5px; color:#2E7D5B; }
+  .hint { margin-top:auto; display:flex; align-items:center; gap:10px; background:#FBEFE8; border:1px solid #EFD8CB;
+          border-radius:10px; padding:13px 16px; font-size:12.5px; color:#7A4B38; }
+  .hint u { text-decoration:none; font-weight:700; color:#A83C1C; }
+  .hint span { margin-left:auto; background:#D9542B; color:#fff; border-radius:7px; padding:6px 13px; font-size:11.5px; font-weight:600; }
+</style>
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><i></i><b>WorkBuddy</b></div>
+    <nav class="nav">
+      <a href="#"><i></i>对话</a>
+      <a href="#" class="on"><i></i>工作台</a>
+      <a href="#"><i></i>应用</a>
+      <a href="#"><i></i>知识库</a>
+      <a href="#"><i></i>数据</a>
+      <a href="#"><i></i>团队</a>
+    </nav>
+    <div class="sect">我的空间</div>
+    <nav class="nav sub">
+      <a href="#">销售中心</a>
+      <a href="#">华东大区</a>
+      <a href="#">重点客户</a>
+    </nav>
+    <div class="foot">
+      <u>王</u>
+      <div>王磊<em>销售 · 小鹅通</em></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div class="crumb">工作台&nbsp; / &nbsp;<b>销售</b></div>
+      <div class="search">搜索客户、商机、文档…</div>
+      <div class="sp"></div>
+      <div class="bell">◔</div>
+      <div class="ava">王</div>
+    </div>
+
+    <div class="body">
+      <div class="col">
+        <div>
+          <h1>早上好，王磊</h1>
+          <div class="sub">今天有 3 个商机需要跟进，AI 已经把上下文整理好了。</div>
+        </div>
+
+        <div class="composer">
+          <div class="ph">让我帮你做点什么？例如：把本周客户拜访整理成周报</div>
+          <div class="chips">
+            <span>生成报价单</span><span>拜访纪要</span><span>商机复盘</span><span>查客户历史</span>
+            <span class="send">发送</span>
+          </div>
+        </div>
+
+        <div class="sec"><b>我的应用</b><s>由 AI 按岗位生成，不用排期</s></div>
+        <div class="grid">
+          <div class="app"><u></u><b>客户看板</b><em>王磊 创建</em></div>
+          <div class="app"><u></u><b>报价助手</b><em>团队共享</em></div>
+          <div class="app"><u></u><b>拜访纪要</b><em>AI 生成</em></div>
+          <div class="app"><u></u><b>回款提醒</b><em>财务共享</em></div>
+        </div>
+
+        <div class="sec"><b>最近对话</b><s>上下文自动沉淀进大脑</s></div>
+        <div class="list">
+          <div class="row"><b>华东区 Q4 商机盘点</b><span class="tag">销售</span><em>10 分钟前</em></div>
+          <div class="row"><b>客户 A 续约报价对比</b><span class="tag">报价</span><em>今天 09:12</em></div>
+          <div class="row"><b>上周拜访纪要汇总</b><span class="tag">纪要</span><em>昨天 18:40</em></div>
+          <div class="row"><b>回款异常客户清单</b><span class="tag">财务</span><em>昨天 16:05</em></div>
+        </div>
+
+        <div class="sec"><b>本周关键指标</b><s>数据来自经营系统，口径统一</s></div>
+        <div class="metrics">
+          <div class="metric"><s>新增商机</s><b>42</b><em>+12%</em></div>
+          <div class="metric"><s>有效拜访</s><b>18</b><em>+5</em></div>
+          <div class="metric"><s>回款达成</s><b>86%</b><em>+9pt</em></div>
+        </div>
+
+        <div class="hint">
+          <u>AI 建议</u>把本周 12 份拜访纪要整理成周报，并标出 3 个风险客户。
+          <span>立即生成</span>
+        </div>
+      </div>
+
+      <div class="rail">
+        <div class="panel">
+          <div class="hd"><span class="dot"></span>AI 同事 · 正在执行</div>
+          <div class="step"><i>✓</i><div>读取 CRM 近 30 天商机<s>1,284 条记录</s></div></div>
+          <div class="step"><i>✓</i><div>对齐上周拜访纪要<s>12 份，已结构化</s></div></div>
+          <div class="step run"><i>●</i><div>生成《华东区商机周报》<s>正在组织结论与风险项…</s></div></div>
+          <div class="btn">查看运行详情</div>
+        </div>
+
+        <div class="panel">
+          <div class="hd">已上线专家</div>
+          <div class="expert"><u></u>报价审核专家<s>已启用</s></div>
+          <div class="expert"><u></u>差旅分析专家<s>已启用</s></div>
+          <div class="expert"><u></u>法务合同专家<s>已启用</s></div>
+          <div class="expert"><u></u>客户健康度<s>试运行</s></div>
+        </div>
+
+        <div class="panel">
+          <div class="hd">今日待办</div>
+          <div class="todo"><i></i><div>客户 A 续约方案确认<em>今天 15:00 前</em></div></div>
+          <div class="todo"><i></i><div>拜访纪要补充 2 条<em>AI 已起草</em></div></div>
+          <div class="todo"><i></i><div>回款异常客户跟进<em>3 家</em></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
