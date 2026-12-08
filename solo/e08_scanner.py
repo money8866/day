@@ -9,7 +9,8 @@
 
 买点硬性条件（数值阈值唯一来源见下方常量区）
   ① T0      : Low_T0 > High_T-1 且 GAP_MIN<=缺口幅度<=GAP_MAX；T0 为放量阳线(涨幅>=T0_MIN_PCT 或涨停，
-              量 >=T0_VOL_MULT×前T0_VOL_MA日均量)；位置为突破缺口(距LOW_WINDOW日低点涨幅 <RISE_FROM_LOW_MAX)；
+              量 >=T0_VOL_MULT×前T0_VOL_MA日均量 且 <=T0_VOL_MAX_MULT×同基准，过度放量视为借跳空派发)；
+              位置为突破缺口(距LOW_WINDOW日低点涨幅 <RISE_FROM_LOW_MAX)；
               T0 前一日须为阳线且涨幅>=PREV_PCT_MIN（中阳以上），若前一日为长阳(>=PREV_LONG_PCT)
               则其量须>=PREV_LONG_VOL_MIN×前5日均量（缩量长阳剔除，20261110 R7 标定）
   ② T+1~T+2 : 回踩 2 日收盘价均 >= High_T-1（缺口未回补，允许盘中下影短暂破位）；
@@ -84,6 +85,10 @@ PREV_LONG_VOL_MIN = 1.5      # 长阳日量能下限（相对其前 5 日均量�
                              #   放量>=1.5x 才 +5.5%~+6.6%，故缩量长阳剔除
 T0_MIN_PCT = 3.0             # 阶段一：T0 涨幅下限 3%（或涨停）
 T0_VOL_MULT = 1.5            # 阶段一：T0 量 >= 1.5 × 前 N 日均量
+T0_VOL_MAX_MULT = 2.5        # 阶段一：T0 量 <= 2.5 × 前 N 日均量（上限）。20261208 P2 标定：
+                             #   2023-2026 全历史 672 条正式信号，T0 量 1.5~2.5x 超额5日 +1.52（t=2.94）
+                             #   且四年全正；>=2.5x 那 470 条超额仅 +0.09、模拟中位 -1.78、胜率 38%。
+                             #   过度放量多为借跳空派发（如 688208 20261026 量 3.29x 后 4 日 -15.75%）
 T0_VOL_MA = 5                # 阶段一：均量窗口（前 5 日，不含 T0，避免自抬基准）
 T0_MUST_BULLISH = True       # 阶段一：T0 须为阳线（close > open）
 RISE_FROM_LOW_MAX = 0.50     # 阶段一：距 60 日低点累计涨幅上限 50%（排除高位出货缺口）
@@ -112,7 +117,12 @@ TIME_STOP_DAYS = 5           # 时间止损：第 5 个交易日收盘仍未达�
 WATCH_N_MAX = PULLBACK_N_MAX + 1   # 跟踪池：已回踩天数上限（回踩天数含当日，信号 N=回踩天数-1）
 EARLY_N_MAX = PULLBACK_N_MIN       # 早鸟池：已回踩天数上限（尚不足正式回踩窗口，跳空后刚启动）
 WIN_MIN_BARS = 120           # 参与扫描的最少 K 线（上市满一年+窗口预热）
-MIN_TOTAL_MV = 800000.0      # 总市值下限（万元，=80亿元；取 daily_basic_cache.total_mv）
+MIN_TOTAL_MV = 300000.0      # 总市值下限（万元，=30亿元；取 daily_basic_cache.total_mv）
+                             # 20261208 P2：由 80 亿下调至 30 亿。全历史（2023-2026）验证：
+                             #   ≥80亿 超额5日 +1.14（t=2.33）｜≥50亿 +0.73｜≥30亿 +0.55｜无门槛 +0.52；
+                             #   单看门槛是越松越差，但叠加 T0 量能<2.5x 后 ≥30亿 仍有 +1.76（t=3.11），
+                             #   信号数由 126 增至 182（月均 2.7→3.9），"0 信号月"由 8 降至 4、最长连续空窗由 2 个月降至 1 个月。
+                             #   30 亿以下新增样本转负（30→20亿 超额 -0.45/胜 23%），故不再下探。
 
 SCORE_S, SCORE_A, SCORE_B = 85, 70, 55   # 评级阈值：S/A/B，低于 B 为「观察」
 GAP_BUFFER_STRONG = 0.03     # 缺口缓冲加分线 3%
@@ -289,6 +299,8 @@ def _stage1(a, i0):
       · T0 前一日须为阳线且涨幅 >= PREV_PCT_MIN（3%，中阳以上）
       · 若前一日涨幅 >= PREV_LONG_PCT（7%，长阳），其量须 >= PREV_LONG_VOL_MIN × 其前5日均量
       · 同时缺口幅度设上限 GAP_MAX（4%）
+
+    20261208 P2 新增 T0 量能上限 T0_VOL_MAX_MULT（2.5x）：过度放量多为借跳空派发。
     """
     if i0 - 1 - T0_VOL_MA < 0 or i0 < LOW_WINDOW:
         return None
@@ -313,6 +325,8 @@ def _stage1(a, i0):
     base_v = np.nanmean(a.vol[i0 - T0_VOL_MA:i0])
     if not (base_v > 0) or not np.isfinite(a.vol[i0]) or a.vol[i0] < T0_VOL_MULT * base_v:
         return None
+    if a.vol[i0] > T0_VOL_MAX_MULT * base_v:
+        return None                       # T0 过度放量（≥2.5x）多为借跳空派发，20261208 P2 上限
     low60 = np.nanmin(a.ql[i0 - LOW_WINDOW + 1:i0 + 1])
     rise = (a.qc[i0] / low60 - 1.0) if low60 > 0 else np.inf
     if rise >= RISE_FROM_LOW_MAX:
@@ -674,8 +688,8 @@ def render_signal_block(k, sig, score, grade, items, plan):
     L.append('阶段一 跳空突破（T0 = %s）' % sig['date_t0'])
     L.append('  缺口：Low %.2f > 前日 High %.2f ｜ 缺口幅度 %s（阈值 %.2f%%）'
              % (sig['low_t0_raw'], sig['gap_top_raw'], _fmt_pct(sig['gap']), GAP_MIN * 100))
-    L.append('  动能：涨幅 %+.2f%%（阈值 +%.2f%% 或涨停）｜ 量能 %.2fx 前%d日均量（阈值 %.1fx）'
-             % (sig['t0_pct'], T0_MIN_PCT, sig['t0_vol_mult'], T0_VOL_MA, T0_VOL_MULT))
+    L.append('  动能：涨幅 %+.2f%%（阈值 +%.2f%% 或涨停）｜ 量能 %.2fx 前%d日均量（区间 %.1f~%.1fx）'
+             % (sig['t0_pct'], T0_MIN_PCT, sig['t0_vol_mult'], T0_VOL_MA, T0_VOL_MULT, T0_VOL_MAX_MULT))
     L.append('  位置：距 %d 日低点 %+.1f%%（上限 +%.0f%%）｜ 平台突破属性：%s'
              % (LOW_WINDOW, sig['rise_from_low'] * 100, RISE_FROM_LOW_MAX * 100,
                 '是' if sig['platform_break'] else '否'))
@@ -737,9 +751,9 @@ def render(signals, date, meta):
     L.append('════════ 口径与参数说明 ════════')
     L.append('买点（唯一）：T0 之后第 %d 个交易日收盘，当日收盘价即建仓价。'
              '不再产出放量再突破 / 回踩中跟踪池 / 早鸟池等其它信号。' % ENTRY_PULLBACK_DAYS)
-    L.append('硬性条件：缺口 ≥%.2f%% ｜ T0 涨幅 ≥%.1f%%（或涨停）且量 ≥%.1fx 前%d日均量 ｜ '
+    L.append('硬性条件：缺口 %.2f%%~%.2f%% ｜ T0 涨幅 ≥%.1f%%（或涨停）且量 %.1f~%.1fx 前%d日均量 ｜ '
              '距%d日低点涨幅 <%.0f%%'
-             % (GAP_MIN * 100, T0_MIN_PCT, T0_VOL_MULT, T0_VOL_MA,
+             % (GAP_MIN * 100, GAP_MAX * 100, T0_MIN_PCT, T0_VOL_MULT, T0_VOL_MAX_MULT, T0_VOL_MA,
                 LOW_WINDOW, RISE_FROM_LOW_MAX * 100))
     L.append('　　　　　回踩 %d 日收盘均 ≥ 缺口上沿（未回补，允许盘中下影破位）｜ 期间不创新高(≤T0最高×%.2f) ｜ '
              '均量 ≤%.2fx T0量 ｜ 单日跌幅 ≥%.0f%%'
@@ -920,7 +934,7 @@ def main():
     ap.add_argument('--output', default='', help='报告 md 路径')
     ap.add_argument('--lookback', type=int, default=LOOKBACK_BARS, help='载入窗口交易日数')
     ap.add_argument('--min-mv', type=float, default=MIN_TOTAL_MV,
-                    help='总市值下限（万元，默认 80 亿元；0=不过滤）')
+                    help='总市值下限（万元，默认 30 亿元；0=不过滤）')
     ap.add_argument('--no-theme', action='store_true', help='跳过主题取数（板块效应计 0）')
     ap.add_argument('--push', action='store_true', help='扫描完成后邮件推送日报（HTML 正文 22px）')
     ap.add_argument('--mail-to', default=MAIL_TO, help='推送邮箱（默认 %s）' % MAIL_TO)

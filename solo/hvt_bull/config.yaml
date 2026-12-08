@@ -159,6 +159,13 @@ trade_execution:
   no_chase_atr: 1.2            # §18：NO_CHASE_LEVEL = 突破位 + N×ATR
   zone_atr: 0.5                # BUY_ZONE 半宽（×ATR）
   max_gap_atr: 3.0             # 收盘距突破位超过 N×ATR → 视为距关键位过远（§9）
+  # 20261208 回踩深度门（603151 邦基科技 20261118 失败案例：距 T0 高点 +4.4%、MA60 乖离 +24.9%，
+  # 仍被判 PULLBACK_BUY/BUY，次日 11/19、11/20 连续跌停，至 11/25 累计 -23.8%）
+  # 两条同时超限 → 由 PULLBACK_BUY 降级为 NO_CHASE/WAIT_PULLBACK（不删信号，等更深回踩）。
+  # 标定（2505 个 TE 历史买点）：该组合 n=352，T+10 +1.48%/胜率 44.6%/T+5 亏8%占比 14.8%/
+  # 最大回撤均 -11.78%；其余 2153 个样本 49.5% / 6.6% / -7.16%。
+  pb_premium_max: 4.0          # 现价距 T0 高点溢价上限（%，超过即视为未回踩到位）
+  pb_b60_max: 20.0             # 收盘距 MA60 乖离上限（%）
   ready_fe20: 70               # §5 READY_BUY 基础门（不机械使用，仅为基础条件）
   ready_fe_mid: 70             # FE60/FE120 至少一个达标
   ready_cont: 65

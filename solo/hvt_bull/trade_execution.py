@@ -505,6 +505,19 @@ def compute_trade_execution(df, ev, te_cfg, confirm_ratio=1.01):
                   and ext < _f(te_cfg.get('ready_extrisk', 60)))
     is_primary = ev.state == 'PRIMARY_BUY' and not ev.hard_veto
 
+    # 20261208 回踩深度门所需：收盘距 MA60 乖离（%）。
+    # 来自 603151 邦基科技 20261118 失败案例：当日距 MA20 +14.8%（历史 90 分位）、距 MA60 +24.9%，
+    # 仍被判 PULLBACK_BUY/BUY（执行分 80.9），但实为「T0 高点上方 +4.4% 的高位首次回落」，
+    # 次日 11/19、11/20 连续跌停，至 11/25 累计 -23.8%。
+    b60 = 0.0
+    try:
+        _c_arr = df['close'].to_numpy(dtype=float)
+        if len(_c_arr) >= 60 and np.isfinite(_c_arr[-60:]).all():
+            _ma60 = float(_c_arr[-60:].mean())
+            b60 = (close / _ma60 - 1.0) * 100.0 if _ma60 > 0 else 0.0
+    except Exception:
+        b60 = 0.0
+
     state, action, why_not, reason = '', '', [], ''
     if skip_reasons:
         state, action = 'SKIP', 'SKIP'
@@ -533,18 +546,37 @@ def compute_trade_execution(df, ev, te_cfg, confirm_ratio=1.01):
         reason = f"突破触发制：ENTRY={_f(ev.entry_score):.0f}/FE20={fe20:.0f} 再高，突破{pbl:.2f}前不买"
     elif has_breakout and getattr(ev, 'pb_verdict', 'NA') == 'GOOD' and close >= t0_high * 0.97:
         # §7：突破→回踩→缩量→不破位→重新向上，优先级高于追涨
-        state = 'PULLBACK_BUY'
-        if exec_score >= t_boc:
-            action = 'BUY'
-            reason = (f"高质量回踩（缩量比{ev.pb_shrink_ratio:.2f}、低点守T0_High、收复突破收盘），"
-                      f"执行分{exec_score:.0f} ≥ {t_boc:.0f}，回踩买点优先于追涨")
-        elif exec_score >= t_wait:
-            action = 'BUY_ON_CONFIRM'
-            reason = f"回踩结构GOOD但执行分{exec_score:.0f}居中，需次日重新走强确认"
+        # 20261208 回踩深度门（603151 邦基科技 20261118）：见上方 b60 注释。
+        # 标定口径：te_backtest_events_20250101_20260828.csv 的 2505 个实盘等价买点
+        #（READY_BUY/PULLBACK_BUY 且 action∈BUY/BUY_ON_CONFIRM，按 signal_date 去重取首次可执行日）。
+        # 「距 T0 高点溢价 >4% 且 MA60 乖离 >20%」n=352：T+10 +1.48%、胜率 44.6%、
+        # T+5 亏 8% 占比 14.8%、最大回撤均 -11.78%；其余 2153 个样本 49.5% / 6.6% / -7.16%。
+        # 单调性：溢价 ≤2% 亏 8% 占比 4.2% → 4~6% 11.4% → >8% 22.9%（回撤 -6.02% → -9.61% → -17.49%）。
+        pb_prem = _f(getattr(ev, 'pb_cur_vs_t0high', 0.0))
+        pb_prem_max = _f(te_cfg.get('pb_premium_max', 4.0))
+        pb_b60_max = _f(te_cfg.get('pb_b60_max', 20.0))
+        _pb_line = t0_high * (1.0 + pb_prem_max / 100.0)
+        if pb_prem > pb_prem_max and b60 > pb_b60_max:
+            state, action = 'NO_CHASE', 'WAIT_PULLBACK'
+            why_not = [f"现价距 T0 高点 {pb_prem:+.1f}%（上限 {pb_prem_max:g}%）"
+                       f"且 MA60 乖离 {b60:+.1f}%（上限 {pb_b60_max:g}%）",
+                       f"属高位首次回落而非回踩到位，需回落至 {_pb_line:.2f}"
+                       f"（T0 高点×{1.0 + pb_prem_max / 100.0:.2f}）下方再评估"]
+            reason = (f"回踩深度不足：距 T0 高点 {pb_prem:+.1f}%、MA60 乖离 {b60:+.1f}%，"
+                      f"降级 WAIT_PULLBACK（等回踩至 {_pb_line:.2f} 下方）")
         else:
-            action = 'WAIT'
-            why_not = [f"回踩结构GOOD但执行分仅{exec_score:.0f}（<{t_wait:.0f}），其它证据不足"]
-            reason = f"回踩结构好但综合证据弱（执行分{exec_score:.0f}），继续观察"
+            state = 'PULLBACK_BUY'
+            if exec_score >= t_boc:
+                action = 'BUY'
+                reason = (f"高质量回踩（缩量比{ev.pb_shrink_ratio:.2f}、低点守T0_High、收复突破收盘），"
+                          f"执行分{exec_score:.0f} ≥ {t_boc:.0f}，回踩买点优先于追涨")
+            elif exec_score >= t_wait:
+                action = 'BUY_ON_CONFIRM'
+                reason = f"回踩结构GOOD但执行分{exec_score:.0f}居中，需次日重新走强确认"
+            else:
+                action = 'WAIT'
+                why_not = [f"回踩结构GOOD但执行分仅{exec_score:.0f}（<{t_wait:.0f}），其它证据不足"]
+                reason = f"回踩结构好但综合证据弱（执行分{exec_score:.0f}），继续观察"
     else:
         # §5：READY_BUY 基础门（不机械使用）+ 分数门
         in_zone = close <= no_chase_level
