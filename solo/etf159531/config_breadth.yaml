@@ -1,0 +1,102 @@
+# =============================================================================
+# 市场宽度—趋势二元择时策略 V1.0
+# 标的：中证2000（932000.CSI）/ 159531.SZ
+# 仓位只有两档：0%（空仓）与 80%（重仓）。所有阈值均在此配置。
+# 所有比例一律使用 0~1 的小数（0.05 表示 5 个百分点）。
+# =============================================================================
+
+project:
+  name: "市场宽度—趋势二元择时策略"
+  version: "1.0.0"
+  timezone: "Asia/Shanghai"
+  # 独立数据库，避免与 ETF 五层策略的数据互相覆盖
+  db_path: "data/breadth.db"
+  report_dir: "reports/breadth"
+  log_dir: "logs"
+
+data:
+  index_code: "932000.CSI"     # 中证2000，已通过 index_basic 校验
+  index_name: "中证2000"
+  etf_code: "159531.SZ"        # 用于模拟账户净值与执行参考
+  etf_name: "南方中证2000ETF"
+  history_trade_days: 320      # 首次运行回补的交易日数（>= 120 日预热 + 观察窗口）
+  calendar_start: "20230801"   # 交易日历回补起点（覆盖回测样本；指数 932000 自 2023-08 发布）
+  incremental_trade_days: 10   # 每次运行强制重取的最近交易日数（覆盖修正数据）
+  min_stock_count: 3000        # 目标日有效股票数低于该值 → 数据未就绪
+  adj_missing_max_ratio: 0.01  # 复权因子缺失比例上限，超过则报错
+  suspend_ratio_warn: 0.20     # 停牌/零成交比例告警阈值
+  max_retry: 3
+  retry_backoff_sec: 15
+  retry_backoff_factor: 2
+  tushare_min_interval_ms: 200
+  namechange_start: "20180101" # ST 历史区间起点
+
+universe:
+  mode: "all_a"                # all_a = 全A股；index_members = 中证2000历史成分
+  index_members_code: "932000.CSI"
+  exclude_st: true             # 剔除 ST / *ST
+  exclude_suspended: true      # 剔除当日停牌 / 零成交
+  min_list_days: 120           # 上市不足 120 个交易日的股票剔除
+  require_adj: true            # 复权因子缺失的股票当日剔除
+  min_amount: 0                # 当日成交额下限（千元，0 表示不过滤）
+
+breadth:
+  windows: [20, 60, 120]
+  delta_window: 5              # DeltaB20 = B20(t) - B20(t-5)
+
+index_trend:
+  ma_windows: [20, 60, 120]
+  exit_ma: 60                  # 趋势退出基准均线
+  exit_confirm_days: 2         # 连续两个交易日收盘 < MA60
+
+entry:
+  b20_min: 0.60
+  b60_min: 0.45
+  delta_b20_min: 0.05          # 5 个百分点
+  price_confirm: ""            # 实验项："" / "ma20" / "ma60"（要求指数收盘站上均线）
+  delta_window: 0              # 实验项：0 = 使用 breadth.delta_window（5 日）
+
+risk:
+  b20_extreme: 0.20            # B20 < 20% 市场极端弱势
+  b60_deteriorate: 0.25        # B60 < 25% 市场结构恶化
+  index_return5_min: -0.08     # 指数 5 日累计收益 <= -8%
+  cycle_drawdown_max: 0.12     # 持仓周期账户净值回撤 >= 12%
+  max_drawdown_target: 0.20    # 账户最大回撤控制目标（非保证）
+  require_account_for_entry: false  # 账户回撤不可评估时是否禁止入场
+  b20_soft: false              # 实验项：B20<20% 只禁止入场、不清仓（不触发冷静期）
+  confirm_days: 1              # 实验项：风险清仓需连续 N 日触发（1 = 当日即清仓）
+
+position:
+  heavy: 0.80
+  cash: 0.00
+
+cooldown:
+  risk_clear_days: 5           # 风险清仓后至少空仓 5 个完整交易日
+
+account:
+  # simulated = 按 159531 收盘收益模拟净值（报告标注“模拟”）
+  # real      = 读取 account_breadth/nav.csv 的真实账户单位净值
+  # none      = 不评估账户回撤（报告中明确标记未评估）
+  mode: "simulated"
+  dir: "account_breadth"
+  nav_file: "nav.csv"
+  simulated_initial_nav: 1.0
+
+state:
+  anchor_date: "auto"          # auto = 宽度指标全部可用的首个交易日
+  persist: true
+
+execution:
+  model: "next_open"           # t 日收盘信号，t+1 交易日开盘执行
+  lot_size: 100                # ETF 最小交易单位（仅用于估算份额）
+
+backtest:
+  lag_lookback: 120            # 入场滞后：向前寻找指数收盘低点的交易日窗口
+
+report:
+  json: true
+  keep_days: 0                 # 0 = 永久保留
+
+scheduler:
+  hour: 18
+  minute: 30

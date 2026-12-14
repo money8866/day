@@ -56,6 +56,18 @@
     "require_nodes": ["N1", "N2", "N3", "N4", "N5"],
     "downgrade_unconfirmed": ["N1", "N2", "N3", "N4"]
   },
+  "position": {
+    "levels": {"防守": 5, "观察": 20, "进攻": 50},
+    "max_daily_change": 20,
+    "range_lo_ratio": 0.5,
+    "fractal_k": 5,
+    "volatility": {
+      "window": 20,
+      "baseline_window": 60,
+      "activate_ratio": 1.5,
+      "factor_min": 0.5
+    }
+  },
   "confidence": {
     "require_fields": ["zt_count", "dt_count", "board1", "board2", "board3", "max_board",
       "promo12", "promo23", "zhaban_rate", "zt_y_pcnt", "lb_y_pcnt",

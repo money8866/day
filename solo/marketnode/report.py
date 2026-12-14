@@ -107,6 +107,21 @@ def _dynamic_lines(dyn, detect, cur_node, nt):
     ]
 
 
+def _position_lines(pos):
+    """仓位口径（唯一来源：MarketNode 三态 + P0/P1/P2 保护）。"""
+    probe = "允许" if pos.get("allow_probe") else "不允许"
+    lines = [
+        f"**建议仓位：** 目标 {pos['target']}%｜区间 {pos['low']}%~{pos['high']}%"
+        f"｜硬上限 {pos['hard_cap']}%｜主动试探 {probe}",
+        "",
+    ]
+    notes = pos.get("notes") or []
+    if notes:
+        lines.append(f"**仓位提示：** {'；'.join(notes)}")
+        lines.append("")
+    return lines
+
+
 def generate_daily_report(detect, feat, cfg):
     """detect = engine.detect_date(date) 的结果字典。"""
     td = detect["trade_date"]
@@ -128,6 +143,9 @@ def generate_daily_report(detect, feat, cfg):
     lines.append("")
     lines.append(f"**情绪子状态：** {detect['sentiment_state']}")
     lines.append("")
+    pos = detect.get("position") or {}
+    if pos:
+        lines.extend(_position_lines(pos))
     lines.append(f"**节点强度：** {detect['node_score']:.0f}")
     lines.append("")
     lines.append(f"**置信度：** {detect['confidence']}")

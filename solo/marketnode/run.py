@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from marketnode import load_config
+from marketnode import load_config, position
 from marketnode.features import build_features
 from marketnode.engine import MarketNodeEngine
 from marketnode.report import write_report, save_node_history, send_report_mail
@@ -71,6 +71,7 @@ def main():
     trade_date = args.date if args.date else str(feat.index[-1])
     detect = engine.detect_date(trade_date)
     detect["dynamics"] = engine.node_dynamics(trade_date)
+    detect["position"] = position.compute(engine, trade_date, cfg)
 
     # 是否为新节点日（需连续 2 日确认，未确认只标「待确认」）
     prev_node = engine.detect_date(feat.index[feat.index.get_loc(trade_date) - 1]).get("node_type") \
@@ -99,6 +100,13 @@ def main():
     dyn = detect.get("dynamics") or {}
     if dyn:
         print(f"节点动态: {dyn.get('summary', '')}（第 {dyn.get('days', 0)} 日）")
+    pos = detect.get("position") or {}
+    if pos:
+        probe = "允许" if pos["allow_probe"] else "不允许"
+        print(f"仓位建议: 目标 {pos['target']}% | 区间 {pos['low']}%~{pos['high']}% | "
+              f"硬上限 {pos['hard_cap']}% | 主动试探 {probe}")
+        for n in pos.get("notes", []):
+            print(f"  仓位提示: {n}")
     if detect.get("missing_fields"):
         print(f"缺失字段(已降置信度): {', '.join(detect['missing_fields'])}")
     print(f"\n报告已生成: {path}")

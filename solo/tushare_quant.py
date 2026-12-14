@@ -601,35 +601,11 @@ def _load_market_data_direct(trade_date):
     except Exception as e:
         print(f"[大盘数据] 趋势分计算失败（用默认值）: {e}")
 
-    # ---------- 市场状态：优先用 V10.1 的 S1~S6 ----------
-    try:
-        import market_regime_v101 as _v101
-        _c101 = _v101.load_config()
-        _r101 = _v101.analyze_trade_date_v101(str(trade_date), _c101, None, persist=False)
-        out['market_status'] = f"{_r101.state} {_r101.state_cn}"
-        out['position'] = int(_r101.target.suggested)
-    except Exception as e:
-        print(f"[大盘数据] V10.1 不可用，回落 V10.0 仓位: {e}")
-        try:
-            out['position'] = int(_v10.suggest_position(
-                _v10.decide_state(snap, _v10.detect_market_nodes(snap, v10_cfg),
-                                   None, v10_cfg), snap, v10_cfg).target_position or 0)
-        except Exception:
-            out['position'] = 0
-
-    # ---------- 渲染大盘段落主体（V10.0 口径）----------
-    try:
-        import market_regime_v10 as _v10
-        node = _v10.detect_market_nodes(snap, v10_cfg)
-        dec = _v10.decide_state(snap, node, None, v10_cfg)
-        out['emotion_text'] = _v10.render_v10_report(
-            snap, node, dec,
-            _v10.suggest_position(dec, snap, v10_cfg), v10_cfg)
-    except Exception as e:
-        print(f"[大盘数据] 渲染失败: {e}")
-        out['emotion_text'] = "（大盘数据渲染失败）"
-
+    # ---------- 市场状态 / 仓位：已换源到 MarketNode（见 _load_marketnode_block）----------
     return out
+
+
+_MN_CTX = {}
 
 
 def _load_marketnode_block(trade_date):
@@ -658,8 +634,11 @@ def _load_marketnode_block(trade_date):
         eng = MarketNodeEngine(cfg, feat)
         det = eng.detect_date(td)
         dyn = eng.node_dynamics(td)
+        from marketnode import position as _pos
+        pos = _pos.compute(eng, td, cfg)
         i = feat.index.get_loc(td)
         prev_nt = eng.detect_date(feat.index[i - 1])["node_type"] if i > 0 else None
+        r = feat.loc[td]
     except Exception as e:
         print(f"[MarketNode] 计算失败（fail-soft，跳过节点结论）: {e}")
         return ""
@@ -689,12 +668,20 @@ def _load_marketnode_block(trade_date):
             f"动态解读: {_p['summary']}",
         ]
 
+    _ip_txt = ("—" if pd.isna(r["index_pct"]) else f"{r['index_pct']:+.2f}%")
     lines = [
-        "【大盘节点】(MarketNode V1 规则引擎)",
+        "【大盘节点与仓位】(MarketNode V1 规则引擎 · 唯一口径)",
         f"交易日: {td} | 当前节点: {node_txt} | 是否新节点: {'是' if is_new else '否'}",
         f"市场状态: {det['market_state']} | 情绪子状态: {det['sentiment_state']} | "
         f"节点强度: {det['node_score']:.0f}/100 | 置信度: {det['confidence']}",
         *dyn_lines,
+        f"仓位: 目标 {pos['target']}% | 建议区间 {pos['low']}%~{pos['high']}% | "
+        f"硬上限 {pos['hard_cap']}% | 主动试探 {'允许' if pos['allow_probe'] else '不允许'}",
+        f"仓位提示: {'；'.join(pos['notes']) if pos.get('notes') else '无强制闸门'}",
+        f"市场概况: 上证 {_ip_txt} | 成交额 {r['amount_yi']:.0f}亿 | "
+        f"涨跌 {int(r['up_count'])}/{int(r['down_count'])}（上涨占比 {r['up_ratio']:.1f}%）| "
+        f"涨停 {int(r['zt_count'])}/跌停 {int(r['dt_count'])} | 炸板率 {r['zhaban_rate']:.1f}% | "
+        f"最高 {int(r['max_board'])} 板 | 昨日涨停今日均涨 {r['zt_y_pcnt']:+.2f}%",
         f"触发原因: {reasons}",
         f"判断理由: {reason_line}",
         f"下一步: {('等待确认（未确认节点只给观察，需连续 2 日成立）' if (nt and not confirmed) else NEXT_ACTION.get(det['market_state'], '—'))}",
@@ -706,6 +693,8 @@ def _load_marketnode_block(trade_date):
           f"强度{det['node_score']:.0f} | 置信度{det['confidence']}")
     if dyn:
         print(f"[MarketNode] 节点动态: {dyn.get('summary', '')}（第 {dyn.get('days', 0)} 日）")
+    _MN_CTX.update({"trade_date": td, "state": det["market_state"],
+                    "node": nt, "position": pos})
     return "\n".join(lines)
 
 
@@ -9697,67 +9686,20 @@ def run(target_date=None, simple_mode=False):
     
     emotion_stage = "强"
     
-    # 市场情绪 -> ★ 2026-11-01 改为**函数直取**（不再读 V9.9 的 txt 报告）
-    #   原实现读 market_analysis_{date}.txt 后用正则抓「总趋势分/市场状态/
-    #   指数趋势/主题趋势」，但 V9.9 覆盖老引擎格式后这些字段已不在 txt 里，
-    #   正则全部落空 → ts/it/tt 恒为 50.0、ms 恒为「震荡」，
-    #   P0 趋势硬门槛实际一直在用中性默认值工作。
-    #   现在改为直接调 V10.0 快照 + market_analysis 的原算法函数。
+    # 市场状态与仓位：唯一来源 = MarketNode（V10 系列已从本段退出）
+    #   ts 仍由 market_analysis 的原算法算趋势分，只服务选股侧 P0 趋势硬门槛。
     _mkt = _load_market_data_direct(TRADE_DATE)
-    import re as _re
     ts = _mkt['trend_score']
-    ms = _mkt['market_status']
-    it = _mkt['index_trend']
-    tt = _mkt['theme_trend']
-    tp = _mkt['position']
-    pr = ""
-    ma_txt = _mkt['emotion_text']
 
-    # 根据大盘状态确定操作策略
-    if "主升浪" in ms or ts >= 75:
-        market_action = "大盘强势，聚焦强势股池追涨"
-    elif "上升" in ms or ts >= 50:
-        market_action = "大盘偏强，强势股池为主，低吸辅助"
-    elif "退潮" in ms or "主跌" in ms or ts < 40:
-        market_action = "大盘弱势，重点关注低吸股池潜伏"
-    else:
-        market_action = "大盘经历中期调整，关注中线股池B浪机会"
-
-    # P0 趋势硬门槛开关：仅主升浪/趋势偏强市启用；
-    # 弱市(退潮/主跌/震荡)突破多为假突破或超跌反抽，硬剔反而误杀唯一有效的超跌反弹
-    _p0_on = ("主升浪" in ms) or ts >= 60
-    print(f"[P0环境] 总趋势分{ts:.0f} 市场状态:{ms} → 大周期趋势硬门槛{'启用' if _p0_on else '关闭(弱市保留超跌反弹)'}")
-
-    # 大盘段落主体：V10.0 口径的渲染结果（不再读 V9.9 txt）
-    emotion_text = ma_txt if ma_txt else "（无大盘分析报告）"
-    
-    # 过滤掉【指数趋势分】【市场趋势总评分】【市场情绪】三个区块（手机端冗余）
-    emotion_text = _re.sub(
-        r'【指数趋势分】[^\n]*\n?', '', emotion_text
-    )
-    emotion_text = _re.sub(
-        r'【市场趋势总评分】[^\n]*\n?', '', emotion_text
-    )
-    emotion_text = _re.sub(
-        r'【市场情绪】[^\n]*\n?', '', emotion_text
-    )
-
-    # 追加 MarketNode 大盘节点结论（第一段「大盘分析」的数据补充）
+    # 大盘段落主体：节点 + 状态 + 仓位 + 风险（MarketNode 唯一口径）
     _mn_block = _load_marketnode_block(TRADE_DATE)
-    if _mn_block:
-        emotion_text = f"{emotion_text}\n\n{_mn_block}"
+    emotion_text = _mn_block if _mn_block else "（大盘节点数据不可用）"
+    ms = _MN_CTX.get("state") or "观察"
 
-    # 追加 V10.0 五状态机环境结论（风险档位 + 目标仓位）
-    _v10_block = _load_v10_regime_block(TRADE_DATE)
-    if _v10_block:
-        emotion_text = f"{emotion_text}\n\n{_v10_block}"
-
-    # 追加 V10.7 增量优化结论（三项确认 / 结构性机会 / 仓位语义分离）
-    # ★ 纯增量：与前两块独立互补，不改动 V9.9/V10.0/V10.1 的任何结果；
-    #   fail-soft，取不到结论时返回空串，不影响原有大盘段落。
-    _v107_block = _load_v107_block(TRADE_DATE)
-    if _v107_block:
-        emotion_text = f"{emotion_text}\n\n{_v107_block}"
+    # P0 趋势硬门槛开关：进攻态或趋势偏强市启用；弱市突破多为假突破，硬剔会误杀超跌反弹
+    _p0_on = (ms == "进攻") or ts >= 60
+    print(f"[P0环境] 总趋势分{ts:.0f} 节点状态:{ms} → 大周期趋势硬门槛{'启用' if _p0_on else '关闭(弱市保留超跌反弹)'}")
+    print(emotion_text)
 
     print(emotion_text)
 
@@ -11108,23 +11050,15 @@ def run(target_date=None, simple_mode=False):
 开头以“这是大盘和个股推送微信消息”开头
 标题：**每日复盘({TRADE_DATE})**
 内容(分成以下部分，输出中也显示序号1、2、3、4、....段落名称及换行)：
-1、**大盘分析**：严格按照上述“大盘分析”给定的内容进行分析，【严格按以下固定模板输出，带上适合手机阅读的换行符，禁止自由发挥格式】
-（"大盘节点"来自 MarketNode 引擎，看短线情绪冷热与节点轨迹；"大盘环境 V10"来自 V10.0 五状态机，看市场环境风险档位与对应目标仓位；"大盘环境 V10.7"来自 V10.7 增量层，看三项确认、量价四要素、结构性机会与仓位硬约束，含 P0 风险口径修复、P1/P2 仓位优化（平滑器、确认门控、语义边界）与 V10.7.3 波段闸门（默认只开 S2/S5 状态过滤的纯收紧 overlay）、V10.7.4 主升段锁存（默认关闭做 A/B，开启时满仓无杠杆 + 4% 跟踪止损，突破硬上限须 P0 重算与满仓授权），并保留 V10.1 原决策记录供新旧对比。三者是独立且互补的判断，都要照抄，不得互相替代、不得合并成一句话、不得只挑一个写）
+1、**大盘分析**：数据全部来自 MarketNode 规则引擎（节点 / 状态 / 仓位 唯一口径），【严格按以下固定模板输出，带上适合手机阅读的换行符，禁止自由发挥格式，禁止补充模板外的指标】
 ** 市场分析
-* 节点：{{照抄"大盘节点"数据块的「当前节点」，并保留"是否新节点"里的"新节点"字样（若为"是"则在节点后加"（新节点）"）；数据块显示"无新节点"则写"无新节点"}} | 状态：{{照抄「市场状态」}} | 情绪：{{照抄「情绪子状态」}} | 强度：{{照抄「节点强度」}} | 置信度：{{照抄「置信度」}}
-* 节点动态：{{照抄"大盘节点"数据块的「节点动态」冒号后的全部内容（含轨迹与今日节点·第N日）；数据块无此行则写"无"}}
-* 上证指数：XXXX | 成交额：XX万亿 | 涨跌比 X%
-* 市场：XXXXX | 赚钱：XX 
-* 风险：XXXXXX | 节奏：XXXXXX
-* 节点风险：{{照抄"大盘节点"数据块的「失效条件」；数据块无此行则写"无"}}
-* 环境状态：{{照抄"大盘环境 V10"数据块的「当前状态」与「节点类型」（如"S3 恐慌加速｜恐慌加速"）；数据块无此行则写"无"}}
-* V10.7确认：{{照抄"大盘环境 V10.7"数据块的「三项确认」行，PASS/FAIL/UNKNOWN 一字不差，并带上「市场状态」；数据块无此行则写"无"}}
-* 量价：{{照抄"大盘环境 V10.7"数据块的「量价」行（环比/相对5日均/指数/上涨占比/形态），一字不差；数据块无此行则写"无"}}
-* 结构性：{{照抄"大盘环境 V10.7"数据块的「结构性机会」行（最强行业/持续性/内部广度）；数据块无此行则写"无"}}
+* 节点：{{照抄「当前节点」，若「是否新节点」为"是"则在节点后加"（新节点）"}} | 状态：{{照抄「市场状态」}} | 情绪：{{照抄「情绪子状态」}} | 强度：{{照抄「节点强度」}} | 置信度：{{照抄「置信度」}}
+* 节点动态：{{照抄「节点动态」冒号后的全部内容（含轨迹与今日节点·第N日）；数据块无此行则写"无"}}
+* 市场概况：{{照抄「市场概况」冒号后的全部内容，数值一字不改}}
+* 节点风险：{{照抄「失效条件」；数据块无此行则写"无"}}
 ** 仓位建议
-* 目标：{{照抄"大盘环境 V10.7"数据块「仓位」行的目标仓位；无 V10.7 时改照抄"大盘环境 V10"的「环境目标仓位」}}%{{若"大盘环境 V10"的「环境目标仓位」与之不同，才在其后加"（环境目标 X%）"}}｜建议区间：{{照抄「仓位」行的建议区间}}｜硬上限：{{照抄「仓位」行的硬上限}}｜主动试探：{{照抄「仓位」行的主动试探，写"允许/不允许"}}
-* 若「仓位优化(P1/P2)」或「波段闸门」给出的最终目标/硬上限与上面不同，只在目标后加注一次"（叠加后 目标X%/硬上限Y%）"；**P0风险口径、P1/P2平滑与确认门控、闸门档位与因子、主升段锁存、仓位语义等机制细节一律不输出**，硬上限不得突破、目标仓位不是必须持仓比例
-* 触发原因：{{仅当"大盘分析"数据块出现「⚠ 关键低点：X已跌破且未收复（日期）」时输出这一行，数值与日期一字不差照抄，写成"跌破关键低点X（日期）未收复 → 强制0仓，等底分型或右侧信号"；数据块无此行时写"无强制闸门"，禁止自行编造原因}}
+* 目标：{{照抄「仓位」行的目标}}%｜建议区间：{{照抄「仓位」行的建议区间}}｜硬上限：{{照抄「仓位」行的硬上限}}｜主动试探：{{照抄「仓位」行的主动试探，写"允许/不允许"}}
+* 触发原因：{{照抄「仓位提示」行；为"无强制闸门"时写"无强制闸门"，禁止自行编造原因}}
 * 一句话：XXXXX。
 ** 策略：XXXX
 * 最终：XXXXXX
