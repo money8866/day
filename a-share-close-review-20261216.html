@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股盘后复盘 · 2026年12月16日</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+:root{--red:#d9342b;--green:#0f9d58;--ink:#1a1f2b;--sub:#5b6472;--line:#e3e7ed;--bg:#f5f6f8;--card:#ffffff;--accent:#2c5282}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:28px 22px 60px}
+.hd{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:22px}
+.hd h1{font-size:29px;margin:0 0 6px;letter-spacing:.5px}
+.hd .meta{color:var(--sub);font-size:14px}
+.tldr{background:linear-gradient(135deg,#fff 0%,#f8fafc 100%);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:18px 22px;margin-bottom:22px}
+.tldr h2{margin:0 0 10px;font-size:19px;color:var(--accent)}
+.tldr p{margin:8px 0;font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 12px;text-align:center}
+.card .k{font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.card .v{font-size:25px;font-weight:700;line-height:1.15}
+.card .s{font-size:12px;color:var(--sub);margin-top:5px}
+.up{color:var(--red)!important}.down{color:var(--green)!important}.flat{color:var(--sub)!important}
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:11px;border-left:4px solid var(--accent);color:var(--ink)}
+h3.sub{font-size:16px;margin:20px 0 8px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.5px;margin:10px 0;border-radius:8px;overflow:hidden}
+th{background:#eef2f7;color:#33415c;font-weight:600;padding:9px 10px;text-align:left;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcff}
+.chart{width:100%;height:340px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.note{font-size:12.5px;color:var(--sub);margin:6px 0 14px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef2f7;color:#475569;margin-left:5px}
+.tag.new{background:#fde8e7;color:var(--red)}
+.tag.hot{background:#fef3e2;color:#b45309}
+.callout{background:#fff8f6;border:1px solid #f4d4cd;border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14px}
+.callout.blue{background:#f2f7fd;border-color:#cfe0f5}
+ul,ol{padding-left:22px;font-size:14.5px}
+li{margin:5px 0}
+.disclaim{background:#eef1f5;border-radius:8px;padding:16px 20px;font-size:12.5px;color:#4b5563;margin-top:36px;line-height:1.75}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd">
+<h1>A股盘后收盘复盘研报</h1>
+<div class="meta">2026年12月16日（周三） · 收盘后 15:40 生成 · 数据来源：westock 行情 / 同花顺热榜(经FinchX) / 公开财经媒体 · 单位：人民币</div>
+</div>
+
+<div class="tldr">
+<h2>📌 TL;DR · 一句话特征</h2>
+<p><b>指数冲高回落、创业板独红，但市场宽度极差——"指数红盘、个股普跌"的脆弱结构。</b>沪指收 3622.14 点微跌 0.15%，创业板指 +1.29% 领涨，但全市场仅 1513 家上涨、3944 家下跌，上涨占比 27%；涨停 35 家 / 跌停 37 家，跌停多于涨停。资金集中在机器人、CPO/光模块、算力、能源金属等产业事件驱动方向，大消费（旅游酒店、零售）集体走弱。</p>
+<p>主力资金近 5 日累计净流出（5 日序列 4 负 1 正），当日两市成交 14017 亿元、较上日放量约 502 亿。量能温和放大但广度萎缩，属于典型的<b>持仓结构挪动（高低切换）</b>，而非增量资金驱动的趋势转向。指数层面"外强中干"，需警惕量价与广度背离。</p>
+</div>
+
+<div class="cards">
+<div class="card"><div class="k">上证指数</div><div class="v down">3622.14</div><div class="s down">-0.15%</div></div>
+<div class="card"><div class="k">创业板指</div><div class="v up">2359.21</div><div class="s up">+1.29%</div></div>
+<div class="card"><div class="k">两市成交额</div><div class="v">14017亿</div><div class="s up">较上日 +502亿</div></div>
+<div class="card"><div class="k">上涨占比</div><div class="v down">27%</div><div class="s">1513涨 / 3944跌</div></div>
+</div>
+<div class="cards">
+<div class="card"><div class="k">涨停 / 跌停</div><div class="v"><span class="up">35</span> / <span class="down">37</span></div><div class="s">跌停多于涨停</div></div>
+<div class="card"><div class="k">主力净流入(当日*)</div><div class="v down">-43.96亿</div><div class="s">31申万一级加总</div></div>
+<div class="card"><div class="k">北向/北证50</div><div class="v up">827.72</div><div class="s up">+0.38%</div></div>
+<div class="card"><div class="k">换手率(沪/创)</div><div class="v">0.85/2.53</div><div class="s">创业板更活跃</div></div>
+</div>
+
+<h2 class="sec">一、指数与量能</h2>
+<h3 class="sub">宽基涨跌幅梯度</h3>
+<p style="font-size:14.5px">当日风格分化明显：<b>成长强、权重弱</b>。创业板指 +1.29% 一马当先，北证50 +0.38%、深证成指 +0.32% 跟进；而科创50 平收、沪深300 +0.10%、上证50 -0.01%、上证指数 -0.15% 表现平淡。成长与价值的当日差值约 1.4 个百分点，反映资金在低位成长方向做弹性，权重蓝筹缺乏承接。</p>
+<div id="c1" class="chart"></div>
+<p class="note">图1：宽基指数当日涨跌幅（%，红涨绿跌）· 数据源：westock quote，取数 2026-12-16 收盘。</p>
+
+<table>
+<thead><tr><th>指数</th><th>收盘点位</th><th>当日涨跌</th><th>成交额(亿)</th><th>换手率</th><th>量比</th><th>PE(TTM)</th></tr></thead>
+<tbody>
+<tr><td>上证指数</td><td>3622.14</td><td class="down">-0.15%</td><td>6620.28</td><td>0.85%</td><td>0.85</td><td>16.47</td></tr>
+<tr><td>深证成指</td><td>10806.19</td><td class="up">+0.32%</td><td>7397.11</td><td>1.98%</td><td>0.87</td><td>33.57</td></tr>
+<tr><td>创业板指</td><td>2359.21</td><td class="up">+1.29%</td><td>3433.85</td><td>2.53%</td><td>0.91</td><td>42.36</td></tr>
+<tr><td>科创50</td><td>1343.79</td><td class="flat">0.00%</td><td>969.57</td><td>1.54%</td><td>0.87</td><td>43.90</td></tr>
+<tr><td>沪深300</td><td>3995.20</td><td class="up">+0.10%</td><td>4043.73</td><td>0.42%</td><td>0.77</td><td>13.23</td></tr>
+<tr><td>上证50</td><td>2777.63</td><td class="down">-0.01%</td><td>1104.87</td><td>0.20%</td><td>0.65</td><td>11.86</td></tr>
+<tr><td>中证500</td><td>6562.12</td><td class="up">+0.08%</td><td>2470.88</td><td>1.15%</td><td>0.85</td><td>26.15</td></tr>
+<tr><td>北证50</td><td>827.72</td><td class="up">+0.38%</td><td>91.37</td><td>1.14%</td><td>0.87</td><td>36.70</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<b>成交额口径提示：</b>沪深两市合计 <b>14017.40 亿元</b>（westock changedist 口径），含北交所的沪深京三市约 <b>1.41 万亿元</b>（媒体口径，新华财经/金融界），较上一交易日放量约 502 亿元。两者差异即北交所成交额（约 91 亿）与口径取舍，均如实标注，不做调平。
+</div>
+<h2 class="sec">二、市场宽度</h2>
+<h3 class="sub">涨跌家数与区间分布</h3>
+<p style="font-size:14.5px">市场宽度是当日最需要警惕的信号。全市场 <b>上涨 1513 家 / 下跌 3944 家 / 平盘 125 家 / 停牌 6 家</b>，上涨占比仅 <b>27%</b>。涨跌停方面，涨停 35 家、跌停 37 家——<b>跌停家数反超涨停</b>，与创业板指上涨形成鲜明背离。区间分布上，跌幅 0~2% 区间聚集了 2956 家（占比最高），而涨幅 2~0% 区间 1090 家，下跌家数在各大区间全面占优。</p>
+<div id="c2" class="chart"></div>
+<p class="note">图2：涨跌幅区间分布（家数）· 数据源：westock changedist，取数 2026-12-16 收盘。涨停 35 / >7% 31 / 7~5% 62 / 5~2% 295 / 2~0% 1090 / 平 125 / 跌0~2% 2956 / 跌2~5% 860 / 跌5~7% 60 / 跌>7% 31 / 跌停 37。</p>
+
+<div class="callout blue">
+<b>宽度诊断：</b>指数（尤其创业板）飘红，但超过 3900 只个股下跌、上涨占比仅 27%，这是典型的<b>"指数红盘但广度差"的脆弱信号</b>——少数大市值成长股拉抬指数，多数个股失血。此类结构下，指数点位对普通个股的代表性显著下降，赚钱效应弱于指数表现。
+</div>
+
+<h3 class="sub">主力资金近 5 日净流入序列</h3>
+<p style="font-size:14.5px">以 31 个申万一级行业当日主力净流入逐日加总口径估算，近 5 个交易日全市场主力资金序列为 <b>+225.89 / −230.24 / −34.05 / −184.16 / −43.96 亿元</b>（12-10 至 12-16），5 日累计约 <b class="down">净流出 266.5 亿元</b>，其中 4 日为净流出。当日（12-16）净流出约 43.96 亿元。</p>
+<div id="c3" class="chart"></div>
+<p class="note">图3：全市场主力资金净流入 5 日序列（亿元）· 数据源：westock fund flow，按 31 个申万一级行业 MainNetFlow 逐日加总，取数 2026-12-16。注：该口径为行业加总估算，与全市场逐笔口径存在差异，仅作趋势参考。</p>
+
+<h2 class="sec">三、结构诊断：行业涨跌 × 资金流向</h2>
+<p style="font-size:14.5px">当日申万一级行业呈现<b>"科技成长吸金、消费防御失血"</b>的高低切换格局。涨幅榜由通信（+2.69%，主力 +55.99 亿）、煤炭（+1.27%）、机械设备（+0.59%，+13.76 亿）、电子（+0.53%，+35.71 亿）领衔；跌幅榜则是美容护理（−2.94%）、社会服务（−2.19%）、商贸零售（−2.19%）、农林牧渔（−1.55%）、食品饮料（−1.44%，主力 −19.39 亿）。</p>
+<div id="c4" class="chart"></div>
+<p class="note">图4：申万一级行业当日涨跌幅（左轴，%）与主力净流入（右轴，亿元）双轴对照 · 数据源：westock quote + fund flow，取数 2026-12-16。左轴红涨绿跌；右轴正值为净流入（红）、负值为净流出（绿）。</p>
+
+<div class="two">
+<div class="callout">
+<b>✅ 量价资金共振方向：</b><br>
+通信 +2.69% / +55.99 亿、电子 +0.53% / +35.71 亿、机械设备 +0.59% / +13.76 亿——涨幅与主力净流入同向，是当日<b>量价资金三重共振</b>的真实主线（算力/CPO/机器人产业链）。
+</div>
+<div class="callout blue">
+<b>⚠️ 背离与失血方向：</b><br>
+食品饮料 −1.44% / −19.39 亿、计算机 +0.20% / −18.72 亿、银行 −0.07% / −13.98 亿、公用事业 −0.84% / −13.13 亿——消费与红利方向资金持续流出；计算机涨但资金流出，属<b>冲高兑现</b>。
+</div>
+</div>
+
+<p style="font-size:14.5px"><b>判断：</b>当日更符合<b>"持仓结构挪动"（存量博弈下的高低切换）</b>，而非"风格转向"。依据：① 全市场主力资金 5 日累计净流出、当日仍净流出，无增量入场迹象；② 资金从前期拥挤的消费/红利/防御方向切向有产业事件催化的算力、机器人、能源金属；③ 权重蓝筹（银行、上证50）滞涨甚至收跌，缺乏承接。风格切换若成立通常需要增量资金与权重股配合，当日两者皆不具备。不过需持续观察：若成长主线连续多日共振且成交持续放大，则可能由"挪动"演化为"转向"。</p>
+<h2 class="sec">四、🔥 概念热榜 TOP20（同花顺口径）</h2>
+<p class="note">数据源：同花顺热榜 · 经 FinchX 取数 <b>2026-12-16 15:41</b>。热度单位为同花顺口径、随时间滚动更新，引用须标注取数时点，不与历史值做精确比较。涨跌幅与关联 ETF 涨跌幅沿用红涨绿跌配色。</p>
+
+<table>
+<thead><tr><th>排名</th><th>概念</th><th>涨跌幅</th><th>热度</th><th>涨停家数</th><th>上榜标签</th><th>关联ETF</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>人形机器人</b></td><td class="up">+0.88%</td><td>610,084</td><td>7</td><td>连续44天上榜</td><td class="up">机器人ETF +3.32%</td></tr>
+<tr><td>2</td><td><b>共封装光学(CPO)</b></td><td class="up">+1.31%</td><td>434,945</td><td>2</td><td>连续352天上榜</td><td class="up">科创创业人工智能ETF +1.77%</td></tr>
+<tr><td>3</td><td><b>华为昇腾</b></td><td class="up">+0.02%</td><td>269,048</td><td>2</td><td>连续15天上榜</td><td class="up">软件ETF +0.77%</td></tr>
+<tr><td>4</td><td>量子科技</td><td class="up">+0.24%</td><td>174,818</td><td>1</td><td>连续12天上榜</td><td class="up">云计算ETF +0.85%</td></tr>
+<tr><td>5</td><td>机器人概念</td><td class="up">+0.13%</td><td>129,672</td><td>13</td><td>连续43天上榜</td><td class="up">机器人ETF +3.50%</td></tr>
+<tr><td>6</td><td>PCB概念</td><td class="up">+0.54%</td><td>79,328</td><td>1</td><td>连续175天上榜</td><td class="up">消费电子ETF +1.20%</td></tr>
+<tr><td>7</td><td>同花顺果指数</td><td class="up">+2.28%</td><td>76,241</td><td>—</td><td><span class="tag new">首次上榜</span></td><td class="up">消费电子ETF +1.20%</td></tr>
+<tr><td>8</td><td>存储芯片</td><td class="up">+0.14%</td><td>51,324</td><td>2</td><td>连续305天上榜</td><td class="down">芯片ETF -0.44%</td></tr>
+<tr><td>9</td><td>芯片概念</td><td class="up">+0.18%</td><td>48,032</td><td>8</td><td>连续62天上榜</td><td class="down">半导体ETF -0.78%</td></tr>
+<tr><td>10</td><td>算力租赁</td><td class="down">-0.44%</td><td>41,018</td><td>2</td><td>连续30天上榜</td><td class="up">创业板算力ETF +1.20%</td></tr>
+<tr><td>11</td><td>DeepSeek概念</td><td class="down">-0.41%</td><td>37,836</td><td>5</td><td>5天5次上榜</td><td class="up">云计算ETF +0.85%</td></tr>
+<tr><td>12</td><td>创新药</td><td class="down">-1.02%</td><td>36,290</td><td>—</td><td>连续182天上榜</td><td class="up">科创创新药ETF +0.14%</td></tr>
+<tr><td>13</td><td>商业航天</td><td class="up">+0.06%</td><td>34,688</td><td>3</td><td>连续281天上榜</td><td class="flat">卫星ETF +0.00%</td></tr>
+<tr><td>14</td><td>猪肉</td><td class="down">-1.93%</td><td>31,506</td><td>—</td><td>10天9次上榜</td><td class="down">养殖ETF -1.83%</td></tr>
+<tr><td>15</td><td>固态电池</td><td class="up">+0.12%</td><td>31,100</td><td>2</td><td>5天4次上榜</td><td class="up">电池ETF +1.09%</td></tr>
+<tr><td>16</td><td>ST板块</td><td class="down">-0.95%</td><td>27,910</td><td>3</td><td>7天6次上榜</td><td class="flat">—</td></tr>
+<tr><td>17</td><td>网络安全</td><td class="up">+0.19%</td><td>26,104</td><td>3</td><td>连续13天上榜</td><td class="up">云计算ETF +0.88%</td></tr>
+<tr><td>18</td><td>国家大基金持股</td><td class="up">+0.14%</td><td>25,446</td><td>—</td><td>5天3次上榜</td><td class="up">芯片ETF +0.23%</td></tr>
+<tr><td>19</td><td>白酒概念</td><td class="down">-1.93%</td><td>24,082</td><td>—</td><td>10天9次上榜</td><td class="down">消费ETF -1.71%</td></tr>
+<tr><td>20</td><td>东数西算(算力)</td><td class="down">-0.18%</td><td>24,001</td><td>4</td><td>连续22天上榜</td><td class="up">创业板算力ETF +1.53%</td></tr>
+</tbody>
+</table>
+
+<div id="c5" class="chart"></div>
+<p class="note">图5：概念热榜 TOP20 涨跌幅（左轴，%）与涨停家数（右轴，家）· 数据源：同花顺热榜经 FinchX，取数 2026-12-16 15:41。"—"表示涨停家数未覆盖，按 null 断点处理。</p>
+
+<h3 class="sub">四维交叉观察</h3>
+<ul>
+<li><b>① 热度集中度：</b>TOP3（人形机器人 610,084、CPO 434,945、华为昇腾 269,048）合计约占 TOP20 总热度的 <b>59%</b>，头部虹吸明显，题材热度高度集中于机器人与算力链。</li>
+<li><b>② 科技链：</b>按概念名关键词匹配（机器人/AI/芯片/算力等），上榜约 <b>8 个</b>概念（脚本观察列示前 5 例：人形机器人、CPO、机器人概念、PCB概念、存储芯片；另含芯片概念、算力租赁、东数西算等），涉及涨停合计约 <b>39 家</b>（脚本口径）。机器人概念以 13 家涨停居榜内首位，产业链执行器、传感器等硬件环节最受关注。</li>
+<li><b>③ 环比昨日（20261215）：</b>新上榜 同花顺果指数、网络安全、白酒概念、东数西算(算力)；掉出榜 减速器、光刻机、先进封装、培育钻石。名次跃升前三：算力租赁 ↑7、商业航天 ↑7、芯片概念 ↑6。</li>
+<li><b>④ 热度高但扩散不足：</b>CPO（热度榜第2、434,945）涨停仅 2 家、华为昇腾涨停 2 家、量子科技涨停 1 家——高热度集中于少数龙头（如源杰科技），尚未形成板块级涨停扩散，属"高高在上但参与度有限"的题材，需警惕情绪透支。</li>
+</ul>
+
+<p class="note"><b>自动观察（脚本原文，节选）：</b>热度集中度 TOP3 占 TOP20 总热度 59%；环比新上榜 同花顺果指数、网络安全、白酒概念、东数西算(算力)；热度增幅前三 共封装光学(CPO) +273%、量子科技 +109%、PCB概念 +97%。</p>
+
+<div class="callout blue">
+<b>口径与方法声明：</b>概念热度为同花顺热榜口径（单位以来源为准，随时间滚动更新），取数时点 2026-12-16 15:41；"科技链"归类为<b>概念名称关键词匹配</b>，非官方行业分类，涨停家数为榜单标签解析所得，不构成因果结论。各 ETF 涨跌幅来自对应概念关联标的当日行情，红涨绿跌。
+</div>
+<h2 class="sec">五、消息面与政策</h2>
+<h3 class="sub">宏观数据（客观事实）</h3>
+<ul>
+<li>国家统计局公布 11 月经济运行数据：<b>规模以上工业增加值同比增长 4.6%</b>，服务业生产指数同比增长 4.3%，国民经济总体平稳、向新向优。（来源：国家统计局 / 公开媒体转述，需核实原文）</li>
+<li>房地产市场出现积极变化：<b>一线城市新建商品住宅、二手住宅价格同比均由降转涨</b>，市场对地产链修复关注度提升。（来源：公开媒体转述，需核实原文）</li>
+</ul>
+<h3 class="sub">政策与监管</h3>
+<ul>
+<li>深交所党委书记、理事长沙雁主持召开党委（扩大）会议，强调<b>"稳字当头，全力维护市场平稳运行"、"加快构建适配科技创新规律的直接融资服务体系"、"依法从严强化全链条监管"</b>。（来源：新浪财经转述深交所会议，需核实原文）</li>
+<li>上海出台新型能源体系建设相关规划，提出<b>攻关固态电池等下一代储能技术</b>，带动新能源细分方向预期改善。（来源：公开媒体，需核实原文）</li>
+</ul>
+<h3 class="sub">重要公司与产业事件</h3>
+<ul>
+<li><b>源杰科技</b>：公告收到 A 客户大功率激光器芯片采购订单，金额约 <b>17.8 亿元</b>（不含税），被市场解读为 CPO/光模块需求验证；当日股价涨超 10%。（来源：公司公告 / 公开媒体）</li>
+<li><b>长鑫科技</b>：披露回购报告书，拟以自有或自筹资金 <b>25 亿—50 亿元</b>回购股份，回购价上限 63.78 元/股。（来源：公司公告）</li>
+<li><b>华为</b>：轮值董事长徐直军表示 2026 年昇腾发货量突破百万、大幅超预期，未来 5 年昇腾有望取得 10 倍增长；午后华为算力概念震荡回升。（来源：公开媒体转述，需核实原文）</li>
+</ul>
+<p class="note">注：妙想 MCP（mx-ds-mcp）本次会话未接入，取数与新闻/公告改由 westock、同花顺 FinchX 与公开检索多源完成；机构观点为市场观点、来源为媒体转述，均标注"需核实原文"，请以官方发布为准。</p>
+
+<h2 class="sec">六、周期视角</h2>
+<p style="font-size:14.5px">将当日表现拉长到月度、季度、年初至今，可看出<b>短期反弹尚未扭转中期弱势</b>。8 个宽基指数中，除科创50 年初至今基本持平（−0.03%）外，其余普遍录得明显负收益：上证指数 YTD −8.74%、深证成指 −20.10%、创业板指 −26.35%、北证50 −42.54%。52 周区间位置方面，各指数多处于近一年低位区间（上证 20.8%、创业板 9.2%、沪深300 9.9%、北证50 9.7%），显示当前市场整体处于年内偏低区域。</p>
+<table>
+<thead><tr><th>指数</th><th>当月(MTD)</th><th>当季(QTD)</th><th>年初至今(YTD)</th><th>52周位置</th></tr></thead>
+<tbody>
+<tr><td>上证指数</td><td class="down">-1.42%</td><td class="down">-5.73%</td><td class="down">-8.74%</td><td>20.8%</td></tr>
+<tr><td>深证成指</td><td class="down">-3.12%</td><td class="down">-16.15%</td><td class="down">-20.10%</td><td>12.9%</td></tr>
+<tr><td>创业板指</td><td class="down">-7.20%</td><td class="down">-24.75%</td><td class="down">-26.35%</td><td>9.2%</td></tr>
+<tr><td>科创50</td><td class="down">-5.50%</td><td class="down">-12.17%</td><td class="flat">-0.03%</td><td>18.8%</td></tr>
+<tr><td>沪深300</td><td class="down">-2.90%</td><td class="down">-8.32%</td><td class="down">-13.71%</td><td>9.9%</td></tr>
+<tr><td>上证50</td><td class="down">-2.57%</td><td class="down">-1.62%</td><td class="down">-8.36%</td><td>20.2%</td></tr>
+<tr><td>中证500</td><td class="down">-0.16%</td><td class="down">-11.74%</td><td class="down">-12.10%</td><td>22.7%</td></tr>
+<tr><td>北证50</td><td class="down">-7.49%</td><td class="down">-20.38%</td><td class="down">-42.54%</td><td>9.7%</td></tr>
+</tbody>
+</table>
+<p class="note">周期涨跌幅以对应基准日（MTD 2026-11-30、QTD 2026-09-30、YTD 2025-12-31）收盘点位计算；52周位置 =（现价−52周低）/（52周高−52周低），数值越低表示越接近近一年低位。数据源：westock quote 历史基准日行情。</p>
+
+<h2 class="sec">七、后市研判（机构观点摘要 · 市场观点）</h2>
+<ul>
+<li><b>中国银河：</b>政策托底与市场韧性构成缓冲，深度调整空间受限；但外部流动性扰动未完结、海外 AI 资产情绪出清需时间，短期更可能<b>波动延续、板块轮动</b>。策略上"杠铃"配置——一端布局国产算力、半导体设备材料、AI 应用等自主可控链条，另一端重视银行、煤炭、食品饮料、公用事业、交通运输等红利资产。（需核实原文）</li>
+<li><b>华安证券：</b>FOMC 落地、CPI 冲击充分反应，外部风险扰动有望阶段性修复；中央经济工作会议定调积极、春季躁动预期升温。认为当前处于成长产业景气周期第二阶段尾声加速上涨期，<b>AI 产业链尤其硬件端仍是首配</b>。（需核实原文）</li>
+<li><b>长城基金：</b>基准判断为<b>震荡整固</b>，本周更像"政策底之后的第二轮消化"；海外 AI 融资与利率路径扰动成主要变量。建议均衡偏防御的哑铃策略：内需消费与服务消费、科技中订单可见度高的环节（国产算力/半导体设备）、红利内部由银行向消费类红利/煤炭倾斜。（需核实原文）</li>
+<li><b>券商 2027 年度策略会共识（截至 12-15 已 19 家）：</b>定价逻辑从"估值扩张"转向"盈利兑现"，全年大概率呈"N 型"宽幅震荡，<b>"哑铃型"结构成主流</b>——一端高股息红利底仓，另一端 AI 应用落地与国产替代。（需核实原文）</li>
+</ul>
+<div class="callout blue">
+<b>📍 3~5 个可验证的观察信号（非预测、非指令）：</b>
+<ol>
+<li>市场宽度能否修复：上涨占比能否从 27% 回升至 50% 上方、涨跌停家数是否转为涨停占优——这是判断"脆弱结构"是否改善的核心。</li>
+<li>主力资金 5 日序列能否由负转正、连续 2~3 日净流入——验证是否有增量资金入场，而非存量挪动。</li>
+<li>通信/电子/机械设备主线的量价资金共振能否延续，且涨停家数从"少数龙头"扩散到板块层面。</li>
+<li>成交额能否在放大同时维持广度（价涨量增且普涨），而非"缩量拉指数"或"放量下跌"。</li>
+<li>权重蓝筹（银行、上证50、沪深300）能否止跌企稳并参与——决定风格切换能否真正成立。</li>
+</ol>
+</div>
+
+<h2 class="sec">八、反方视角（避风提示）</h2>
+<ul>
+<li><b>"创业板 +1.29%"不等于普涨。</b>当日超 3900 只个股下跌、上涨占比仅 27%，指数由少数大市值成长股拉动。以指数涨跌推断"市场好"是典型误读——指数红盘但广度差，恰是脆弱而非强势信号。</li>
+<li><b>产业事件催化 ≠ 趋势反转。</b>机器人、CPO、算力的上涨有订单/发布会等真实催化，但单日强势与板块涨停扩散是两回事。CPO 热度榜第 2 却仅 2 家涨停、华为昇腾涨停 2 家，说明参与度集中在少数龙头，情绪透支风险需警惕。</li>
+<li><b>放量需结合方向看。</b>当日成交较上日放量约 502 亿，但主力资金仍净流出、下跌家数占优——放量伴随普跌，更接近分歧加大而非增量做多。不能简单把"放量"解读为看多信号。</li>
+<li><b>最薄弱假设：</b>当前主流叙事"科技成长主线 + 政策底"依赖两个前提——海外 AI 风险偏好企稳、国内增量资金入场。二者当日均未明确兑现（外部流动性扰动未完结、主力 5 日净流出）。若这两点继续落空，"高低切换"可能退化为"普跌中的相对抗跌"，成长主线亦难独立走强。中期看，主要宽基 YTD 仍深度负收益、52 周位置偏低，单日反弹不足以确认中期底部。</li>
+</ul>
+
+<div class="disclaim">
+<b>免责声明</b><br>
+以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+<p class="note" style="margin-top:16px;text-align:center">— 报告结束 · 完整图表版 HTML 文件：a-share-close-review-20261216.html —</p>
+</div>
+
+<script>
+(function(){
+  var RED='#d9342b', GREEN='#0f9d58', INK='#1a1f2b', SUB='#5b6472';
+  var base={
+    animation:false,
+    textStyle:{fontFamily:'-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif'},
+    grid:{left:78,right:28,top:42,bottom:56}
+  };
+  function mk(id,opt){var el=document.getElementById(id);if(!el||typeof echarts==='undefined')return;var c=echarts.init(el);c.setOption(opt);window.addEventListener('resize',function(){c.resize();});}
+  function cc(v){return v>=0?RED:GREEN;}
+
+  // 图1 宽基涨跌幅
+  var bNames=['上证指数','深证成指','创业板指','科创50','沪深300','上证50','中证500','北证50'];
+  var bChg=[-0.15,0.32,1.29,0,0.1,-0.01,0.08,0.38];
+  mk('c1',Object.assign({},base,{
+    title:{text:'宽基指数当日涨跌幅',left:'center',textStyle:{fontSize:15,color:INK}},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){return p[0].name+'：'+(p[0].value>=0?'+':'')+p[0].value+'%';}},
+    xAxis:{type:'value',axisLabel:{formatter:'{value}%',color:SUB},splitLine:{lineStyle:{color:'#eef1f5'}}},
+    yAxis:{type:'category',data:bNames.slice().reverse(),axisLabel:{color:INK,fontSize:12}},
+    series:[{type:'bar',data:bChg.slice().reverse().map(function(v){return {value:v,itemStyle:{color:cc(v)}};}),barWidth:'58%',label:{show:true,position:'right',formatter:function(p){return (p.value>=0?'+':'')+p.value+'%';},color:INK,fontSize:11}}]
+  }));
+
+  // 图2 涨跌分布
+  var dLab=['涨停','>7%','7~5%','5~2%','2~0%','平','跌0~2%','跌2~5%','跌5~7%','跌>7%','跌停'];
+  var dVal=[35,31,62,295,1090,125,2956,860,60,31,37];
+  var dCol=[RED,RED,RED,RED,RED,'#9aa3af',GREEN,GREEN,GREEN,GREEN,GREEN];
+  mk('c2',Object.assign({},base,{
+    title:{text:'涨跌幅区间分布（家数）',left:'center',textStyle:{fontSize:15,color:INK}},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    xAxis:{type:'category',data:dLab,axisLabel:{color:SUB,fontSize:10,interval:0,rotate:30}},
+    yAxis:{type:'value',axisLabel:{color:SUB},splitLine:{lineStyle:{color:'#eef1f5'}}},
+    series:[{type:'bar',data:dVal.map(function(v,i){return {value:v,itemStyle:{color:dCol[i]}};}),barWidth:'62%',label:{show:true,position:'top',color:INK,fontSize:10}}]
+  }));
+
+  // 图3 主力资金5日
+  var fDates=['12-10','12-11','12-14','12-15','12-16'];
+  var fVal=[225.89,-230.24,-34.05,-184.16,-43.96];
+  mk('c3',Object.assign({},base,{
+    title:{text:'全市场主力资金净流入 5 日序列（亿元）',left:'center',textStyle:{fontSize:15,color:INK}},
+    tooltip:{trigger:'axis',formatter:function(p){return p[0].name+'：'+p[0].value+' 亿';}},
+    xAxis:{type:'category',data:fDates,axisLabel:{color:SUB}},
+    yAxis:{type:'value',axisLabel:{formatter:'{value}亿',color:SUB},splitLine:{lineStyle:{color:'#eef1f5'}}},
+    series:[{type:'bar',data:fVal.map(function(v){return {value:v,itemStyle:{color:cc(v)}};}),barWidth:'48%',label:{show:true,position:'top',formatter:function(p){return p.value;},color:INK,fontSize:11},
+      markLine:{silent:true,symbol:'none',data:[{yAxis:0,lineStyle:{color:'#9aa3af'}}]}}]
+  }));
+
+  // 图4 行业涨跌幅 vs 资金
+  var sNames=['通信','煤炭','机械设备','电子','电力设备','计算机','汽车','有色金属','银行','非银金融','建筑材料','医药生物','石油石化','国防军工','传媒','基础化工','钢铁','公用事业','综合','环保','轻工制造','建筑装饰','家用电器','房地产','交通运输','食品饮料','农林牧渔','纺织服饰','商贸零售','社会服务','美容护理'];
+  var sChg=[2.69,1.27,0.59,0.53,0.28,0.2,0.15,0.12,-0.07,-0.26,-0.33,-0.42,-0.5,-0.51,-0.53,-0.58,-0.82,-0.84,-0.88,-0.91,-0.98,-1.09,-1.3,-1.33,-1.37,-1.44,-1.55,-1.71,-2.19,-2.19,-2.94];
+  var sFlow=[55.99,0.78,13.76,35.71,9.05,-18.72,-1.38,-0.34,-13.98,-12.42,-1.94,-8.46,-2.27,-11.2,-10.91,-9.73,-1.49,-13.13,-0.29,-3.18,3.16,-4.42,1.24,-3.96,-7.82,-19.39,-6.34,-1.47,-5.32,-5.62,0.14];
+  mk('c4',Object.assign({},base,{
+    title:{text:'申万一级行业：涨跌幅 vs 主力净流入',left:'center',textStyle:{fontSize:15,color:INK}},
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'}},
+    legend:{data:['涨跌幅','主力净流入'],top:26,textStyle:{color:SUB,fontSize:11}},
+    grid:{left:52,right:58,top:64,bottom:96},
+    xAxis:{type:'category',data:sNames,axisLabel:{color:SUB,fontSize:9,interval:0,rotate:52}},
+    yAxis:[
+      {type:'value',name:'涨跌幅%',axisLabel:{formatter:'{value}%',color:SUB},splitLine:{lineStyle:{color:'#eef1f5'}}},
+      {type:'value',name:'净流入(亿)',min:-30,max:60,axisLabel:{formatter:'{value}',color:SUB},splitLine:{show:false}}
+    ],
+    series:[
+      {name:'涨跌幅',type:'bar',data:sChg.map(function(v){return {value:v,itemStyle:{color:cc(v)}};}),barWidth:'52%'},
+      {name:'主力净流入',type:'line',yAxisIndex:1,data:sFlow,smooth:true,symbol:'circle',symbolSize:5,lineStyle:{color:'#2c5282',width:2},itemStyle:{color:'#2c5282'}}
+    ]
+  }));
+
+  // 图5 概念热榜 涨跌幅 vs 涨停家数
+  var cNames=['人形机器人','CPO','华为昇腾','量子科技','机器人概念','PCB概念','同花顺果','存储芯片','芯片概念','算力租赁','DeepSeek','创新药','商业航天','猪肉','固态电池','ST板块','网络安全','大基金持股','白酒概念','东数西算'];
+  var cChg=[0.88,1.31,0.02,0.24,0.13,0.54,2.28,0.14,0.18,-0.44,-0.41,-1.02,0.06,-1.93,0.12,-0.95,0.19,0.14,-1.93,-0.18];
+  var cZt=[7,2,2,1,13,1,null,2,8,2,5,null,3,null,2,3,3,null,null,4];
+  mk('c5',Object.assign({},base,{
+    title:{text:'概念热榜 TOP20：涨跌幅 vs 涨停家数',left:'center',textStyle:{fontSize:15,color:INK}},
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'}},
+    legend:{data:['涨跌幅','涨停家数'],top:26,textStyle:{color:SUB,fontSize:11}},
+    grid:{left:52,right:52,top:64,bottom:96},
+    xAxis:{type:'category',data:cNames,axisLabel:{color:SUB,fontSize:9,interval:0,rotate:52}},
+    yAxis:[
+      {type:'value',name:'涨跌幅%',axisLabel:{formatter:'{value}%',color:SUB},splitLine:{lineStyle:{color:'#eef1f5'}}},
+      {type:'value',name:'涨停家',min:0,max:16,axisLabel:{formatter:'{value}',color:SUB},splitLine:{show:false}}
+    ],
+    series:[
+      {name:'涨跌幅',type:'bar',data:cChg.map(function(v){return {value:v,itemStyle:{color:cc(v)}};}),barWidth:'52%'},
+      {name:'涨停家数',type:'line',yAxisIndex:1,data:cZt,smooth:true,symbol:'circle',symbolSize:5,connectNulls:false,lineStyle:{color:'#b45309',width:2},itemStyle:{color:'#b45309'}}
+    ]
+  }));
+})();
+</script>
+</body>
+</html>
