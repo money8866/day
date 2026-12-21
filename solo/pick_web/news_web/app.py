@@ -112,36 +112,202 @@ def _num(v):
 # ══════════════════════════════════════════════════════════════════════
 # 数据源实现
 # ══════════════════════════════════════════════════════════════════════
+# 财联社栏目稿白名单前缀（按历史归档统计，新栏目可追加）
+CLS_COLUMN_PREFIXES = (
+    "金牌纪要库", "公告全知道", "风口研报", "盘中宝", "电报解读",
+    "机构调研", "财联社早知道", "研选", "玩转ETF", "点金互动易",
+    "机构龙虎榜解读", "九点特供", "掘金行业龙头", "大佬持仓跟踪",
+    "季报高增长", "风口专家会议",
+)
+
+
+def _cls_column(title: str, text: str) -> str:
+    """取【】内的栏目名；不是栏目稿返回空串。
+
+    普通快讯的 content 也是【标题】正文 的形式，所以不能只看有没有【】，
+    必须判断【】里是不是栏目名。
+    """
+    src = title if title.startswith("【") else text
+    if not src.startswith("【"):
+        return ""
+    end = src.find("】")
+    if end <= 1:
+        return ""
+    return src[1:end].replace(" ", "").strip()
+
+
+def _cls_stocks(author_extends) -> list[dict]:
+    """解析财联社 author_extends：'sz000818@@航锦科技##sz000533@@顺钠股份'。
+
+    这是财联社接口自带的关联标的字段。返回 [{code, name}]，只保留 A 股个股
+    （过滤 980018 这类指数/概念代码）。
+    """
+    out: list[dict] = []
+    seen: set = set()
+    for part in str(author_extends or "").split("##"):
+        if "@@" not in part:
+            continue
+        pre, name = part.split("@@", 1)
+        code = re.sub(r"\D", "", pre)
+        name = name.strip()
+        if len(code) != 6 or not name or code in seen:
+            continue
+        if code[:2] not in ("60", "68", "00", "30", "43", "83", "87", "92"):
+            continue
+        seen.add(code)
+        out.append({"code": code, "name": name})
+    return out
+
+
 def fetch_cls(page_size: int = 50) -> list[dict]:
     """财联社电报（v1 API + 本地签名，零 key）。
 
-    只保留标题带【】的栏目稿（【金牌纪要库】【公告全知道】【风口研报·洞察】等），
-    普通电报快讯全部过滤。
+    只保留栏目稿（【金牌纪要库】【公告全知道】【风口研报·洞察】等），普通快讯过滤。
+    栏目稿一天约 20 条、白天集中，单页 50 条快讯里常常一条栏目稿都没有，所以往前
+    翻页（last_time 游标）直到 24 小时前或最多 12 页，把最近的栏目稿补齐。
+    财联社 API 2026-12 起 title 字段经常为空，【】栏目标签改在 content 开头，
+    这里统一从 title/content 提取【】内栏目名并按白名单判断。
     """
     page_size = max(1, min(int(page_size), 50))      # 该接口 rn 上限 50，超过直接返回空
-    params = {"appName": "CailianpressWeb", "os": "web", "sv": "7.7.5",
-              "last_time": "", "refresh_type": "1", "rn": str(page_size)}
-    qs = "&".join(f"{k}={params[k]}" for k in sorted(params))
-    sign = hashlib.md5(hashlib.sha1(qs.encode()).hexdigest().encode()).hexdigest()
-    r = http_get(f"https://www.cls.cn/v1/roll/get_roll_list?{qs}&sign={sign}",
-                 headers={"Referer": "https://www.cls.cn/"}, timeout=10)
-    data = (r.json() or {}).get("data") or {}
-    items = data.get("roll_data") or []
-    out = []
-    for it in items:
-        title = (it.get("title") or "").strip()
-        if "【" not in title or "】" not in title:
-            continue
-        ts = it.get("ctime")
-        t = datetime.fromtimestamp(ts, CN_TZ).strftime("%Y-%m-%d %H:%M:%S") if ts else ""
-        out.append({
-            "time": t,
-            "title": title,
-            "text": (it.get("content") or it.get("brief") or "").strip(),
-            "url": it.get("shareurl") or "",
-            "tags": [x.get("name") for x in (it.get("subjects") or []) if isinstance(x, dict)][:3],
-        })
+    cutoff = time.time() - 24 * 3600
+    out: list[dict] = []
+    seen: set = set()
+    last_time = ""
+    for _ in range(12):
+        params = {"appName": "CailianpressWeb", "os": "web", "sv": "7.7.5",
+                  "last_time": last_time, "refresh_type": "1", "rn": str(page_size)}
+        qs = "&".join(f"{k}={params[k]}" for k in sorted(params))
+        sign = hashlib.md5(hashlib.sha1(qs.encode()).hexdigest().encode()).hexdigest()
+        r = http_get(f"https://www.cls.cn/v1/roll/get_roll_list?{qs}&sign={sign}",
+                     headers={"Referer": "https://www.cls.cn/"}, timeout=10)
+        data = (r.json() or {}).get("data") or {}
+        items = data.get("roll_data") or []
+        if not items:
+            break
+        stop = False
+        for it in items:
+            ts = it.get("ctime")
+            if ts and ts < cutoff:
+                stop = True
+                break
+            title = (it.get("title") or "").strip()
+            text = (it.get("content") or it.get("brief") or "").strip()
+            col = _cls_column(title, text)
+            if not col or not col.startswith(CLS_COLUMN_PREFIXES):
+                continue
+            if not title:
+                # title 空 → 用 content 首句（含【栏目名】前缀）
+                first_line = re.split(r"[。！\n]", text, maxsplit=1)[0].strip()
+                title = first_line[:80] if first_line else text[:80]
+            key = it.get("id") or (ts, title)
+            if key in seen:
+                continue
+            seen.add(key)
+            t = datetime.fromtimestamp(ts, CN_TZ).strftime("%Y-%m-%d %H:%M:%S") if ts else ""
+            out.append({
+                "time": t,
+                "title": title,
+                "text": text,
+                "url": it.get("shareurl") or "",
+                "stocks": _cls_stocks(it.get("author_extends")),
+                "tags": [x.get("subject_name") or x.get("name")
+                         for x in (it.get("subjects") or [])
+                         if isinstance(x, dict)][:3],
+            })
+        if stop:
+            break
+        nxt = str(items[-1].get("ctime") or "")
+        if not nxt or nxt == last_time:
+            break
+        last_time = nxt
+    if not out:
+        # 周末/节假日 24h 实时窗口内可能没有任何栏目稿 → 回退读归档库最近几天的
+        out = _cls_archive_recent()
     return out
+
+
+def _cls_archive_recent(limit: int = 30) -> list[dict]:
+    """实时窗口内没有栏目稿时，从归档库取最新的财联社栏目稿（零外部请求、不删历史）。
+
+    只取最新 limit 条作为第一页；更早的历史由前端「下一页」走 /api/history
+    按游标往前翻，或用「查该日」按日期查询，归档数据全部保留。
+    """
+    if not _db_ready:
+        return []
+    sql = ("SELECT uid, ts, title, text, url, tags, importance, stocks FROM news_item"
+           " WHERE source='cls' AND " + _CLS_TITLE_FILTER +
+           " ORDER BY ts DESC, uid DESC LIMIT ?")
+    try:
+        con = sqlite3.connect(DB_PATH, timeout=10)
+        con.row_factory = sqlite3.Row
+        try:
+            rows = con.execute(sql, (limit,)).fetchall()
+        finally:
+            con.close()
+    except Exception as e:
+        print("[cls] 归档回退失败: %s: %s" % (type(e).__name__, e), flush=True)
+        return []
+    return [_history_item("cls", r) for r in rows]
+
+
+_CLS_AID_RE = re.compile(r"/(?:detail|share/article)/(\d+)")
+_CLS_ART_CACHE: dict = {}
+
+
+def cls_article_id(url: str) -> str:
+    """从财联社文章链接（www.cls.cn/detail/xxx 或 api3 share/article/xxx）取文章 id。"""
+    m = _CLS_AID_RE.search(str(url or ""))
+    return m.group(1) if m else ""
+
+
+def fetch_cls_article(aid: str) -> dict:
+    """服务端代读财联社原文详情页（桌面版）的元信息与摘要。
+
+    财联社栏目稿是付费内容：详情页 articleDetail.content 为空，免费可得的是
+    brief 摘要（与归档的 text 一致）。返回 title/brief/column/time/price/paid/full/web_url。
+    """
+    if aid in _CLS_ART_CACHE:
+        return _CLS_ART_CACHE[aid]
+    web_url = "https://www.cls.cn/detail/%s" % aid
+    r = SESSION.get(web_url, headers={"User-Agent": UA, "Referer": "https://www.cls.cn/"},
+                    timeout=12)
+    if r.status_code != 200:
+        raise RuntimeError("详情页 HTTP %s" % r.status_code)
+    # 详情页响应头没有 charset，requests 的 apparent_encoding 偶发误判 latin-1 导致乱码
+    page_html = (r.content or b"").decode("utf-8", errors="replace")
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page_html, re.S)
+    if not m:
+        raise RuntimeError("详情页未找到 __NEXT_DATA__")
+    j = json.loads(m.group(1))
+    ad = (((j.get("props") or {}).get("pageProps") or {}).get("articleDetail")) or {}
+    if not isinstance(ad, dict) or not ad:
+        raise RuntimeError("详情页无 articleDetail")
+    raw_content = ad.get("content") or ""
+    full = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ",
+                                      _html.unescape(str(raw_content)))).strip()
+    ctime = ad.get("ctime")
+    t = (datetime.fromtimestamp(ctime, CN_TZ).strftime("%Y-%m-%d %H:%M:%S")
+         if isinstance(ctime, (int, float)) and ctime else "")
+    try:
+        price = float(ad.get("articlePrice") or 0)
+    except (TypeError, ValueError):
+        price = 0
+    col = ad.get("column") or {}
+    data = {
+        "aid": aid,
+        "title": ad.get("title") or "",
+        "brief": ad.get("brief") or "",
+        "column": col.get("columnName") if isinstance(col, dict) else "",
+        "time": t,
+        "price": price,
+        "paid": bool(price) and not full,
+        "full": full,
+        "web_url": web_url,
+    }
+    if len(_CLS_ART_CACHE) > 400:
+        _CLS_ART_CACHE.clear()
+    _CLS_ART_CACHE[aid] = data
+    return data
 
 
 def fetch_em724(page_size: int = 50) -> list[dict]:
@@ -342,6 +508,106 @@ def fetch_em_concept(code: str) -> list[dict]:
 
 
 # ══════════════════════════════════════════════════════════════════════
+# AI：识别财联社栏目稿对应的上市公司
+# ══════════════════════════════════════════════════════════════════════
+DS_URL = "https://api.deepseek.com/chat/completions"
+DS_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-flash")
+AI_TIMEOUT = 45
+AI_TTL = 6 * 3600
+
+AI_SYS_PROMPT = (
+    "你是A股研究员，擅长根据财联社栏目稿的线索识别对应的上市公司。"
+    "只能基于用户提供的文字和财联社标注的关联标的进行分析，不得编造公司未提及的业务、"
+    "客户或财务数据。输出只能是 JSON，不要任何额外文字。"
+)
+
+_AI_CACHE: dict = {}
+_AI_LOCK = threading.Lock()
+
+
+def _json_from_ai(s: str) -> dict:
+    s = (s or "").strip()
+    s = re.sub(r"^```(?:json)?\s*|\s*```$", "", s)
+    try:
+        return json.loads(s)
+    except Exception:
+        m = re.search(r"\{.*\}", s, re.S)
+        if m:
+            return json.loads(m.group(0))
+        raise
+
+
+def ai_cls_company(title: str, text: str, stocks: list[dict] | None = None) -> dict:
+    """调用 DeepSeek 分析财联社栏目稿对应的上市公司。结果按 标题+摘要 缓存 6 小时。"""
+    key = hashlib.sha1((title + "\n" + text).encode("utf-8")).hexdigest()
+    now = time.time()
+    with _AI_LOCK:
+        hit = _AI_CACHE.get(key)
+        if hit and now - hit[0] < AI_TTL:
+            return dict(hit[1], cached=True)
+    api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("服务端未配置 DEEPSEEK_API_KEY")
+    rel = "、".join("%s(%s)" % (s["name"], s["code"]) for s in (stocks or [])) or "（无）"
+    user_prompt = (
+        "请分析下面这篇财联社栏目稿对应的上市公司是哪家（文中公司名被隐去，常用「这家公司 / 这家企业」代称）。\n\n"
+        "标题：%s\n"
+        "正文摘要：%s\n"
+        "财联社原文标注的关联标的：%s\n\n"
+        "要求：\n"
+        "1. 判断文中主角是哪家上市公司；若文章是多家公司合集，列出主要涉及的公司（最多 6 家）。\n"
+        "2. 公司名称与代码优先从上面「关联标的」中选择；该列表为空或明显不符时，"
+        "可结合你的知识给出候选，但置信度必须标为「低」。\n"
+        "3. 每条 reason 要引用原文线索并说明与该公司业务的对应关系，30 字以内。\n"
+        "4. 只能列上市公司，不要列子公司、非上市主体；同一个股票代码只出现一次。\n"
+        "5. 严禁编造不存在的股票代码或公司业务。\n\n"
+        "只输出如下 JSON：\n"
+        '{"companies":[{"name":"简称","code":"6位代码","role":"主角|相关标的","reason":"..."}],'
+        '"confidence":"高|中|低","summary":"80字以内的结论"}'
+    ) % (title or "（无）", (text or "（无）")[:600], rel)
+    r = _request("POST", DS_URL,
+                 headers={"Authorization": "Bearer " + api_key,
+                          "Content-Type": "application/json"},
+                 json={"model": DS_MODEL, "temperature": 0.1,
+                       "response_format": {"type": "json_object"},
+                       "messages": [{"role": "system", "content": AI_SYS_PROMPT},
+                                    {"role": "user", "content": user_prompt}]},
+                 retries=1, timeout=AI_TIMEOUT)
+    body = r.json()
+    content = ((body.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+    data = _json_from_ai(content)
+    companies = []
+    seen_codes: set = set()
+    for c in (data.get("companies") or [])[:6]:
+        if not isinstance(c, dict):
+            continue
+        name = str(c.get("name") or "").strip()
+        code = re.sub(r"\D", "", str(c.get("code") or ""))[:6]
+        if not name and not code:
+            continue
+        if len(code) == 6:
+            if code in seen_codes:          # 同代码只保留第一条（避免子公司/重复项）
+                continue
+            seen_codes.add(code)
+        companies.append({
+            "name": name,
+            "code": code if len(code) == 6 else "",
+            "role": str(c.get("role") or "").strip() or "相关标的",
+            "reason": str(c.get("reason") or "").strip()[:80],
+        })
+    out = {
+        "companies": companies,
+        "confidence": str(data.get("confidence") or "").strip() or "低",
+        "summary": str(data.get("summary") or "").strip()[:300],
+        "related": stocks or [],
+        "model": DS_MODEL,
+    }
+    with _AI_LOCK:
+        _AI_CACHE[key] = (now, out)
+    return dict(out, cached=False)
+
+
+# ══════════════════════════════════════════════════════════════════════
 # TTL 缓存 + 后台预热
 # ══════════════════════════════════════════════════════════════════════
 class Cache:
@@ -373,12 +639,13 @@ WARM_KEYS = [("news", "cls"), ("news", "em"), ("news", "wscn"), ("news", "cctv")
              ("hot", "ths_hour"), ("hot", "ths_day"), ("hot", "em")]
 
 
-def resolve(column: str, source: str, **kw) -> dict:
-    """取一栏数据（带缓存）。返回 {name, items, extra}。"""
+def resolve(column: str, source: str, force: bool = False, **kw) -> dict:
+    """取一栏数据（带缓存）。force=True 时跳过缓存强制抓取。返回 {name, items, extra}。"""
     key = (column, source)
-    cached = CACHE.get(key)
-    if cached is not None:
-        return cached
+    if not force:
+        cached = CACHE.get(key)
+        if cached is not None:
+            return cached
     t0 = time.time()
     name, items, extra = "", [], {}
 
@@ -440,7 +707,7 @@ DB_PATH = os.environ.get("NEWS_DB") or os.path.join(BASE_DIR, "data", "news.db")
 _DDL = """
 CREATE TABLE IF NOT EXISTS news_item(
   source TEXT NOT NULL, uid TEXT NOT NULL, ts TEXT, title TEXT, text TEXT,
-  url TEXT, tags TEXT, importance INTEGER, first_seen TEXT NOT NULL,
+  url TEXT, tags TEXT, importance INTEGER, stocks TEXT, first_seen TEXT NOT NULL,
   PRIMARY KEY(source, uid));
 CREATE INDEX IF NOT EXISTS ix_news_ts ON news_item(ts);
 CREATE TABLE IF NOT EXISTS hot_snapshot(
@@ -449,6 +716,27 @@ CREATE TABLE IF NOT EXISTS hot_snapshot(
   price REAL, concepts TEXT, tag TEXT, updated_at TEXT NOT NULL,
   PRIMARY KEY(source, bucket, code));
 CREATE INDEX IF NOT EXISTS ix_hot_bucket ON hot_snapshot(source, bucket);
+CREATE TABLE IF NOT EXISTS ai_signals(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  news_uid TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'cls',
+  publish_time TEXT,
+  column_name TEXT,
+  title TEXT,
+  url TEXT,
+  code TEXT NOT NULL,
+  name TEXT,
+  role TEXT,
+  reason TEXT,
+  confidence TEXT,
+  is_related INTEGER DEFAULT 0,
+  summary TEXT,
+  model TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE(news_uid, code));
+CREATE INDEX IF NOT EXISTS ix_ai_signals_time ON ai_signals(publish_time);
+CREATE INDEX IF NOT EXISTS ix_ai_signals_code ON ai_signals(code);
 """
 
 _db_ready = False
@@ -456,7 +744,7 @@ _db_lock = threading.Lock()
 
 
 def db_init() -> None:
-    """建库建表（幂等）。"""
+    """建库建表（幂等），并给旧库补 stocks 列。"""
     global _db_ready
     with _db_lock:
         os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
@@ -464,6 +752,9 @@ def db_init() -> None:
         try:
             con.execute("PRAGMA journal_mode=WAL")
             con.executescript(_DDL)
+            cols = {r[1] for r in con.execute("PRAGMA table_info(news_item)")}
+            if "stocks" not in cols:
+                con.execute("ALTER TABLE news_item ADD COLUMN stocks TEXT")
             con.commit()
         finally:
             con.close()
@@ -496,13 +787,18 @@ def persist(column: str, source: str, items: list) -> None:
         try:
             if column == "news":
                 con.executemany(
-                    "INSERT OR IGNORE INTO news_item"
-                    "(source,uid,ts,title,text,url,tags,importance,first_seen)"
-                    " VALUES(?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO news_item"
+                    "(source,uid,ts,title,text,url,tags,importance,stocks,first_seen)"
+                    " VALUES(?,?,?,?,?,?,?,?,?,?)"
+                    " ON CONFLICT(source,uid) DO UPDATE SET stocks=excluded.stocks"
+                    " WHERE excluded.stocks IS NOT NULL AND excluded.stocks NOT IN ('', '[]')"
+                    " AND (news_item.stocks IS NULL OR news_item.stocks IN ('', '[]'))",
                     [(source, _uid(source, it), it.get("time") or "",
                       it.get("title") or "", it.get("text") or "", it.get("url") or "",
                       json.dumps(it.get("tags") or [], ensure_ascii=False),
-                      it.get("importance"), now) for it in items])
+                      it.get("importance"),
+                      json.dumps(it.get("stocks") or [], ensure_ascii=False),
+                      now) for it in items])
             elif column == "hot":
                 bucket = _hot_bucket(source)
                 con.executemany(
@@ -530,8 +826,120 @@ def persist(column: str, source: str, items: list) -> None:
               flush=True)
 
 
+def save_ai_signals(news_uid: str, publish_time: str, column: str, title: str,
+                    url: str, companies: list, confidence: str, summary: str,
+                    related: list, model: str) -> int:
+    """把一次 AI 识别结果写入 ai_signals（同 news_uid+code 覆盖更新）。"""
+    if not news_uid or not _db_ready:
+        return 0
+    related_codes = {str(s.get("code") or "") for s in (related or [])}
+    now = cn_now().strftime("%Y-%m-%d %H:%M:%S")
+    rows = []
+    for c in companies or []:
+        code = str(c.get("code") or "").strip()
+        if not re.fullmatch(r"\d{6}", code):
+            continue
+        rows.append((news_uid, "cls", publish_time or "", column or "", title or "",
+                     url or "", code, c.get("name") or "", c.get("role") or "",
+                     c.get("reason") or "", confidence or "", 1 if code in related_codes else 0,
+                     summary or "", model or "", now, now))
+    if not rows:
+        return 0
+    try:
+        con = sqlite3.connect(DB_PATH, timeout=10)
+        try:
+            con.executemany(
+                "INSERT INTO ai_signals(news_uid, source, publish_time, column_name, title,"
+                " url, code, name, role, reason, confidence, is_related, summary, model,"
+                " created_at, updated_at)"
+                " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+                " ON CONFLICT(news_uid, code) DO UPDATE SET"
+                " publish_time=excluded.publish_time, column_name=excluded.column_name,"
+                " title=excluded.title, url=excluded.url, name=excluded.name,"
+                " role=excluded.role, reason=excluded.reason, confidence=excluded.confidence,"
+                " is_related=excluded.is_related, summary=excluded.summary,"
+                " model=excluded.model, updated_at=excluded.updated_at",
+                rows)
+            con.commit()
+        finally:
+            con.close()
+    except Exception as e:
+        print("[db] ai_signals 写入失败: %s: %s" % (type(e).__name__, e), flush=True)
+        return 0
+    return len(rows)
+
+
+# ══════════════════════════════════════════════════════════════════════
+# 历史资讯翻页（读 SQLite 归档）
+# ══════════════════════════════════════════════════════════════════════
+HISTORY_SOURCE_NAMES = {"cls": "财联社电报", "em": "东财 7×24",
+                        "wscn": "华尔街见闻", "cctv": "新闻联播"}
+
+# 财联社只展示栏目稿（与 fetch_cls 的白名单一致），用 title 前缀下推到 SQL
+_CLS_TITLE_FILTER = "(" + " OR ".join(
+    "title LIKE '【%s%%'" % p for p in CLS_COLUMN_PREFIXES) + ")"
+
+
+def _history_item(source: str, row: sqlite3.Row) -> dict:
+    def _loads(s):
+        try:
+            v = json.loads(s) if s else []
+            return v if isinstance(v, list) else []
+        except Exception:
+            return []
+    return {
+        "time": row["ts"] or "",
+        "title": row["title"] or "",
+        "text": row["text"] or "",
+        "url": row["url"] or "",
+        "tags": _loads(row["tags"]),
+        "importance": row["importance"],
+        "stocks": _loads(row["stocks"]) if source == "cls" else [],
+    }
+
+
+def history_query(source: str, limit: int = 30, before_ts: str = "",
+                  before_uid: str = "", date: str = "") -> dict:
+    """从归档库翻页取历史资讯（按时间倒序，keyset 游标）。"""
+    if source not in HISTORY_SOURCE_NAMES:
+        raise ValueError("不支持的历史来源: %s" % source)
+    if not _db_ready:
+        raise RuntimeError("归档库未就绪")
+    limit = max(1, min(int(limit), 100))
+    where = ["source=?"]
+    args: list = [source]
+    if source == "cls":
+        where.append(_CLS_TITLE_FILTER)
+    if date:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            raise ValueError("date 格式应为 YYYY-MM-DD")
+        where.append("substr(ts,1,10)=?")
+        args.append(date)
+    if before_ts:
+        where.append("(ts < ? OR (ts = ? AND uid < ?))")
+        args += [before_ts, before_ts, before_uid or ""]
+    sql = ("SELECT uid, ts, title, text, url, tags, importance, stocks FROM news_item"
+           " WHERE " + " AND ".join(where) + " ORDER BY ts DESC, uid DESC LIMIT ?")
+    args.append(limit + 1)
+    con = sqlite3.connect(DB_PATH, timeout=10)
+    con.row_factory = sqlite3.Row
+    try:
+        rows = con.execute(sql, args).fetchall()
+    finally:
+        con.close()
+    has_more = len(rows) > limit
+    rows = rows[:limit]
+    items = [_history_item(source, r) for r in rows]
+    next_cursor = None
+    if has_more and rows:
+        next_cursor = {"ts": rows[-1]["ts"], "uid": rows[-1]["uid"]}
+    return {"source": source, "name": HISTORY_SOURCE_NAMES[source],
+            "items": items, "count": len(items), "has_more": has_more,
+            "next_cursor": next_cursor, "date": date or ""}
+
+
 def build_app(ttl: int, warm: bool = True):
-    from fastapi import FastAPI, HTTPException, Query
+    from fastapi import Body, FastAPI, HTTPException, Query
     from fastapi.responses import FileResponse, JSONResponse
 
     global CACHE
@@ -552,18 +960,89 @@ def build_app(ttl: int, warm: bool = True):
     @app.get("/api/feed")
     def api_feed(column: str = Query("news"), source: str = Query("cls"),
                  limit: int = Query(50, ge=1, le=100), channel: str | None = Query(None),
-                 date: str | None = Query(None), top: int = Query(50, ge=1, le=200)):
+                 date: str | None = Query(None), top: int = Query(50, ge=1, le=200),
+                 refresh: int = Query(0, ge=0, le=1)):
         try:
-            d = resolve(column, source, limit=limit, channel=channel, date=date, top=top)
+            d = resolve(column, source, force=bool(refresh),
+                        limit=limit, channel=channel, date=date, top=top)
         except Exception as e:
             return JSONResponse({"ok": False, "column": column, "source": source,
                                  "error": "%s: %s" % (type(e).__name__, e),
                                  "fetched_at": cn_now().strftime("%Y-%m-%d %H:%M:%S")})
+        # 给资讯条附带 uid，前端翻页时作为游标
+        items = ([dict(it, uid=_uid(source, it)) for it in d["items"]]
+                 if column == "news" else d["items"])
         return {"ok": True, "column": column, "source": source, "name": d["name"],
-                "count": len(d["items"]), "items": d["items"], "extra": d["extra"],
+                "count": len(items), "items": items, "extra": d["extra"],
                 "cached_age": CACHE.age((column, source)),
                 "elapsed": d["elapsed"],
                 "fetched_at": cn_now().strftime("%Y-%m-%d %H:%M:%S")}
+
+    @app.get("/api/history")
+    def api_history(source: str = Query("cls"), limit: int = Query(30, ge=1, le=100),
+                    before_ts: str = Query(""), before_uid: str = Query(""),
+                    date: str = Query("")):
+        try:
+            d = history_query(source, limit=limit, before_ts=before_ts,
+                              before_uid=before_uid, date=date)
+        except Exception as e:
+            return JSONResponse({"ok": False, "source": source,
+                                 "error": "%s: %s" % (type(e).__name__, e)})
+        return dict(d, ok=True)
+
+    @app.post("/api/cls_company")
+    def api_cls_company(payload: dict = Body(default={})):
+        """AI 分析一条财联社栏目稿对应的上市公司。"""
+        url = str(payload.get("url") or "")
+        title = str(payload.get("title") or "")
+        text = str(payload.get("text") or "")
+        publish_time = str(payload.get("time") or "")
+        stocks = []
+        item = None
+        # 优先用后端缓存里的同一条财联社资讯，避免客户端篡改内容
+        d = CACHE.get(("news", "cls")) if CACHE else None
+        if d and url:
+            for it in d.get("items") or []:
+                if it.get("url") == url:
+                    item = it
+                    title = it.get("title") or title
+                    text = it.get("text") or text
+                    stocks = it.get("stocks") or []
+                    publish_time = it.get("time") or publish_time
+                    break
+        if not stocks and isinstance(payload.get("stocks"), list):
+            stocks = [s for s in payload["stocks"]
+                      if isinstance(s, dict) and s.get("code") and s.get("name")][:20]
+        if not title and not text:
+            raise HTTPException(400, "title/text 不能为空")
+        try:
+            res = ai_cls_company(title, text, stocks)
+        except Exception as e:
+            return JSONResponse({"ok": False,
+                                 "error": "%s: %s" % (type(e).__name__, e)})
+        # 写入 ai_signals 表（供共振池 / 纸上验证回测使用）
+        news_uid = _uid("cls", item if item else {"url": url, "title": title, "text": text,
+                                                  "time": publish_time})
+        column = _cls_column(title, text) or ""
+        saved = save_ai_signals(news_uid, publish_time, column, title, url,
+                                res.get("companies") or [], res.get("confidence") or "",
+                                res.get("summary") or "", res.get("related") or stocks,
+                                res.get("model") or "")
+        res["ok"] = True
+        res["url"] = url
+        res["saved_signals"] = saved
+        return res
+
+    @app.get("/api/cls_article")
+    def api_cls_article(aid: str = Query(""), url: str = Query("")):
+        """财联社原文摘要（服务端代读桌面详情页，避免 share 链接在电脑上提示用 APP）。"""
+        a = (aid or "").strip() or cls_article_id(url)
+        if not re.fullmatch(r"\d{4,}", a):
+            return JSONResponse({"ok": False, "error": "缺少有效的财联社文章 id"})
+        try:
+            return dict(fetch_cls_article(a), ok=True)
+        except Exception as e:
+            return JSONResponse({"ok": False, "error": "%s: %s" % (type(e).__name__, e)})
 
     @app.get("/api/cctv_content")
     def api_cctv_content(url: str = Query(...)):

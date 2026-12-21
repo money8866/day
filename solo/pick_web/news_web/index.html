@@ -62,6 +62,40 @@ td.rk{width:44px;color:var(--dim);font-variant-numeric:tabular-nums}
 .news .imp{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:999px;
   padding:1px 9px;font-size:12px;margin-left:6px}
 .news .more{font-size:13.5px;color:var(--brand);cursor:pointer;margin-top:5px;display:inline-block}
+/* 财联社关联标的 + AI 识别公司 */
+.news .stocks{margin-top:6px;font-size:13.5px;color:#4a5568;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.news .stocks .lbl{color:var(--dim);font-size:12.5px}
+.news .stk{display:inline-flex;align-items:center;gap:5px;background:#eef7ee;color:#1e7a3c;
+  border:1px solid #d5ecd9;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;
+  text-decoration:none}
+.news a.stk:hover{background:#e0f2e3;border-color:#b7e0c0;text-decoration:underline}
+.news .stk .code{color:#5b8f6b;font-weight:400;font-size:12px}
+.news .aiwrap{margin-top:7px}
+.news .aibtn{font:inherit;font-size:13.5px;padding:4px 11px;border-radius:8px;border:1px dashed #9bb8e3;
+  background:#f5f9ff;color:var(--brand);cursor:pointer}
+.news .aibtn:disabled{opacity:.55;cursor:default}
+.news .aiout{margin-top:8px;background:#f7f9fc;border:1px solid #e1e8f2;border-radius:9px;
+  padding:10px 12px;font-size:14px;line-height:1.7}
+.news .aiout .hd{font-weight:700;font-size:15.5px}
+.news .aiout .hd .code{font-weight:400;margin-left:6px;font-size:13px}
+.news .aiout .conf{display:inline-block;margin-left:8px;font-size:12px;padding:1px 8px;
+  border-radius:999px;background:#e8f3ea;color:#1e7a3c;font-weight:600;vertical-align:middle}
+.news .aiout .conf.mid{background:#fff6e6;color:#b26a00}
+.news .aiout .conf.low{background:#fdecea;color:#c0392b}
+.news .aiout .row{margin-top:5px}
+.news .aiout .row b{color:#2b3a55}
+.news .aiout .note{color:var(--dim);font-size:12.5px;margin-top:6px}
+/* 历史翻页 */
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 16px;
+  border-bottom:1px solid var(--line);background:#fafbfe}
+.pager button{font:inherit;font-size:13.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;color:var(--brand);cursor:pointer;min-height:34px}
+.pager button:hover:not(:disabled){background:var(--chip)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .pginfo{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.pager .gap{flex:1 1 auto}
+.pager input{font:inherit;font-size:13.5px;padding:4px 8px;border:1px solid var(--line);
+  border-radius:8px;min-height:34px}
 .empty{padding:28px 16px;color:var(--dim);text-align:center;font-size:14px}
 .err{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 16px;
   font-size:14px;margin-bottom:12px;word-break:break-all}
@@ -128,6 +162,15 @@ td.rk{width:44px;color:var(--dim);font-variant-numeric:tabular-nums}
     <div id="news-err"></div>
     <div class="card">
       <h2><span id="news-title">财联社电报</span><span class="n" id="news-count"></span></h2>
+      <div class="pager" id="news-pager">
+        <button id="pg-latest" disabled>最新</button>
+        <button id="pg-prev" disabled>‹ 上一页</button>
+        <span class="pginfo" id="pg-info">—</span>
+        <button id="pg-next" disabled>下一页 ›</button>
+        <span class="gap"></span>
+        <input type="date" id="pg-date" aria-label="按日期查询">
+        <button id="pg-date-go">查该日</button>
+      </div>
       <ul class="news" id="news-list"><li class="empty">加载中…</li></ul>
     </div>
   </div>
@@ -175,11 +218,14 @@ td.rk{width:44px;color:var(--dim);font-variant-numeric:tabular-nums}
     </div>
   </div>
 
-  <div class="foot">每 5 分钟自动刷新 · 数据来自公开接口，仅供研究参考，不构成投资建议</div>
+  <div class="foot">点击「刷新」手动更新 · 数据来自公开接口，仅供研究参考，不构成投资建议</div>
 </div>
 
 <script>
 var S = {col:'news', src:'cls', hot:'ths_hour', timer:null};
+var LAST_NEWS = [];
+var NEWS = {name:'', pages:[], idx:0, date:'', loading:false};
+var PG_SIZE = 20;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -203,22 +249,98 @@ function renderNews(d){
     (d.cached_age!=null ? ' · 缓存'+d.cached_age+'s' : '');
   var el = document.getElementById('news-list');
   var items = d.items||[];
-  if(!items.length){ el.innerHTML='<li class="empty">暂无数据</li>'; return; }
+  LAST_NEWS = items;
+  if(!items.length){ el.innerHTML='<li class="empty">'+esc(d.emptyText||'暂无数据')+'</li>'; return; }
   el.innerHTML = items.map(function(x,i){
     var tags = (x.tags||[]).filter(Boolean).map(function(t){
       return '<span class="tg">'+esc(typeof t==='string'?t:JSON.stringify(t))+'</span>';}).join('');
     var imp = x.importance===2 ? '<span class="imp">重要</span>' : '';
     var title = x.title ? '<div class="h">'+esc(x.title)+'</div>' : '';
     var text = x.text ? '<div class="p">'+esc(x.text)+'</div>' : '';
+    var stocks = '';
+    if(S.src==='cls' && (x.stocks||[]).length){
+      stocks = '<div class="stocks"><span class="lbl">关联标的</span>'+
+        x.stocks.map(function(s){
+          var ths = 'https://stockpage.10jqka.com.cn/'+encodeURIComponent(s.code||'')+'/';
+          return '<a class="stk" href="'+esc(ths)+'" target="_blank" rel="noopener" title="同花顺行情">'+
+            esc(s.name)+'<span class="code">'+esc(s.code)+'</span></a>';
+        }).join('')+'</div>';
+    }
+    var ai = (S.src==='cls')
+      ? '<div class="aiwrap"><button class="aibtn" data-i="'+i+'">AI 分析对应公司</button>'+
+        '<div class="aiout" style="display:none"></div></div>' : '';
     var more = (S.src==='cctv' && x.url)
       ? '<span class="more" data-url="'+esc(x.url)+'" data-i="'+i+'">展开全文 ▾</span>' : '';
-    var src = x.url && S.src!=='cctv'
-      ? ' <a href="'+esc(x.url)+'" target="_blank" rel="noopener">原文</a>' : '';
-    return '<li><div class="t">'+esc(x.time)+tags+imp+src+'</div>'+title+text+more+'</li>';
+    var src = '';
+    if(x.url && S.src==='cls'){
+      src = ' <a href="'+esc(clsWebUrl(x.url))+'" target="_blank" rel="noopener">原文 ↗</a>';
+    }else if(x.url && S.src!=='cctv'){
+      src = ' <a href="'+esc(x.url)+'" target="_blank" rel="noopener">原文</a>';
+    }
+    return '<li><div class="t">'+esc(x.time)+tags+imp+src+'</div>'+title+text+stocks+ai+more+'</li>';
   }).join('');
   Array.prototype.forEach.call(el.querySelectorAll('.more'), function(a){
     a.onclick = function(){ loadCctv(a); };
   });
+  Array.prototype.forEach.call(el.querySelectorAll('.aibtn'), function(b){
+    b.onclick = function(){ askAiCompany(b); };
+  });
+}
+function askAiCompany(btn){
+  var i = Number(btn.getAttribute('data-i'));
+  var x = LAST_NEWS[i]; if(!x) return;
+  var box = btn.parentNode.querySelector('.aiout');
+  box.style.display = 'block';
+  box.innerHTML = '<span class="mute">AI 分析中，约 10~30 秒…</span>';
+  btn.disabled = true;
+  fetch('api/cls_company', {method:'POST', cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({url:x.url||'', title:x.title||'', text:x.text||'',
+                           time:x.time||'', stocks:x.stocks||[]})})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      btn.disabled = false;
+      if(!d.ok){ box.innerHTML = '<span class="mute">分析失败：'+esc(d.error||'未知错误')+'</span>'; return; }
+      renderAiCompany(box, d);
+    }).catch(function(e){
+      btn.disabled = false;
+      box.innerHTML = '<span class="mute">请求失败：'+esc(e)+'</span>';
+    });
+}
+function renderAiCompany(box, d){
+  var cs = d.companies||[];
+  var main = null, others = [];
+  for(var k=0;k<cs.length;k++){
+    if(!main && cs[k].role==='主角') main = cs[k];
+  }
+  if(!main && cs.length) main = cs[0];
+  for(var j=0;j<cs.length;j++){ if(cs[j]!==main) others.push(cs[j]); }
+  var conf = d.confidence||'';
+  var confCls = conf==='高' ? '' : (conf==='中' ? ' mid' : ' low');
+  var html = '';
+  if(main){
+    html += '<div class="hd">'+esc(main.name)+'<span class="code">'+esc(main.code||'')+'</span>'+
+      (conf?'<span class="conf'+confCls+'">置信度 '+esc(conf)+'</span>':'')+'</div>';
+  }else{
+    html += '<div class="hd mute">未识别出明确标的'+
+      (conf?'<span class="conf'+confCls+'">置信度 '+esc(conf)+'</span>':'')+'</div>';
+  }
+  if(d.summary) html += '<div class="row">'+esc(d.summary)+'</div>';
+  if(main && main.reason) html += '<div class="row"><b>依据：</b>'+esc(main.reason)+'</div>';
+  if(others.length){
+    html += '<div class="row"><b>其他标的：</b>'+others.map(function(c){
+      return esc(c.name)+' <span class="code">'+esc(c.code||'')+'</span>'+
+        (c.reason?'（'+esc(c.reason)+'）':'');
+    }).join('；')+'</div>';
+  }
+  html += '<div class="note">AI 分析仅供参考，不构成投资建议'+
+    (d.cached?' · 缓存结果':'')+'</div>';
+  box.innerHTML = html;
+}
+/* 财联社原文链接 → 网页版详情页（分享链接 api3 share/article 在电脑上会报错/提示用APP） */
+function clsWebUrl(u){
+  var m = String(u||'').match(/\/(?:detail|share\/article)\/(\d+)/);
+  return m ? ('https://www.cls.cn/detail/' + m[1]) : (u||'');
 }
 function loadCctv(a){
   var url=a.getAttribute('data-url');
@@ -232,14 +354,144 @@ function loadCctv(a){
     a.remove();
   });
 }
-function loadNews(){
+function setPagerBusy(busy){
+  if(busy){
+    ['pg-prev','pg-next','pg-latest','pg-date-go'].forEach(function(id){
+      document.getElementById(id).disabled = true;
+    });
+  }else{
+    updatePager();
+  }
+}
+function updatePager(){
+  var p = NEWS.pages[NEWS.idx] || {};
+  var items = p.items || [];
+  var info = '第 ' + (NEWS.idx + 1) + ' 页';
+  if(NEWS.date) info += ' · ' + NEWS.date;
+  if(items.length){
+    var lo = (items[items.length-1].time||'').slice(5,16);
+    var hi = (items[0].time||'').slice(5,16);
+    if(lo && hi) info += ' · ' + lo + ' ~ ' + hi;
+  }
+  document.getElementById('pg-info').textContent = info;
+  document.getElementById('pg-prev').disabled = (NEWS.idx <= 0);
+  document.getElementById('pg-latest').disabled = (NEWS.idx <= 0 && !NEWS.date);
+  var canNext;
+  if(NEWS.idx < NEWS.pages.length - 1) canNext = true;
+  else if(p.hasNext === false) canNext = false;
+  else if(p.hasNext === true) canNext = true;
+  else canNext = (NEWS.idx === 0 ? items.length > 0 : false);
+  document.getElementById('pg-next').disabled = !canNext;
+}
+function renderNewsPage(){
+  var p = NEWS.pages[NEWS.idx];
+  if(!p) return;
+  renderNews({name: NEWS.name, items: p.items || [], count: (p.items||[]).length,
+              cached_age: p.cached_age, emptyText: p.emptyText});
+}
+function loadNews(force){
   var err=document.getElementById('news-err'); err.innerHTML='';
   document.getElementById('news-list').innerHTML='<li class="empty">加载中…</li>';
-  api('api/feed?column=news&source='+S.src+'&limit=60').then(function(d){
+  document.getElementById('pg-info').textContent='—';
+  setPagerBusy(true);
+  api('api/feed?column=news&source='+S.src+'&limit=60'+(force?'&refresh=1':'')).then(function(d){
     if(!d.ok){ err.innerHTML='<div class="err">'+esc(d.error)+'</div>';
-      document.getElementById('news-list').innerHTML='<li class="empty">该来源暂时不可用</li>'; return; }
-    renderNews(d); stamp(d.fetched_at);
+      document.getElementById('news-list').innerHTML='<li class="empty">该来源暂时不可用</li>';
+      setPagerBusy(false); return; }
+    NEWS.name = d.name || '';
+    NEWS.date = '';
+    NEWS.idx = 0;
+    NEWS.loading = false;
+    NEWS.pages = [{items: d.items||[], cached_age: d.cached_age, hasNext: null}];
+    renderNewsPage();
+    updatePager();
+    stamp(d.fetched_at);
   }).catch(function(e){
+    err.innerHTML='<div class="err">请求失败：'+esc(e)+'</div>';
+    setPagerBusy(false);
+  });
+}
+function latestNewsPage(){
+  if(NEWS.date){ loadNews(); return; }
+  if(NEWS.idx <= 0) return;
+  NEWS.idx = 0; renderNewsPage();
+}
+function prevNewsPage(){
+  if(NEWS.loading || NEWS.idx <= 0) return;
+  NEWS.idx -= 1; renderNewsPage();
+}
+function nextNewsPage(){
+  if(NEWS.loading) return;
+  var p = NEWS.pages[NEWS.idx];
+  if(!p) return;
+  if(NEWS.idx < NEWS.pages.length - 1){ NEWS.idx += 1; renderNewsPage(); return; }
+  if(p.hasNext === false) return;
+  var cursor = p.nextCursor;
+  if(!cursor){
+    if(NEWS.idx === 0 && (p.items||[]).length){
+      var last = p.items[p.items.length-1];
+      cursor = {ts: last.time || '', uid: last.uid || ''};
+    } else {
+      return;
+    }
+  }
+  if(!cursor.ts) return;
+  var at = NEWS.idx;
+  NEWS.loading = true;
+  setPagerBusy(true);
+  document.getElementById('pg-info').textContent = '加载中…';
+  var q = 'api/history?source='+encodeURIComponent(S.src)+'&limit='+PG_SIZE+
+          '&before_ts='+encodeURIComponent(cursor.ts)+
+          '&before_uid='+encodeURIComponent(cursor.uid||'');
+  if(NEWS.date) q += '&date='+encodeURIComponent(NEWS.date);
+  api(q).then(function(d){
+    NEWS.loading = false;
+    if(NEWS.idx !== at){ setPagerBusy(false); return; }
+    if(!d.ok){
+      setPagerBusy(false);
+      document.getElementById('pg-info').textContent = '加载失败：'+(d.error||'');
+      return;
+    }
+    var cur = NEWS.pages[at];
+    if(!(d.items||[]).length){
+      cur.hasNext = false;
+      setPagerBusy(false);
+      return;
+    }
+    NEWS.pages.push({items: d.items, nextCursor: d.next_cursor, hasNext: !!d.has_more});
+    NEWS.idx = at + 1;
+    renderNewsPage();
+    setPagerBusy(false);
+    var bar = document.getElementById('pg-info');
+    if(bar && bar.scrollIntoView) bar.scrollIntoView({behavior:'smooth', block:'start'});
+  }).catch(function(e){
+    NEWS.loading = false;
+    setPagerBusy(false);
+    document.getElementById('pg-info').textContent = '请求失败：'+e;
+  });
+}
+function loadNewsByDate(ds){
+  if(!ds) return;
+  var err=document.getElementById('news-err'); err.innerHTML='';
+  document.getElementById('news-list').innerHTML='<li class="empty">加载中…</li>';
+  setPagerBusy(true);
+  api('api/history?source='+encodeURIComponent(S.src)+'&limit='+PG_SIZE+
+      '&date='+encodeURIComponent(ds)).then(function(d){
+    if(!d.ok){
+      setPagerBusy(false);
+      err.innerHTML='<div class="err">'+esc(d.error)+'</div>';
+      document.getElementById('news-list').innerHTML='<li class="empty">查询失败</li>'; return;
+    }
+    NEWS.date = ds;
+    NEWS.name = d.name || NEWS.name;
+    NEWS.idx = 0;
+    NEWS.loading = false;
+    NEWS.pages = [{items: d.items || [], nextCursor: d.next_cursor,
+                   hasNext: !!d.has_more, emptyText: ds + ' 暂无记录'}];
+    renderNewsPage();
+    updatePager();
+  }).catch(function(e){
+    setPagerBusy(false);
     err.innerHTML='<div class="err">请求失败：'+esc(e)+'</div>';
   });
 }
@@ -316,8 +568,8 @@ function renderCls(){
         '<span class="m">'+fmtPct(x.pct)+' · '+fmtHeat(x.heat)+'</span></li>';
     }).join('')+'</ul>';
 }
-function loadCls(){
-  api('api/feed?column=hot&source=ths_day').then(function(d){
+function loadCls(force){
+  api('api/feed?column=hot&source=ths_day'+(force?'&refresh=1':'')).then(function(d){
     if(!d.ok){ document.getElementById('cls-chips').innerHTML=
       '<span class="mute" style="font-size:14px">归类失败：'+esc(d.error)+'</span>'; return; }
     CLS.list = clsAgg(d.items||[]);
@@ -329,9 +581,10 @@ function loadCls(){
       '<span class="mute" style="font-size:14px">请求失败：'+esc(e)+'</span>';
   });
 }
-function loadHot(){
-  loadCls();
-  api('api/feed?column=hot&source='+S.hot).then(function(d){
+function loadHot(force){
+  loadCls(force);
+  var f = force ? '&refresh=1' : '';
+  api('api/feed?column=hot&source='+S.hot+f).then(function(d){
     if(d.ok) renderThs(d);
     else document.getElementById('ths-body').innerHTML=
       '<tr><td colspan="7" class="empty">'+esc(d.error)+'</td></tr>';
@@ -339,7 +592,7 @@ function loadHot(){
     document.getElementById('ths-body').innerHTML=
       '<tr><td colspan="7" class="empty">请求失败：'+esc(e)+'</td></tr>';
   });
-  api('api/feed?column=hot&source=em&top=50').then(function(d){
+  api('api/feed?column=hot&source=em&top=50'+f).then(function(d){
     if(d.ok){ renderEm(d); stamp(d.fetched_at); }
     else document.getElementById('em-body').innerHTML=
       '<tr><td colspan="6" class="empty">'+esc(d.error)+'</td></tr>';
@@ -364,7 +617,7 @@ function loadConcept(){
 
 /* ---------------- 交互 ---------------- */
 function stamp(t){
-  if(t) document.getElementById('stamp').textContent='更新于 '+t+' · 每5分钟自动刷新';
+  if(t) document.getElementById('stamp').textContent='更新于 '+t+' · 手工刷新';
 }
 function load(){
   if(S.col==='news') loadNews(); else loadHot();
@@ -390,14 +643,18 @@ document.querySelectorAll('#panel-hot .src').forEach(function(b){
     b.classList.add('on'); S.hot=b.getAttribute('data-src'); loadHot();
   };
 });
-document.getElementById('btn-refresh').onclick=loadNews;
-document.getElementById('btn-refresh-hot').onclick=loadHot;
+document.getElementById('btn-refresh').onclick=function(){ loadNews(true); };
+document.getElementById('btn-refresh-hot').onclick=function(){ loadHot(true); };
+document.getElementById('pg-prev').onclick=prevNewsPage;
+document.getElementById('pg-next').onclick=nextNewsPage;
+document.getElementById('pg-latest').onclick=latestNewsPage;
+document.getElementById('pg-date-go').onclick=function(){
+  loadNewsByDate(document.getElementById('pg-date').value);
+};
 document.getElementById('btn-concept').onclick=loadConcept;
 document.getElementById('q-code').onkeydown=function(e){ if(e.key==='Enter') loadConcept(); };
 
 load();
-S.timer=setInterval(load, 300000);      /* 5 分钟 */
-document.addEventListener('visibilitychange', function(){ if(!document.hidden) load(); });
 </script>
 </body>
 </html>
