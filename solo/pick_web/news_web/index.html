@@ -262,7 +262,7 @@ function renderNews(d){
       stocks = '<div class="stocks"><span class="lbl">关联标的</span>'+
         x.stocks.map(function(s){
           var ths = 'https://stockpage.10jqka.com.cn/'+encodeURIComponent(s.code||'')+'/';
-          return '<a class="stk" href="'+esc(ths)+'" target="_blank" rel="noopener" title="同花顺行情">'+
+          return '<a class="stk" href="'+esc(ths)+'" target="thsStock" title="同花顺行情">'+
             esc(s.name)+'<span class="code">'+esc(s.code)+'</span></a>';
         }).join('')+'</div>';
     }

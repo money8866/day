@@ -1,11 +1,11 @@
 {
-  "last_rebalance_date": "2026-12-03",
-  "holding_code": "159516",
-  "holding_name": "半导体设备",
-  "buy_price": 0.585,
-  "score_at_buy": 97.65,
-  "momentum_at_buy": 11.43,
-  "rsi_at_buy": 60.9,
-  "ige_at_buy": 68.82400011668119,
-  "rebalance_count": 13
+  "last_rebalance_date": "2026-12-22",
+  "holding_code": "159851",
+  "holding_name": "金融科技",
+  "buy_price": 0.575,
+  "score_at_buy": 94.12,
+  "momentum_at_buy": 13.41,
+  "rsi_at_buy": 53.19,
+  "ige_at_buy": 62.10616562692094,
+  "rebalance_count": 14
 }

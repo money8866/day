@@ -254,8 +254,8 @@ async function loadList() {
     const st = r.track_status || '', ind = indOf(r);
     return '<tr data-i="' + i + '">' +
       '<td class="sticky"><span class="code">' + esc(r.pick_date) + '</span><br>' +
-        '<a class="scode" href="' + thsUrl(r.ts_code) + '" target="_blank" rel="noopener">' + esc(r.ts_code) + '</a> ' +
-        '<a class="name" href="' + thsUrl(r.ts_code) + '" target="_blank" rel="noopener">' + esc(r.stock_name) + '</a></td>' +
+        '<a class="scode" href="' + thsUrl(r.ts_code) + '" target="thsStock">' + esc(r.ts_code) + '</a> ' +
+        '<a class="name" href="' + thsUrl(r.ts_code) + '" target="thsStock">' + esc(r.stock_name) + '</a></td>' +
       '<td><span class="strat">' + esc(r.strategy_name) + '</span></td>' +
       '<td class="sig' + (r.pct_chg < 0 ? ' sell' : '') + '">' + esc(r.signal || '—') + '</td>' +
       '<td>' + (r.concept ? '<span class="cn">' + esc(r.concept) + '</span>' : '<span class="mute">—</span>') + '</td>' +
