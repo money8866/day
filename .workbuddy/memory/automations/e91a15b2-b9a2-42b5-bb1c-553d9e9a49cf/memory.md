@@ -293,3 +293,11 @@
 - **微信未送达**：bridge_status session_active=false、token 27.23h（basis=msg）、token_near_expiry=true、push_count=3/10（无配额告警）；`acquire_token` 35 秒内无新入站消息；push(auto_acquire=true) 本地拦截 SESSION_NOT_READY 未发出。按惯例未用 FORCE_PUSH。
 - **兜底**：Agent Mail 发至 `stock1975@qq.com`（skip_confirmation=true），`queued=true`，正文含完整预警 + 微信恢复指引。
 - **待办**：恢复微信需用户手机给 ClawBot 发一条消息；否则 14:30 任务同样走邮件兜底。
+
+### 2026-12-24 11:30（slot=1130）— 成功（微信直推，无需刷新）
+- 脚本正常，股票池 5575 只（停牌 1），输出 `realtime_20261224.csv` / `etf_realtime_20261224.csv`（ETF 69→68 只）。
+- 关键读数：广度 49.1%（2634↑/2732↓，较 12-23 的 17.7% 回升），涨停 52 / 跌停 8，半日成交 7857 亿（预估全日 12126 亿，缩量），5日均 39.6% vs 20日均 51.3%（-11.7pp）✗未改善。
+- 判定：市场广度✗未过（改善方向✗／底线✓）；主线**医药生物**（连续强态 120 日，超额20日 2.8%，由前次煤炭切换）；短线赚钱效应✗未过（晋级率 21.2%✓、昨涨停均值 +0.48%✓、上涨比 **48.5%** 16/33✗；近3日 43.8%→58.8%→48.5%，连续性 0 日）。
+- 前日对照 20261223：广度 13.0%、涨停 33、跌停 21、炸板率 35.3%、晋级率 14.7%、全日成交 13190.0 亿、建议仓位 20% → 上一交易日 S4（持续 3 日），当前仍 **S4**，参考仓位 10%（消息明确「仅预警参考、非最终仓位建议」，时点折扣已计入）。
+- 盘后仓位基准不可用（基准日 20261103 距今 51 自然日 > max_age_days 7）→ 未额外收紧。
+- **微信推送成功**：bridge_status session_active=true、token 3.51h（basis=msg）、push_count=0/10、credentials_stale=false、token_near_expiry=false、quota_warning=false → 直推 HTTP 200，无需 acquire_token、无需邮件兜底。
