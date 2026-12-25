@@ -38,6 +38,7 @@ LOOSE = {
     "gap_max": 4.0,
     "trend_win": 20,
     "trend_min": 15.0,
+    "trend_max": 0,     # 0 = 宽口径不设趋势上限（默认 25 留给 SPEC/线上）
     "pullback_days": 20,
     "pullback_min": 3.0,
     "pullback_max": 25.0,
@@ -46,23 +47,25 @@ LOOSE = {
     "shrink_min": 0.0,
     "shrink_max": 1.2,
     "ma20_keep": 0.93,
+    "pb_ma20_keep": 0.90,
     "close_pos_min": 0.5,
     "vol_win": 5,
     "volr_min": 1.0,
-    "volr_max": 0.0,
     "vol20_base": 20,
     "vol20r_max": 0.0,
     "ma20_ratio_max": 0.0,
     "first_lookback": 10,
+    "prior_max": 99,    # 宽口径不启用「第一根」过滤，仅落盘 prior_cnt 供离线重筛
 }
 
-# 标定口径 V6.0（= 用户拍板 + fox_v6.DEFAULT_PARAMS 的其余默认硬条件）
+# 标定口径 V6.3（平衡档：20261225 用户选定，信号量 36→212）
 SPEC = dict(LOOSE)
-SPEC.update({"signal_max": 6.0, "gap_max": 1.5, "trend_min": 20.0, "trend_max": 25.0,
+SPEC.update({"signal_max": 6.0, "gap_max": 1.5, "trend_min": 18.0, "trend_max": 25.0,
              "pullback_min": 5.0, "pullback_max": 15.0,
              "shrink_min": 0.4, "shrink_max": 0.9, "ma20_keep": 0.97,
-             "close_pos_min": 0.6, "volr_min": 1.2, "volr_max": 3.0,
-             "vol20r_max": 1.5, "ma20_ratio_max": 1.08})
+             "pb_ma20_keep": 0.97,
+             "close_pos_min": 0.6, "volr_min": 1.2,
+             "vol20r_max": 0.0, "ma20_ratio_max": 1.12, "prior_max": 1})
 
 _END = ""
 _IDX = None
@@ -136,31 +139,26 @@ def _pct(x):
 
 
 def _score_vec(S, p):
-    """与 fox_v6.score_row 同口径的向量化评分（趋势20+回踩15+结构20+走强25+缩量10+位置10）"""
+    """与 fox_v6.score_row 同口径的向量化评分（回踩18 + 结构22 + 走强27 + 缩量13 + 位置9 + 第一根11）"""
     p = fox_v6.merged(p)
 
-    # 趋势强度
-    r20 = pd.to_numeric(S.v6_ret20, errors="coerce")
-    lo = float(p["trend_min"])
-    hi = float(p.get("trend_max") or 0.0) or 25.0
-    f_tr = np.where(r20 < lo, np.maximum(0.0, (r20 - 5.0) / max(lo - 5.0, 1e-6)),
-                    np.where(r20 <= hi, 1.0, np.maximum(0.0, 1.0 - (r20 - hi) / 40.0)))
+    # 回踩充分度：10% 最优，向 5%/15% 衰减
+    f_pb = np.maximum(0.0, 1.0 - (pd.to_numeric(S.v6_pb, errors="coerce") - 10.0).abs() / 5.0)
 
-    # 回踩充分度：8% 最优
-    f_pb = np.maximum(0.0, 1.0 - (pd.to_numeric(S.v6_pb, errors="coerce") - 8.0).abs() / 8.0)
-
-    # 结构保持：low/MA20 ≥ 1.0 满分，ma20_keep→0
-    lm = pd.to_numeric(S.v6_low_ma20, errors="coerce")
+    # 结构保持：信号日 low/MA20 (10) + 回踩窗最低 low/MA20 (15)
     keep = float(p["ma20_keep"])
-    f_st = np.clip((lm - keep) / max(1.0 - keep, 1e-6), 0.0, 1.0)
+    pk = float(p.get("pb_ma20_keep") or keep)
+    lm = pd.to_numeric(S.v6_low_ma20, errors="coerce")
+    plm = pd.to_numeric(S.v6_pb_low_ma20, errors="coerce")
+    f_st1 = np.clip((lm - keep) / max(1.0 - keep, 1e-6), 0.0, 1.0)
+    f_st2 = np.clip((plm - pk) / max(1.0 - pk, 1e-6), 0.0, 1.0)
 
-    # 重新走强：收盘位置甜区 [0.7, 0.85]（0.7 以下未走强；0.85 以上追高退货）+ 量比温和（1.5~2.5 最优）
+    # 重新走强：收盘位置 20（甜区 0.70~0.85）+ 量比 10（甜区 1.2~1.8）
     cp = pd.to_numeric(S.v6_close_pos, errors="coerce")
     f_cp = np.where(cp < 0.7, np.clip(cp / 0.7, 0.0, 1.0),
-                    np.where(cp <= 0.85, 1.0, np.maximum(0.0, 1.0 - (cp - 0.85) / 0.15)))
+                    np.where(cp <= 0.85, 1.0, np.maximum(0.0, (1.0 - cp) / 0.15)))
     vr = pd.to_numeric(S.v6_volr, errors="coerce")
-    f_vr = np.where(vr < 1.5, np.maximum(0.0, (vr - 1.0) / 0.5),
-                    np.where(vr <= 2.5, 1.0, np.maximum(0.0, 1.0 - (vr - 2.5) / 2.5)))
+    f_vr = np.where(vr <= 1.8, 1.0, np.maximum(0.0, 1.0 - (vr - 1.8) / 1.2))
 
     # 缩量：甜区 [0.6, 0.8]
     sr = pd.to_numeric(S.v6_shrink, errors="coerce")
@@ -170,16 +168,21 @@ def _score_vec(S, p):
                     np.where(sr <= 0.8, 1.0,
                              np.maximum(0.0, (sr_max - sr) / max(sr_max - 0.8, 1e-6))))
 
-    # 位置：收盘/MA20 ≤1.02 满分
+    # 位置：收盘/MA20 ≤1.05 满分，>1.05 递减至 1.12
     mr = pd.to_numeric(S.v6_ma20_ratio, errors="coerce")
     f_pos = np.where(mr <= 0, 0.0,
-                     np.where(mr <= 1.02, 1.0, np.maximum(0.0, 1.0 - (mr - 1.02) / 0.10)))
+                     np.where(mr <= 1.05, 1.0, np.maximum(0.0, (1.12 - mr) / 0.07)))
 
-    z = pd.DataFrame({"a": f_tr, "b": f_pb, "c": f_st, "d": f_cp, "e": f_vr,
-                      "f": f_sr, "g": f_pos}).fillna(0.0)
-    return (z.a.clip(0, 1) * 20 + z.b.clip(0, 1) * 15 + z.c.clip(0, 1) * 20
-            + (z.d.clip(0, 1) * 15 + z.e.clip(0, 1) * 10)
-            + z.f.clip(0, 1) * 10 + z.g.clip(0, 1) * 10).round(1)
+    # 第一根：窗口内无更早中阳满分
+    pc = pd.to_numeric(S.v6_prior_cnt, errors="coerce").fillna(99)
+    f_first = np.where(pc <= 0, 1.0, 0.0)
+
+    z = pd.DataFrame({"b": f_pb, "c1": f_st1, "c2": f_st2, "d": f_cp, "e": f_vr,
+                      "f": f_sr, "g": f_pos, "h": f_first}).fillna(0.0)
+    return (z.b.clip(0, 1) * 18 + z.c1.clip(0, 1) * 9 + z.c2.clip(0, 1) * 13
+            + z.d.clip(0, 1) * 18 + z.e.clip(0, 1) * 9
+            + z.f.clip(0, 1) * 13 + z.g.clip(0, 1) * 9
+            + z.h.clip(0, 1) * 11).round(1)
 
 
 def block(sub, label, keys=None):
@@ -215,19 +218,18 @@ def apply_params(S, p):
     q = q[q.v6_pb <= p["pullback_max"]]
     q = q[q.v6_shrink <= p["shrink_max"]]
     q = q[q.v6_low_ma20 >= p["ma20_keep"]]
+    q = q[q.v6_pb_low_ma20 >= p["pb_ma20_keep"]]
     q = q[q.v6_close_pos >= p["close_pos_min"]]
     q = q[q.v6_volr >= p["volr_min"]]
     q = q[q.v6_gap <= p["gap_max"]]
     if float(p.get("shrink_min") or 0.0) > 0:
         q = q[q.v6_shrink >= p["shrink_min"]]
-    if float(p.get("volr_max") or 0.0) > 0:
-        q = q[q.v6_volr <= p["volr_max"]]
     if float(p.get("vol20r_max") or 0.0) > 0:
         q = q[q.v6_vol20r <= p["vol20r_max"]]
     if float(p.get("ma20_ratio_max") or 0.0) > 0:
         q = q[q.v6_ma20_ratio <= p["ma20_ratio_max"]]
-    if p.get("first_lookback"):
-        q = q[q.v6_prior_cnt <= 0]
+    if p.get("prior_max") is not None and int(p["prior_max"]) >= 0:
+        q = q[q.v6_prior_cnt <= int(p["prior_max"])]
     return q
 
 
@@ -241,15 +243,15 @@ def grid_search(S):
             for pullback_max in (12.0, 15.0, 20.0):
                 for signal_max in (6.0, 7.0):
                     for volr_min in (1.0, 1.2, 1.5):
-                        for ma20_ratio_max in (1.05, 1.08, 0.0):
+                        for pb_ma20_keep in (0.95, 0.97, 1.0):
                             p = dict(SPEC)
                             p.update({"trend_min": trend_min, "pullback_min": pullback_min,
                                       "pullback_max": pullback_max, "signal_max": signal_max,
-                                      "volr_min": volr_min, "ma20_ratio_max": ma20_ratio_max})
+                                      "volr_min": volr_min, "pb_ma20_keep": pb_ma20_keep})
                             q = apply_params(S, p)
                             r = {"trend": trend_min, "pb_min": pullback_min, "pb_max": pullback_max,
                                  "sig_max": signal_max, "volr": volr_min,
-                                 "mr_max": ma20_ratio_max, "n": len(q)}
+                                 "pbkeep": pb_ma20_keep, "n": len(q)}
                             for h in (1, 5, 10, 20, 60):
                                 d = pd.to_numeric(q.get(f"fwd{h}"), errors="coerce").dropna()
                                 r[f"f{h}"] = d.mean() if len(d) else np.nan
@@ -259,20 +261,20 @@ def grid_search(S):
     if G.empty:
         print("无组合")
         return G
-    G = G.sort_values("f20", ascending=False)
-    print(f"{'趋势':>5} {'回撤':>9} {'涨上限':>6} {'放量':>5} {'收盘/MA20':>9} {'n':>6} "
-          f"{'f1':>7} {'f5':>8} {'f10':>8} {'f20':>8} {'f60':>8} {'胜20':>6}")
+    G = G[G.n >= 20].sort_values("f10", ascending=False)
+    print(f"{'趋势':>5} {'回撤':>9} {'涨上限':>6} {'放量':>5} {'回踩窗/MA20':>10} {'n':>6} "
+          f"{'f1':>7} {'f5':>8} {'f10':>8} {'f20':>8} {'f60':>8} {'胜10':>6}")
     for _, r in G.head(20).iterrows():
         print(f"{r.trend:>5.0f} {r.pb_min:>4.0f}~{r.pb_max:<5.0f} {r.sig_max:>6.1f} "
-              f"{r.volr:>5.1f} {(r.mr_max if r.mr_max else '无'):>9} "
+              f"{r.volr:>5.1f} {r.pbkeep:>10.2f} "
               f"{int(r.n):>6d} {_pct(r.f1):>7} {_pct(r.f5):>8} {_pct(r.f10):>8} "
-              f"{_pct(r.f20):>8} {_pct(r.f60):>8} {r.w20 * 100:>5.0f}%")
+              f"{_pct(r.f20):>8} {_pct(r.f60):>8} {r.w10 * 100:>5.0f}%")
     print("\n—— 尾部 5 组（对照）——")
     for _, r in G.tail(5).iterrows():
         print(f"{r.trend:>5.0f} {r.pb_min:>4.0f}~{r.pb_max:<5.0f} {r.sig_max:>6.1f} "
-              f"{r.volr:>5.1f} {(r.mr_max if r.mr_max else '无'):>9} "
+              f"{r.volr:>5.1f} {r.pbkeep:>10.2f} "
               f"{int(r.n):>6d} {_pct(r.f1):>7} {_pct(r.f5):>8} {_pct(r.f10):>8} "
-              f"{_pct(r.f20):>8} {_pct(r.f60):>8} {r.w20 * 100:>5.0f}%")
+              f"{_pct(r.f20):>8} {_pct(r.f60):>8} {r.w10 * 100:>5.0f}%")
     return G
 
 
@@ -314,7 +316,7 @@ def main():
     print(f"[foxv6] 明细已保存 {CSV_PATH}")
 
     print("\n" + "═" * 110)
-    print("一、标定口径 V6.1：前20日20%~25% · 回撤5~15% · 缩量0.4~0.9 · 低点≥0.97×MA20 · 收盘位≥0.6 · 3%~6%中阳 · 放量1.2~3.0× · 收盘/MA20≤1.08 · 第一根")
+    print("一、标定口径 V6.3（平衡档）：前20日18%~25% · 回撤5~15% · 缩量0.4~0.9 · 信号日/回踩窗低点≥0.97×MA20 · 收盘位≥0.6 · 3%~6%中阳 · 放量≥1.2× · 收盘/MA20≤1.12 · 更早中阳≤1根")
     print("═" * 110)
     Q = apply_params(S, SPEC)
     block(Q, "口径内全样本")
@@ -329,16 +331,20 @@ def main():
     base = dict(SPEC)
     for label, patch in (
         ("趋势下限放宽到 15%", {"trend_min": 15.0}),
-        ("趋势下限收紧到 25%", {"trend_min": 25.0}),
+        ("趋势下限收紧到 20%", {"trend_min": 20.0}),
+        ("趋势下限收紧到 22%", {"trend_min": 22.0}),
         ("回撤下限回到 3%", {"pullback_min": 3.0}),
         ("回撤上限收到 12%", {"pullback_max": 12.0}),
         ("回撤上限放到 20%", {"pullback_max": 20.0}),
         ("缩量上限收到 0.8", {"shrink_max": 0.8}),
-        ("结构保持放宽到 0.95", {"ma20_keep": 0.95}),
+        ("信号日结构保持放宽到 0.95", {"ma20_keep": 0.95}),
+        ("回踩窗结构保持放宽到 0.93", {"pb_ma20_keep": 0.93}),
+        ("回踩窗结构保持收紧到 1.0", {"pb_ma20_keep": 1.0}),
         ("收盘位下限放到 0.5", {"close_pos_min": 0.5}),
         ("放量下限降到 1.0", {"volr_min": 1.0}),
-        ("去掉「收盘/MA20≤1.08」", {"ma20_ratio_max": 0.0}),
-        ("去掉「第一根」约束", {"first_lookback": 0}),
+        ("去掉「收盘/MA20≤1.12」", {"ma20_ratio_max": 0.0}),
+        ("收紧「第一根」到严格0根", {"prior_max": 0}),
+        ("取消「第一根」约束", {"prior_max": 99}),
     ):
         p = dict(base)
         p.update(patch)
@@ -351,18 +357,23 @@ def main():
         block(Q[(Q.v6_ret20 >= lo) & (Q.v6_ret20 < hi)], f"前20日涨幅∈[{lo},{hi})%")
     for lo, hi in ((5, 8), (8, 12), (12, 15)):
         block(Q[(Q.v6_pb >= lo) & (Q.v6_pb <= hi)], f"回撤∈[{lo},{hi}]%")
-    for lo, hi in ((0.93, 0.97), (0.97, 1.0), (1.0, 1.1)):
+    for lo, hi in ((0.97, 0.99), (0.99, 1.0), (1.0, 1.1)):
         block(Q[(Q.v6_low_ma20 >= lo) & (Q.v6_low_ma20 < hi)], f"低点/MA20∈[{lo},{hi})")
+    for lo, hi in ((0.97, 0.99), (0.99, 1.0), (1.0, 1.1)):
+        block(Q[(Q.v6_pb_low_ma20 >= lo) & (Q.v6_pb_low_ma20 < hi)], f"回踩窗最低/MA20∈[{lo},{hi})")
     for lo, hi in ((0.5, 0.6), (0.6, 0.7), (0.7, 0.85), (0.85, 1.01)):
         block(Q[(Q.v6_close_pos >= lo) & (Q.v6_close_pos < hi)], f"收盘位∈[{lo},{hi})")
     for lo, hi in ((0.4, 0.6), (0.6, 0.8), (0.8, 0.9)):
         block(Q[(Q.v6_shrink >= lo) & (Q.v6_shrink < hi)], f"缩量比∈[{lo},{hi})")
     for lo, hi in ((1.2, 1.5), (1.5, 2.0), (2.0, 3.0)):
         block(Q[(Q.v6_volr >= lo) & (Q.v6_volr < hi)], f"量比∈[{lo},{hi})")
-    for lo, hi in ((0, 1.0), (1.0, 1.02), (1.02, 1.05), (1.05, 1.08)):
+    for lo, hi in ((0, 1.0), (1.0, 1.04), (1.04, 1.08), (1.08, 1.13)):
         block(Q[(Q.v6_ma20_ratio >= lo) & (Q.v6_ma20_ratio < hi)], f"收盘/MA20∈[{lo},{hi})")
     for lo, hi in ((3.0, 4.0), (4.0, 5.0), (5.0, 6.01)):
         block(Q[(Q.v6_pct >= lo) & (Q.v6_pct < hi)], f"涨幅∈[{lo},{hi})%")
+    for v in (0, 1, 2):
+        block(Q[Q.v6_prior_cnt == v], f"窗口内更早中阳数={v}")
+    block(Q[Q.v6_prior_cnt >= 3], "窗口内更早中阳数≥3")
     for lo, hi in ((0, 45), (45, 55), (55, 65), (65, 75), (75, 101)):
         block(Q[(Q.score >= lo) & (Q.score < hi)], f"评分∈[{lo},{hi})")
     for t, g in Q.groupby("tier"):

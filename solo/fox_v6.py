@@ -6,16 +6,19 @@
 目标不是筛当天涨幅最大的股票，而是找「回踩结束、买盘重新占优、尚未透支」的标的。
 
 形态定义（信号日 j，日线口径；盘中用「实时价虚拟当日K线」近似）：
-  ① 前期有效上涨趋势：信号日前 trend_win 日累计涨幅 ≥ trend_min（默认 20 日 ≥ 20%）
+  ① 前期有效上涨趋势：信号日前 20 日累计涨幅 ∈ [trend_min, trend_max)，默认 18%~25%
   ② 缩量回踩：从近 pullback_days 日高点（不含当日）回撤 ∈ [pullback_min, pullback_max]，
      且近期量能 < 前期量能（回踩缩量）
-  ③ 关键价格结构保持：回踩最低价不破 MA20（low ≥ ma20_keep × MA20）
+  ③ 关键价格结构保持：信号日最低价 ≥ ma20_keep×MA20，且回踩窗口内最低价 ≥ pb_ma20_keep×MA20
+     （只查信号日 low 会漏掉回踩中途破位，故加回踩窗最低 low/MA20 全程校验）
   ④ 尾盘重新走强：当日收中阳 ∈ [signal_min, signal_max]，收盘在中上位置，量能温和放大
-  ⑤ 未过度上涨：前 trend_win 日涨幅 < trend_max（不追高，默认 25%）、收盘/MA20 ≤ ma20_ratio_max、
-     当日量能不过大
+  ⑤ 未过度上涨：前 20 日涨幅 < trend_max（默认 25%）、收盘/MA20 ≤ ma20_ratio_max（默认 1.12）
+  ⑥ 第一根中阳：近 first_lookback 日更早的 ≥signal_min 中阳不超过 prior_max（默认 1）
+     —— 20261225 用户选「平衡档」由 0→1，信号量 36→212（全市场月均 3.2 只），
+        其中 prior_cnt=0 的「真第一根」评分另加 11 分（f10 胜率 69% vs 54%）
 
 评分 0~100（各子项甜区由「口径内全样本」分档实测标定，见 score_row）：
-  趋势强度 20 + 回踩充分度 15 + 结构保持 20 + 重新走强 25 + 缩量 10 + 位置 10
+  回踩充分度 18 + 结构保持 22 + 重新走强 27 + 缩量 13 + 位置 9 + 第一根 11
 """
 from __future__ import annotations
 
@@ -25,10 +28,11 @@ import pandas as pd
 DEFAULT_PARAMS = {
     # ── ① 前期有效上涨趋势 ──
     "trend_win": 20,        # 趋势窗口（信号日前 N 日累计涨幅）
-    "trend_min": 20.0,      # 前 N 日涨幅下限 %（20 日的 20% 线，用户拍板）
+    "trend_min": 18.0,      # 前 N 日涨幅下限 %（20261225 用户选「平衡档」：20→18，
+                            #   配合 prior_max=1 后 n 由 36→212、f10 +3.23%/59%、f20 +2.16%/50%，
+                            #   [18,20) 档本身 f10 +5.07%/69%）
     "trend_max": 25.0,      # 前 N 日涨幅上限 %（「未过度上涨」核心杠杆：
-                            #   回放标定 [20,25) 档 f10 +2.32%/64% f20 +0.23%；
-                            #   [25,35) 档 f20 -6.96%/[35,60) f20 -11.28%，追高即分布派发）
+                            #   >25 逐档转负，[25,35) f20 -6.96%/[35,60) f20 -11.28%，追高即派发）
     # ── ② 缩量回踩 ──
     "pullback_days": 20,    # 回踩观察窗口（近 N 日高点，不含当日）
     "pullback_min": 5.0,    # 最小回撤 %（从近 20 日高点回落的深度）
@@ -38,32 +42,33 @@ DEFAULT_PARAMS = {
     "shrink_min": 0.4,      # 过缩 = 流动性枯竭
     "shrink_max": 0.9,      # 回踩量能未明显收缩 → 剔除
     # ── ③ 关键价格结构保持 ──
-    "ma20_keep": 0.97,      # 最低价 ≥ 该倍数×MA20（不破位）
+    "ma20_keep": 0.97,      # 信号日最低价 ≥ 该倍数×MA20（当日不破位）
+    "pb_ma20_keep": 0.97,   # 回踩窗口内最低价 ≥ 该倍数×MA20（回踩全程不破位）
     # ── ④ 尾盘重新走强 ──
     "signal_min": 3.0,      # 中阳下限 %（用户拍板 3%）
     "signal_max": 6.0,      # 中阳上限 %（用户拍板 6%）
     "gap_max": 1.5,         # 开盘涨幅上限 %（防高开追高）
     "close_pos_min": 0.6,   # 收盘位置下限 (close-low)/(high-low)：收盘在中上位置
-    "volr_min": 1.2,        # 温和放量下限（买盘重新占优需量能配合）
-    "volr_max": 3.0,        # 爆量上限（派发风险）
+    "volr_min": 1.2,        # 温和放量下限（买盘重新占优需量能配合；爆量由评分递减）
     # ── ⑤ 未过度上涨 ──
+    #   20261225：取消「当日量 ÷ 前20日均量 ≤1.5」硬上限（放宽后 f10 +2.96% vs +2.23%、n 122→134）
     "vol_win": 5,
     "vol20_base": 20,
-    "vol20r_max": 1.5,      # 当日量 ÷ 前 20 日均量上限（防爆量）
-    "ma20_ratio_max": 1.08,  # 收盘/MA20 上限（不追高）
-    # ── 第一根 ──
-    "first_lookback": 10,   # 窗口内不得有更早中阳；0 = 关闭
+    "ma20_ratio_max": 1.12,  # 收盘/MA20 上限（1.08 砍掉 28 只且 f10/f20/f60 全面更差 → 放宽到实测自然边界）
+    # ── 第一根中阳（窗口内更早中阳数；20261225 用户选「平衡档」：0→1 以提升信号量）──
+    "first_lookback": 10,   # 回看窗口（日）
+    "prior_max": 1,         # 窗口内允许的更早中阳数量上限；0 = 严格第一根；<0 = 关闭
     # ── 其他 ──
     "min_bars": 60,
-    "tier_a": 72.0,         # ≥ → 核心买点
-    "tier_b": 60.0,         # ≥ → 买点池；其余 → 观察池
+    "tier_a": 80.0,         # ≥ → 核心买点（平衡档 n=212 中前 15%，f10 +3.33%/62%、f60 +22.8%/59%）
+    "tier_b": 65.0,         # ≥ → 买点池（前 ~66%，f20 +2.94%/53% vs 低分档 +0.66%）；其余 → 观察池
 }
 
 # 回测落盘时保留的特征列（供离线参数网格重筛，无需重跑扫描）
 FEATURE_COLS = [
-    "v6_ret20", "v6_ret10", "v6_pb", "v6_shrink", "v6_low_ma20", "v6_ma20_ratio",
-    "v6_ma20_slope", "v6_pct", "v6_gap", "v6_close_pos", "v6_volr", "v6_vol20r",
-    "v6_shadow", "v6_prior_cnt", "v6_sig",
+    "v6_ret20", "v6_ret10", "v6_pb", "v6_shrink", "v6_low_ma20", "v6_pb_low_ma20",
+    "v6_ma20_ratio", "v6_ma20_slope", "v6_pct", "v6_gap", "v6_close_pos", "v6_volr",
+    "v6_vol20r", "v6_shadow", "v6_prior_cnt", "v6_sig",
 ]
 
 CAPTION = "调仓：趋势延续买点（缩量回踩不破位 → 尾盘重新走强）"
@@ -131,7 +136,11 @@ def build_features(df, params=None):
     # ③ 结构保持：最低价 / MA20 与 收盘 / MA20（复权均线还原到当前价口径）
     ma20 = adjc.rolling(20, min_periods=20).mean()
     ma20_px = ma20 / adj.replace(0.0, np.nan)
-    out["v6_low_ma20"] = low / ma20_px.replace(0.0, np.nan)
+    low_ma20 = low / ma20_px.replace(0.0, np.nan)
+    out["v6_low_ma20"] = low_ma20
+    # 回踩窗口内最低价 / 当日 MA20 的最小值（回踩全程是否破位）
+    out["v6_pb_low_ma20"] = low_ma20.shift(1).rolling(
+        int(p["pullback_days"]), min_periods=5).min()
     out["v6_ma20_ratio"] = close / ma20_px.replace(0.0, np.nan)
     out["v6_ma20_slope"] = (ma20 / ma20.shift(10).replace(0.0, np.nan) - 1.0) * 100.0
 
@@ -147,8 +156,8 @@ def build_features(df, params=None):
     out["v6_shadow"] = ((body_low - low) / close.shift(1).replace(0.0, np.nan)) * 100.0
     out["v6_gap"] = ((open_ / close.shift(1).replace(0.0, np.nan)) - 1.0) * 100.0
 
-    # 第一根：窗口内不得存在更早的中阳
-    lb = int(p["first_lookback"])
+    # 第一根：统计窗口内更早的中阳数量（上限由 prior_max 控制），窗口长度 first_lookback
+    lb = int(p.get("first_lookback") or 0)
     if lb > 0:
         qual = (pct >= float(p["signal_min"])).astype(float)
         out["v6_prior_cnt"] = qual.shift(1).rolling(lb, min_periods=1).sum()
@@ -163,6 +172,7 @@ def build_features(df, params=None):
         & (out["v6_pb"] >= float(p["pullback_min"])) & (out["v6_pb"] <= float(p["pullback_max"]))
         & (out["v6_shrink"] <= float(p["shrink_max"]))
         & (out["v6_low_ma20"] >= float(p["ma20_keep"]))
+        & (out["v6_pb_low_ma20"] >= float(p["pb_ma20_keep"]))
         & (out["v6_close_pos"] >= float(p["close_pos_min"]))
         & (out["v6_volr"] >= float(p["volr_min"]))
         & (out["v6_gap"] <= float(p["gap_max"]))
@@ -171,65 +181,56 @@ def build_features(df, params=None):
         sig &= (out["v6_shrink"] >= float(p["shrink_min"]))
     if float(p.get("trend_max") or 0.0) > 0:
         sig &= (out["v6_ret20"] < float(p["trend_max"]))
-    if float(p.get("volr_max") or 0.0) > 0:
-        sig &= (out["v6_volr"] <= float(p["volr_max"]))
-    if float(p.get("vol20r_max") or 0.0) > 0:
-        sig &= (out["v6_vol20r"] <= float(p["vol20r_max"]))
     if float(p.get("ma20_ratio_max") or 0.0) > 0:
         sig &= (out["v6_ma20_ratio"] <= float(p["ma20_ratio_max"]))
-    if lb > 0:
-        sig &= (out["v6_prior_cnt"] <= 0)
+    if p.get("prior_max") is not None and int(p["prior_max"]) >= 0:
+        sig &= (out["v6_prior_cnt"] <= int(p["prior_max"]))
     out["v6_sig"] = sig.fillna(False)
     return out
 
 
 def score_row(row, p=None):
-    """0~100 综合分（趋势20 + 回踩15 + 结构20 + 走强25 + 缩量10 + 位置10）
+    """0~100 综合分（回踩18 + 结构22 + 走强27 + 缩量13 + 位置9 + 第一根11）
 
-    分档线由全历史回放标定（trend_max=25 口径，n=77；短周期 f10 +2.32%/64% 为最优判定区间）：
-      前20日涨幅 [20,25) 最优，>25 逐档转负 → 趋势上限收紧到 trend_max
-      收盘位     [0.7,0.85] 最优（f3 +2.70%），>0.85 = 尾盘拉到最高追高退货
-      量比       [1.5,2.0] 最优，>2.0 派发
+    权重与甜区由 20261225 全历史回放（平衡档 n=212，f10 +3.23%/59%，f20 +2.16%/50%，f60 +8.68%/49%）标定：
+      前20日涨幅在硬条件已锁死 [trend_min, trend_max)，趋势项恒满分 → 不再占权重
+      第一根  prior_cnt=0（回踩后首根中阳）f10 胜率 69% vs prior_cnt=1 的 54%，f60 16.9% vs 4.6% → 加 11 分
+      回踩    8~12% 最优（f10 +6.85%）→ 中心 10%
+      结构    回踩窗最低 low/MA20 全程不破位才算真守住，信号日 low/MA20 只作确认
+      走强    收盘位甜区 [0.70,0.85]（0.70 以下未走强，0.85 以上追高退货）
+      量比    [1.2,1.8] 最优（1.2~1.5 档 f10 +5.90%），>1.8 递减
+      缩量    甜区 [0.6,0.8]；<0.6 流动性枯竭、>0.8 未真正缩量
+      位置    收盘/MA20 ≤1.05 满分，>1.05 递减至 1.12
     """
     p = merged(p)
 
-    # 趋势强度：甜区 [trend_min, trend_max] 满分；<trend_min 递减；>trend_max 追高递减
-    #   （回放标定 [20,25) 最优，>25 逐档转负，故上限收紧到 trend_max）
-    r20 = float(row.get("v6_ret20") or 0.0)
-    lo = float(p["trend_min"])
-    hi = float(p.get("trend_max") or 0.0) or 25.0
-    if r20 < lo:
-        f_tr = max(0.0, (r20 - 5.0) / max(lo - 5.0, 1e-6))
-    elif r20 <= hi:
-        f_tr = 1.0
-    else:
-        f_tr = max(0.0, 1.0 - (r20 - hi) / 40.0)
-
-    # 回踩充分度：8% 最优
+    # 回踩充分度 18：10% 最优，向 5%/15% 线性衰减
     pb = float(row.get("v6_pb") or 0.0)
-    f_pb = max(0.0, 1.0 - abs(pb - 8.0) / 8.0)
+    f_pb = max(0.0, 1.0 - abs(pb - 10.0) / 5.0)
 
-    # 结构保持：最低价/MA20 ≥ 1.0 满分，0.97→0
+    # 结构保持 22：信号日 low/MA20 (9) + 回踩窗最低 low/MA20 (13)
+    keep = float(p["ma20_keep"])
     lm = float(row.get("v6_low_ma20") or 0.0)
-    f_st = _clip((lm - float(p["ma20_keep"])) / max(1.0 - float(p["ma20_keep"]), 1e-6))
+    pk = float(p.get("pb_ma20_keep") or keep)
+    plm = float(row.get("v6_pb_low_ma20") or 0.0)
+    f_st1 = _clip((lm - keep) / max(1.0 - keep, 1e-6))
+    f_st2 = _clip((plm - pk) / max(1.0 - pk, 1e-6))
 
-    # 重新走强：收盘位置甜区 [0.7, 0.85]（0.7 以下未真正走强；0.85 以上=尾盘拉到最高，追高退货，分档转弱）
+    # 重新走强 27：收盘位置 18（甜区 0.70~0.85）+ 量比 9（甜区 1.2~1.8）
     cp = float(row.get("v6_close_pos") or 0.0)
     if cp < 0.7:
         f_cp = _clip(cp / 0.7)
     elif cp <= 0.85:
         f_cp = 1.0
     else:
-        f_cp = max(0.0, 1.0 - (cp - 0.85) / 0.15)
+        f_cp = max(0.0, (1.0 - cp) / 0.15)
     vr = float(row.get("v6_volr") or 0.0)
-    if vr < 1.5:
-        f_vr = max(0.0, (vr - 1.0) / 0.5)
-    elif vr <= 2.5:
+    if vr <= 1.8:
         f_vr = 1.0
     else:
-        f_vr = max(0.0, 1.0 - (vr - 2.5) / 2.5)
+        f_vr = max(0.0, 1.0 - (vr - 1.8) / 1.2)
 
-    # 缩量：甜区 [0.6, 0.8]
+    # 缩量 13：甜区 [0.6, 0.8]
     sr = float(row.get("v6_shrink") or 0.0)
     sr_lo = max(float(p.get("shrink_min") or 0.0), 0.4)
     sr_max = float(p["shrink_max"])
@@ -240,18 +241,22 @@ def score_row(row, p=None):
     else:
         f_sr = max(0.0, (sr_max - sr) / max(sr_max - 0.8, 1e-6))
 
-    # 位置：收盘/MA20 ≤1.02 满分，>1.08 递减
+    # 位置 9：收盘/MA20 ≤1.05 满分，>1.05 递减至 1.12
     mr = float(row.get("v6_ma20_ratio") or 0.0)
     if mr <= 0:
         f_pos = 0.0
-    elif mr <= 1.02:
+    elif mr <= 1.05:
         f_pos = 1.0
     else:
-        f_pos = max(0.0, 1.0 - (mr - 1.02) / 0.10)
+        f_pos = max(0.0, (1.12 - mr) / 0.07)
 
-    return round(_clip(f_tr) * 20.0 + _clip(f_pb) * 15.0 + _clip(f_st) * 20.0
-                 + (_clip(f_cp) * 15.0 + _clip(f_vr) * 10.0)
-                 + _clip(f_sr) * 10.0 + _clip(f_pos) * 10.0, 1)
+    # 第一根 11：窗口内无更早中阳（真第一根）满分，否则 0
+    f_first = 1.0 if int(row.get("v6_prior_cnt") or 0) <= 0 else 0.0
+
+    return round(_clip(f_pb) * 18.0 + _clip(f_st1) * 9.0 + _clip(f_st2) * 13.0
+                 + _clip(f_cp) * 18.0 + _clip(f_vr) * 9.0
+                 + _clip(f_sr) * 13.0 + _clip(f_pos) * 9.0
+                 + _clip(f_first) * 11.0, 1)
 
 
 def tier_of(score, p=None):
@@ -273,6 +278,7 @@ def _row_signal(feat, j, p):
     pb = float(r.get("v6_pb") or 0.0)
     shrink = float(r.get("v6_shrink") or 0.0)
     low_ma20 = float(r.get("v6_low_ma20") or 0.0)
+    pb_low_ma20 = float(r.get("v6_pb_low_ma20") or 0.0)
     ma20_ratio = float(r.get("v6_ma20_ratio") or 0.0)
     close_pos = float(r.get("v6_close_pos") or 0.0)
     volr = float(r.get("v6_volr") or 0.0)
@@ -303,6 +309,7 @@ def _row_signal(feat, j, p):
         "pb_depth": round(pb, 2),
         "shrink": round(shrink, 3),
         "low_ma20": round(low_ma20, 3),
+        "pb_low_ma20": round(pb_low_ma20, 3),
         "ma20_ratio": round(ma20_ratio, 3),
         "close_pos": round(close_pos, 2),
         "volr": round(volr, 2),
@@ -318,7 +325,8 @@ def _row_signal(feat, j, p):
         "tp1": round(close * 1.05, 2),
         "tp2": round(close * 1.10, 2),
         "reason": (f"前{int(p['trend_win'])}日{crd(ret20)} → 缩量回踩{pb:.1f}%(量能×{shrink:.2f})"
-                   f" 低点/MA20={low_ma20:.3f} 均线斜率20={float(r.get('v6_ma20_slope') or 0.0):+.1f}%"
+                   f" 低点/MA20={low_ma20:.3f}(回踩窗最低{pb_low_ma20:.3f})"
+                   f" 均线斜率20={float(r.get('v6_ma20_slope') or 0.0):+.1f}%"
                    f" → 中阳{pct:+.1f}% 收盘位{close_pos:.2f} 量×{volr:.2f}(中量×{vol20r:.2f})"
                    f" 收盘/MA20={ma20_ratio:.2f}"),
     }
@@ -380,6 +388,7 @@ def format_console(signals, ts="", pre=False):
             f"{s['close']:>7.2f} {s['pct_chg']:>+5.1f}% {s['ret20']:>+6.1f}% "
             f"{s['pb_depth']:>5.1f}% {s['low_ma20']:>8.3f} {s['close_pos']:>6.2f} "
             f"{s['volr']:>5.2f} {s['score']:>5.1f} {s['tier']:<6} {s['stop']:>7.2f} {s['tp1']:>7.2f}")
+    lines.append("止损纪律：收盘跌破信号日最低价即离场（该低点距收盘中位约 4.2%，回放中 20 日内 72% 样本曾触及）")
     lines.append("=" * 128)
     return "\n".join(lines)
 
@@ -394,6 +403,8 @@ def format_wechat_lines(signals, pre=False):
         out.append(f"● [{s['tier']}]{s['name']}({s['code']}) [{s.get('theme', '')}] 评分{s['score']:.0f}")
         out.append(f"  今收{s['close']:.2f}({s['pct_chg']:+.1f}%) 前20日{s['ret20']:+.1f}% "
                    f"回踩{s['pb_depth']:.1f}% 低点/MA20={s['low_ma20']:.3f}")
-        out.append(f"  收盘位{s['close_pos']:.2f} 量×{s['volr']:.2f} 止损{s['stop']:.2f} "
+        sld = (s['close'] - s['stop']) / s['close'] * 100 if s.get('close') else 0.0
+        out.append(f"  收盘位{s['close_pos']:.2f} 量×{s['volr']:.2f} 止损{s['stop']:.2f}(-{sld:.1f}%) "
                    f"目标1 {s['tp1']:.2f} 目标2 {s['tp2']:.2f}")
+    out.append("—— 止损纪律：收盘跌破信号日最低价即离场（不可扛单）")
     return out

@@ -51,6 +51,17 @@ from nd2_alpha import ND2AlphaEngine, V5Selector
 from nd2_store import ND2SnapshotStore
 from nd2_report import format_console_report, format_wechat_message, PATTERN_CN
 
+# ── 首阳·温量·隔夜 v1 (FirstBullishOvernight) ──
+try:
+    import first_bullish_overnight as fbo
+    import first_bullish_overnight_config as fbo_cfg
+    FBO_AVAILABLE = True
+except Exception as _fbo_e:
+    FBO_AVAILABLE = False
+    fbo = None
+    fbo_cfg = None
+    print(f"⚠ 首阳·温量·隔夜模块加载失败: {_fbo_e}")
+
 # 优先加载项目根目录下 .env；向后兼容 config/.env
 _pwd = os.path.dirname(os.path.abspath(__file__))
 for _env_path in (
@@ -324,6 +335,12 @@ class RealtimeThemeMonitor:
         self.fox6_ctx = None          # 盘中复用上下文(reader/主题池),首个猎狐V6扫描构建,定稿后释放
         self._fox6_pre_pushed = {}    # code->已推预检的信号日(盘中预检同日只推一次;14:50定稿独立推送)
         self.fox6_next_pre_time = 0.0  # 下次盘中预检时间戳(约10分钟节奏)
+
+        # ── 「首阳·温量·隔夜 v1」尾盘首阳隔夜策略 (first_bullish_overnight，独立开关) ──
+        self.fbo_enabled = bool(getattr(fbo_cfg, 'ENABLED', True)) if FBO_AVAILABLE else False
+        self.fbo_engine = None        # FBOEngine（懒加载，内部维护日线/分钟缓存与信号状态）
+        self._fbo_1400_done = ''      # 当日 14:00 全A等权快照已采集标记(YYYYMMDD)
+        self._fbo_backfill_done = ''  # 当日 14:56 次日跟踪回填已尝试标记(YYYYMMDD)
 
         # ── 同花顺扶摇 MCP 补充数据 ──
         self.fuyao = FuyaoMCPClient()
@@ -2955,6 +2972,13 @@ class RealtimeThemeMonitor:
         print("   交易时段: 9:30-11:30, 13:00-15:00")
         print("   (按 Ctrl+C 停止)\n")
 
+        # ── 启动兜底：回填「首阳·温量·隔夜」历史正式信号的次日跟踪（有 pending 且次日日线已同步才写库）──
+        if self.fbo_enabled:
+            try:
+                self.fbo_backfill_tracking_job()
+            except Exception as e:
+                print(f"⚠ [首阳隔夜] 启动回填异常: {e}")
+
         cycle = 0
         first_run = True
 
@@ -3029,6 +3053,12 @@ class RealtimeThemeMonitor:
                     self.collect_intraday_snapshot('noon')
                     self.snapshot_noon_done = True
                     print(f"📸 [{now.strftime('%H:%M')}] 午盘分时快照已采集")
+                # 14:00 记录全A等权涨幅快照（「首阳·温量·隔夜」市场环境 M5 基准，每交易日一次）
+                if self.fbo_enabled and now.hour == 14 and now.minute < 3:
+                    try:
+                        self.fbo_record_market_1400(now)
+                    except Exception as e:
+                        print(f"⚠ [首阳隔夜] 14:00 全A等权快照异常: {e}")
                 # 14:30采集尾盘基准(只采集一次)
                 if not self.snapshot_tail_done and now.hour == 14 and now.minute >= 30:
                     self.collect_intraday_snapshot('tail')
@@ -3122,6 +3152,22 @@ class RealtimeThemeMonitor:
                         import traceback
                         print(f"⚠ 猎狐V6定稿扫描异常: {e}")
                         traceback.print_exc()
+
+                # ── 14:30-14:56「首阳·温量·隔夜 v1」尾盘首阳隔夜策略（独立开关 self.fbo_enabled）──
+                # 14:30-14:44 候选池 / 14:45-14:49 持续更新 / 14:50 首次正式信号 /
+                # 14:50-14:56 更新排名与风险状态 / 14:56 保存最终快照 / 14:57 后不再产生新入场信号
+                if self.fbo_enabled and now.hour == 14 and now.minute >= 30:
+                    self.run_first_bullish_overnight(now)
+
+                # ── 14:56 后「首阳·温量·隔夜」次日跟踪回填(每交易日一次; 次日日线未同步时静默跳过, 下次启动兜底) ──
+                if self.fbo_enabled and now.hour == 14 and now.minute >= 56:
+                    _fbo_today = now.strftime('%Y%m%d')
+                    if self._fbo_backfill_done != _fbo_today:
+                        self._fbo_backfill_done = _fbo_today
+                        try:
+                            self.fbo_backfill_tracking_job()
+                        except Exception as e:
+                            print(f"⚠ [首阳隔夜] 次日跟踪回填异常: {e}")
 
                 time.sleep(60 - (datetime.now().second % 60))
 
@@ -4282,6 +4328,7 @@ class RealtimeThemeMonitor:
                     'pb_depth': s.get('pb_depth'),
                     'shrink': s.get('shrink'),
                     'low_ma20': s.get('low_ma20'),
+                    'pb_low_ma20': s.get('pb_low_ma20'),
                     'ma20_ratio': s.get('ma20_ratio'),
                     'close_pos': s.get('close_pos'),
                     'volr': s.get('volr'),
@@ -5229,6 +5276,144 @@ class RealtimeThemeMonitor:
             traceback.print_exc()
             self._fox_close_ctx()   # 上下文可能不完整,关闭后下次重建
             return []
+
+    # ════════════════════════════════════════════
+    # 「首阳·温量·隔夜 v1」尾盘首阳隔夜策略 (first_bullish_overnight)
+    # ════════════════════════════════════════════
+    # 独立开关: first_bullish_overnight_config.ENABLED（关闭后本策略不调度、不做14:00快照）
+    # 参数配置: first_bullish_overnight_config.py（阈值/权重/时间窗口全部集中于此）
+
+    def fbo_record_market_1400(self, now):
+        """14:00 记录全A等权涨幅快照（供「首阳·温量·隔夜」市场环境 M5 基准使用，每交易日一次）"""
+        if not self.fbo_enabled:
+            return None
+        today = now.strftime('%Y%m%d')
+        if getattr(self, '_fbo_1400_done', '') == today:
+            return None
+        self._fbo_1400_done = today
+        rec = fbo.record_market_1400(now)
+        if rec:
+            print(f"📌 [首阳隔夜] 14:00 全A等权涨幅快照: {rec['eq_pct']:+.2f}% ({rec['n']}只)")
+        else:
+            print("⚠ [首阳隔夜] 14:00 全A等权涨幅快照失败（M5 将标记缺失并按可用项归一化）")
+        return rec
+
+    def _fbo_ensure_engine(self):
+        """懒加载 FBOEngine（复用主程序 self.quotes 主题池行情与 stock_themes 概念映射）"""
+        if getattr(self, 'fbo_engine', None) is None:
+            self.fbo_engine = fbo.FBOEngine(monitor=self, enable_store=True)
+        return self.fbo_engine
+
+    def run_first_bullish_overnight(self, now):
+        """14:30-14:56 每轮调度「首阳·温量·隔夜 v1」：
+        14:30-14:44 候选池 / 14:45-14:49 持续更新 / 14:50 首次正式信号 /
+        14:50-14:56 更新排名与风险状态 / 14:56 保存最终快照 / 14:57 后停止产生新入场信号。
+        返回本轮结果 dict（跳过时含 skip=True）。
+        """
+        if not self.fbo_enabled:
+            return None
+        eng = self._fbo_ensure_engine()
+        try:
+            res = eng.cycle(now)
+        except Exception as e:
+            import traceback
+            print(f"⚠ [首阳隔夜] 扫描异常: {e}")
+            traceback.print_exc()
+            return None
+        if res.get('skip'):
+            return res
+        if res.get('console'):
+            print(res['console'])
+        # 微信推送（引擎内已按信号内容去重：首次正式信号 / 正式名单变化 / 最终快照 / 新增失效）
+        if res.get('push') and res.get('push_content'):
+            try:
+                self.send_wechat(res.get('push_title') or f"🌅 首阳·温量·隔夜 {now.strftime('%m-%d %H:%M')}",
+                                 res['push_content'])
+            except Exception as e:
+                print(f"⚠ [首阳隔夜] 推送失败: {e}")
+        # 正式推荐写入选股库（14:50 首次 / 正式名单变化 / 14:56 最终）
+        formal = res.get('formal_top3') or []
+        if res.get('push') and formal:
+            try:
+                self._save_first_bullish_overnight_to_pickdb(formal, res)
+            except Exception as e:
+                print(f"⚠ [首阳隔夜] 选股库写入失败: {e}")
+        return res
+
+    def fbo_backfill_tracking_job(self):
+        """回填「首阳·温量·隔夜」历史正式信号的次日行情跟踪（fbo_track）。
+
+        仅对已有正式/最终快照且尚未回填的交易日执行；次日日线尚未同步到本地缓存的日期自动跳过
+        （backfill_tracking 返回 0），留待下次启动或 14:56 兜底，或手动 `python first_bullish_overnight.py --backfill ALL`。
+        返回本次新增回填条数（异常不影响主流程）。
+        """
+        if not self.fbo_enabled:
+            return 0
+        try:
+            from first_bullish_overnight_store import FBOSnapshotStore
+            store = FBOSnapshotStore()
+            pending = store.pending_trade_dates()
+            if not pending:
+                return 0
+            mp = fbo.MinuteProvider(fbo.DEFAULT)
+            total = 0
+            for d in pending[:10]:  # 每次最多回填10天（与 ND2 标签回填一致）
+                n = store.backfill_tracking(d, minute_provider=mp)
+                if n:
+                    total += n
+                    print(f"✅ [首阳隔夜] 次日跟踪回填 {d}: {n}只")
+            if total:
+                print(f"✅ [首阳隔夜] 次日跟踪回填完成: 共 {total} 条（待回填 {len(pending)} 个交易日）")
+            return total
+        except Exception as e:
+            print(f"⚠ [首阳隔夜] 次日跟踪回填异常: {e}")
+            return 0
+
+    def _save_first_bullish_overnight_to_pickdb(self, formal, res):
+        """正式推荐 Top3 写入统一选股库 stock_pick_db（盘后由 update_tracking 回填跟踪）"""
+        from stock_pick_db import record_picks
+        pick_date = self._get_last_trade_date(include_today=True)   # 14:50 信号属于当日
+        picks = []
+        for s in formal or []:
+            code = s.get('ts_code', '')
+            if not code:
+                continue
+            picks.append({
+                'ts_code': code,
+                'stock_name': s.get('name', ''),
+                'close': s.get('P'),
+                'pct_chg': s.get('R'),
+                'signal': fbo_cfg.STRATEGY_ID,
+                'action': s.get('status', ''),
+                'score': s.get('final_score'),
+                'industry': s.get('industry', ''),
+                'reason': s.get('reason', ''),
+                'target_price': None,
+                # ── 策略自有字段（自动序列化进 indicators） ──
+                'pattern': s.get('pattern_primary', ''),
+                'grade': s.get('grade', ''),
+                'base_score': s.get('base_score'),
+                'risk_penalty': s.get('risk_penalty'),
+                'vr5': s.get('VR5'),
+                'vr20': s.get('VR20'),
+                'turnover': s.get('TURN'),
+                'clv': s.get('CLV'),
+                'vwap_dev': s.get('VWAP_DEV'),
+                'tail_mdd': s.get('TAIL_MDD'),
+                'tail_contribution': s.get('TAIL_CONTRIBUTION'),
+                'afternoon_vwap_ratio': s.get('AFTERNOON_VWAP_RATIO'),
+                'ind_rank': s.get('IND_RANK'),
+                'market_score': (res.get('market') or {}).get('market_score'),
+                'market_status': (res.get('market') or {}).get('status'),
+                'first_signal_time': (s.get('first_signal') or {}).get('time'),
+                'first_price': (s.get('first_signal') or {}).get('price'),
+                'risk_note': s.get('risk_note', ''),
+            })
+        if not picks:
+            return 0
+        n = record_picks(fbo_cfg.STRATEGY_ID, fbo_cfg.STRATEGY_NAME_CN, picks, pick_date=pick_date)
+        print(f"[选股库·首阳隔夜] 已写入{n}只正式推荐 (strategy_id={fbo_cfg.STRATEGY_ID}, pick_date={pick_date})")
+        return n
 
     # ════════════════════════════════════════════
     # 「猎狐V6」趋势延续·缩量回踩不破位→尾盘重新走强 信号 (fox_v6 形态引擎)
