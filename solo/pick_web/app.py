@@ -255,6 +255,14 @@ def fetch_stats(db_path: str, days: int | None) -> dict:
         "expired": agg["expired"],
     }
 
+    # 有 3 日样本的批次自身的 1 日胜率（用于「样本不可比」提示，前端动态展示，不写死数字）
+    b3_cond = (cond + " and t.ret_3d is not null") if cond else " where t.ret_3d is not null"
+    b3_row = query(db_path,
+                   "select count(*) as n, sum(case when t.ret_1d > 0 then 1 else 0 end) as w1 "
+                   "from pick_tracking t" + b3_cond, tuple(params))[0]
+    overall["batch3_n"] = b3_row["n"] or 0
+    overall["batch3_w1"] = pct(b3_row["w1"], b3_row["n"])
+
     scope = "全量" if not days else "最近 %d 个交易日" % len(params)
     return {"rows": out, "overall": overall, "scope": scope, "min_sample": MIN_SAMPLE}
 

@@ -1,8 +1,9 @@
 {
  "date": "20261224",
- "generated_at": "2026-12-24 22:46:29",
+ "generated_at": "2026-12-27 12:16:55",
  "events_count": 23,
  "signals_count": 55,
+ "market_note": "正常",
  "items": [
   {
    "code": "300573",
@@ -43,6 +44,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 30.2,
+   "combo_score": 72.1,
+   "gates": [],
    "bucket": "共振",
    "events": [
     {
@@ -99,7 +102,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.5,
-   "bucket": "共振",
+   "combo_score": 62.0,
+   "gates": [
+    "资讯分15.5<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-24 13:43:53",
@@ -155,7 +162,12 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.3,
-   "bucket": "共振",
+   "combo_score": 60.3,
+   "gates": [
+    "量比1.18<1.2",
+    "资讯分11.3<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-24 22:18:38",
@@ -210,7 +222,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.5,
-   "bucket": "共振",
+   "combo_score": 57.2,
+   "gates": [
+    "技术分85<90",
+    "量比0.80<1.2",
+    "资讯分15.5<20",
+    "综合分57.2<60"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-24 13:43:53",
@@ -265,7 +284,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
-   "bucket": "共振",
+   "combo_score": 56.7,
+   "gates": [
+    "技术分85<90",
+    "量比0.95<1.2",
+    "资讯分14.2<20",
+    "综合分56.7<60"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-24 20:52:07",
@@ -279,169 +305,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2571909?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "605488",
-   "name": "福莱新材",
-   "ts_code": "605488.SH",
-   "industry": "塑料",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "阳线收涨",
-    "二波启动(前波158%/回撤-18%/缩量0.94)",
-    "20日强于基准0.6%"
-   ],
-   "tech_score": 75,
-   "pattern": "二波启动",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 52.6,
-   "pct_chg": 2.55,
-   "total_mv": 157.8,
-   "turnover": 9.91,
-   "vol_ratio": 0.75,
-   "shrink": 0.94,
-   "ma5": 52.55,
-   "ma10": 52.58,
-   "ma20": 51.69,
-   "ret5": -4.92,
-   "ret20": 1.37,
-   "rel5": -3.34,
-   "rel20": 0.63,
-   "prior_gain60": 158.2,
-   "drawdown60": -17.8,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 10.9,
-   "bucket": "共振",
-   "events": [
-    {
-     "time": "2026-12-24 12:02:40",
-     "column": "研选•行业数据",
-     "title": "【研选•行业数据】特斯拉Optimus近期持续公开亮相，一文整理相关标的弹性测算（附表）",
-     "url": "https://api3.cls.cn/share/article/2571367?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "财联社标注关联标的，列入Optimus弹性测算附表",
-     "summary": "本文为行业数据合集，围绕特斯拉Optimus产业链做标的弹性测算，无单一主角，财联社标注的四家公司均列为相关标的。",
-     "is_related": true,
-     "n_companies": 4,
-     "news_uid": "https://api3.cls.cn/share/article/2571367?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300224",
-   "name": "正海磁材",
-   "ts_code": "300224.SZ",
-   "industry": "矿物制品",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "阳线收涨",
-    "5日强于基准8.2%",
-    "20日强于基准40.5%"
-   ],
-   "tech_score": 60,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 15.35,
-   "pct_chg": 6.45,
-   "total_mv": 142.9,
-   "turnover": 6.7,
-   "vol_ratio": 0.85,
-   "shrink": 1.58,
-   "ma5": 14.86,
-   "ma10": 13.96,
-   "ma20": 13.15,
-   "ret5": 2.81,
-   "ret20": 42.66,
-   "rel5": 8.24,
-   "rel20": 40.46,
-   "prior_gain60": 54.2,
-   "drawdown60": -3.5,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 30.2,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-24 20:32:13",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】高性能钕铁硼磁体是人形机器人关节电机的核心材料，这家钕铁硼磁材龙头已切入特斯拉机器人供应链；A股稀缺AI训练数据服务提供商，具身智能数据需求爆发，公司率先卡位打开业务天花板",
-     "url": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "钕铁硼磁材龙头，已切入特斯拉机器人供应链",
-     "summary": "该稿为两家公司合集：一是高性能钕铁硼龙头正海磁材，切入特斯拉机器人供应链；二是AI训练数据服务商海天瑞声，布局具身智能数据。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "603809",
-   "name": "豪能股份",
-   "ts_code": "603809.SH",
-   "industry": "汽车配件",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.49",
-    "阳线收涨",
-    "5日强于基准19.1%",
-    "20日强于基准45.0%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 10.93,
-   "pct_chg": 4.69,
-   "total_mv": 100.6,
-   "turnover": 8.74,
-   "vol_ratio": 1.49,
-   "shrink": 1.47,
-   "ma5": 10.17,
-   "ma10": 9.68,
-   "ma20": 8.95,
-   "ret5": 17.53,
-   "ret20": 45.73,
-   "rel5": 19.11,
-   "rel20": 44.99,
-   "prior_gain60": 53.6,
-   "drawdown60": -2.9,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 19.8,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-24 22:05:59",
-     "column": "公告全知道",
-     "title": "【公告全知道】人形机器人+减速器+商业航天+特斯拉+大飞机！公司在机器人领域已形成高精密行星减速机等系列化产品",
-     "url": "https://api3.cls.cn/share/article/2572148?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "公司有航空零部件、行星减速机，契合减速器+大飞机线索",
-     "summary": "三家公司分别对应三条线索：豪能股份（减速器/航空）、远东股份（铜箔）、珂玛科技（半导体石英零部件收购）。",
-     "is_related": true,
-     "n_companies": 3,
-     "news_uid": "https://api3.cls.cn/share/article/2572148?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -483,6 +346,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
+   "combo_score": 49.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分75<90",
+    "资讯分11.7<20",
+    "综合分49.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -497,6 +367,129 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2571818?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "605488",
+   "name": "福莱新材",
+   "ts_code": "605488.SH",
+   "industry": "塑料",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "阳线收涨",
+    "二波启动(前波158%/回撤-18%/缩量0.94)",
+    "20日强于基准0.6%"
+   ],
+   "tech_score": 75,
+   "pattern": "二波启动",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 52.6,
+   "pct_chg": 2.55,
+   "total_mv": 157.8,
+   "turnover": 9.91,
+   "vol_ratio": 0.75,
+   "shrink": 0.94,
+   "ma5": 52.55,
+   "ma10": 52.58,
+   "ma20": 51.69,
+   "ret5": -4.92,
+   "ret20": 1.37,
+   "rel5": -3.34,
+   "rel20": 0.63,
+   "prior_gain60": 158.2,
+   "drawdown60": -17.8,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 10.9,
+   "combo_score": 49.4,
+   "gates": [
+    "技术分75<90",
+    "量比0.75<1.2",
+    "资讯分10.9<20",
+    "综合分49.4<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-24 12:02:40",
+     "column": "研选•行业数据",
+     "title": "【研选•行业数据】特斯拉Optimus近期持续公开亮相，一文整理相关标的弹性测算（附表）",
+     "url": "https://api3.cls.cn/share/article/2571367?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "财联社标注关联标的，列入Optimus弹性测算附表",
+     "summary": "本文为行业数据合集，围绕特斯拉Optimus产业链做标的弹性测算，无单一主角，财联社标注的四家公司均列为相关标的。",
+     "is_related": true,
+     "n_companies": 4,
+     "news_uid": "https://api3.cls.cn/share/article/2571367?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "603809",
+   "name": "豪能股份",
+   "ts_code": "603809.SH",
+   "industry": "汽车配件",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.49",
+    "阳线收涨",
+    "5日强于基准19.1%",
+    "20日强于基准45.0%"
+   ],
+   "tech_score": 68,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 10.93,
+   "pct_chg": 4.69,
+   "total_mv": 100.6,
+   "turnover": 8.74,
+   "vol_ratio": 1.49,
+   "shrink": 1.47,
+   "ma5": 10.17,
+   "ma10": 9.68,
+   "ma20": 8.95,
+   "ret5": 17.53,
+   "ret20": 45.73,
+   "rel5": 19.11,
+   "rel20": 44.99,
+   "prior_gain60": 53.6,
+   "drawdown60": -2.9,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 19.8,
+   "combo_score": 48.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "资讯分19.8<20",
+    "综合分48.7<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-24 22:05:59",
+     "column": "公告全知道",
+     "title": "【公告全知道】人形机器人+减速器+商业航天+特斯拉+大飞机！公司在机器人领域已形成高精密行星减速机等系列化产品",
+     "url": "https://api3.cls.cn/share/article/2572148?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "公司有航空零部件、行星减速机，契合减速器+大飞机线索",
+     "summary": "三家公司分别对应三条线索：豪能股份（减速器/航空）、远东股份（铜箔）、珂玛科技（半导体石英零部件收购）。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2572148?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -538,6 +531,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 18.6,
+   "combo_score": 48.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "资讯分18.6<20",
+    "综合分48.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -556,10 +556,10 @@
    ]
   },
   {
-   "code": "688678",
-   "name": "福立旺",
-   "ts_code": "688678.SH",
-   "industry": "元器件",
+   "code": "300224",
+   "name": "正海磁材",
+   "ts_code": "300224.SZ",
+   "industry": "矿物制品",
    "excludes": [],
    "reasons": [
     "站上MA20",
@@ -567,45 +567,52 @@
     "站上MA10",
     "站上MA5",
     "阳线收涨",
-    "5日强于基准9.4%",
-    "20日强于基准36.6%"
+    "5日强于基准8.2%",
+    "20日强于基准40.5%"
    ],
    "tech_score": 60,
    "pattern": "无",
    "above_ma20": true,
    "ma20_up": true,
-   "close": 21.3,
-   "pct_chg": 1.87,
-   "total_mv": 97.5,
-   "turnover": 6.94,
+   "close": 15.35,
+   "pct_chg": 6.45,
+   "total_mv": 142.9,
+   "turnover": 6.7,
    "vol_ratio": 0.85,
-   "shrink": 1.27,
-   "ma5": 20.75,
-   "ma10": 19.88,
-   "ma20": 18.72,
-   "ret5": 4.0,
-   "ret20": 38.76,
-   "rel5": 9.43,
-   "rel20": 36.56,
-   "prior_gain60": 140.0,
-   "drawdown60": -36.6,
+   "shrink": 1.58,
+   "ma5": 14.86,
+   "ma10": 13.96,
+   "ma20": 13.15,
+   "ret5": 2.81,
+   "ret20": 42.66,
+   "rel5": 8.24,
+   "rel20": 40.46,
+   "prior_gain60": 54.2,
+   "drawdown60": -3.5,
    "is_limit_up": false,
    "is_yizi": false,
-   "news_score": 25.8,
+   "news_score": 30.2,
+   "combo_score": 48.1,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.85<1.2",
+    "综合分48.1<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
-     "time": "2026-12-24 19:36:47",
-     "column": "电报解读",
-     "title": "【电报解读】OpenAI已在谋划其首款硬件设备的销售渠道，分析师强Call随着多模态模型及Agent能力持续升级，端侧AI硬件创新有望加速，这家公司独家为苹果供应多种产品",
-     "url": "https://api3.cls.cn/share/article/2572080?os=web&sv=7.7.5&app=",
+     "time": "2026-12-24 20:32:13",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】高性能钕铁硼磁体是人形机器人关节电机的核心材料，这家钕铁硼磁材龙头已切入特斯拉机器人供应链；A股稀缺AI训练数据服务提供商，具身智能数据需求爆发，公司率先卡位打开业务天花板",
+     "url": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app=",
      "confidence": "高",
      "role": "主角",
-     "reason": "文中「独家为苹果供应多种产品」对应其精密金属零部件业务",
-     "summary": "文中主角为福立旺，其为苹果供应精密零部件；另一家为汇顶科技，主营智能人机交互芯片，二者均为端侧AI硬件受益标的。",
+     "reason": "钕铁硼磁材龙头，已切入特斯拉机器人供应链",
+     "summary": "该稿为两家公司合集：一是高性能钕铁硼龙头正海磁材，切入特斯拉机器人供应链；二是AI训练数据服务商海天瑞声，布局具身智能数据。",
      "is_related": true,
      "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2572080?os=web&sv=7.7.5&app="
+     "news_uid": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -647,6 +654,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.9,
+   "combo_score": 47.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "量比1.15<1.2",
+    "资讯分15.9<20",
+    "综合分47.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -715,6 +730,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.9,
+   "combo_score": 46.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "资讯分14.9<20",
+    "综合分46.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -770,6 +792,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
+   "combo_score": 46.5,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "量比1.05<1.2",
+    "资讯分14.2<20",
+    "综合分46.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -788,10 +818,10 @@
    ]
   },
   {
-   "code": "600588",
-   "name": "用友网络",
-   "ts_code": "600588.SH",
-   "industry": "软件服务",
+   "code": "688678",
+   "name": "福立旺",
+   "ts_code": "688678.SH",
+   "industry": "元器件",
    "excludes": [],
    "reasons": [
     "站上MA20",
@@ -799,45 +829,52 @@
     "站上MA10",
     "站上MA5",
     "阳线收涨",
-    "5日强于基准16.8%",
-    "20日强于基准27.9%"
+    "5日强于基准9.4%",
+    "20日强于基准36.6%"
    ],
    "tech_score": 60,
    "pattern": "无",
    "above_ma20": true,
    "ma20_up": true,
-   "close": 9.78,
-   "pct_chg": 3.82,
-   "total_mv": 334.2,
-   "turnover": 3.9,
-   "vol_ratio": 1.0,
-   "shrink": 1.69,
-   "ma5": 9.21,
-   "ma10": 8.79,
-   "ma20": 8.66,
-   "ret5": 15.19,
-   "ret20": 28.68,
-   "rel5": 16.77,
-   "rel20": 27.94,
-   "prior_gain60": 35.8,
-   "drawdown60": -5.0,
+   "close": 21.3,
+   "pct_chg": 1.87,
+   "total_mv": 97.5,
+   "turnover": 6.94,
+   "vol_ratio": 0.85,
+   "shrink": 1.27,
+   "ma5": 20.75,
+   "ma10": 19.88,
+   "ma20": 18.72,
+   "ret5": 4.0,
+   "ret20": 38.76,
+   "rel5": 9.43,
+   "rel20": 36.56,
+   "prior_gain60": 140.0,
+   "drawdown60": -36.6,
    "is_limit_up": false,
    "is_yizi": false,
-   "news_score": 20.0,
+   "news_score": 25.8,
+   "combo_score": 46.3,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.85<1.2",
+    "综合分46.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
-     "time": "2026-12-24 11:34:25",
-     "column": "大佬持仓跟踪",
-     "title": "【大佬持仓跟踪】AI智能体+国产软件，多个领域蝉联中国企业级应用软件市场第一位，海外合同金额大幅增长，这家公司最新发布的AI产品包含65个垂直领域智能体",
-     "url": "https://api3.cls.cn/share/article/2571335?os=web&sv=7.7.5&app=",
+     "time": "2026-12-24 19:36:47",
+     "column": "电报解读",
+     "title": "【电报解读】OpenAI已在谋划其首款硬件设备的销售渠道，分析师强Call随着多模态模型及Agent能力持续升级，端侧AI硬件创新有望加速，这家公司独家为苹果供应多种产品",
+     "url": "https://api3.cls.cn/share/article/2572080?os=web&sv=7.7.5&app=",
      "confidence": "高",
      "role": "主角",
-     "reason": "多个领域蝉联中国企业级应用软件市场第一，与用友网络主业一致",
-     "summary": "文中主角为用友网络（600588）：多个领域蝉联中国企业级应用软件市场第一，并推出包含65个垂直领域智能体的AI产品。",
+     "reason": "文中「独家为苹果供应多种产品」对应其精密金属零部件业务",
+     "summary": "文中主角为福立旺，其为苹果供应精密零部件；另一家为汇顶科技，主营智能人机交互芯片，二者均为端侧AI硬件受益标的。",
      "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2571335?os=web&sv=7.7.5&app="
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2572080?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -879,6 +916,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 44.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "资讯分10.1<20",
+    "综合分44.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -893,6 +937,67 @@
      "is_related": true,
      "n_companies": 6,
      "news_uid": "https://api3.cls.cn/share/article/2571638?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "600588",
+   "name": "用友网络",
+   "ts_code": "600588.SH",
+   "industry": "软件服务",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "阳线收涨",
+    "5日强于基准16.8%",
+    "20日强于基准27.9%"
+   ],
+   "tech_score": 60,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 9.78,
+   "pct_chg": 3.82,
+   "total_mv": 334.2,
+   "turnover": 3.9,
+   "vol_ratio": 1.0,
+   "shrink": 1.69,
+   "ma5": 9.21,
+   "ma10": 8.79,
+   "ma20": 8.66,
+   "ret5": 15.19,
+   "ret20": 28.68,
+   "rel5": 16.77,
+   "rel20": 27.94,
+   "prior_gain60": 35.8,
+   "drawdown60": -5.0,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 20.0,
+   "combo_score": 44.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比1.00<1.2",
+    "综合分44<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-24 11:34:25",
+     "column": "大佬持仓跟踪",
+     "title": "【大佬持仓跟踪】AI智能体+国产软件，多个领域蝉联中国企业级应用软件市场第一位，海外合同金额大幅增长，这家公司最新发布的AI产品包含65个垂直领域智能体",
+     "url": "https://api3.cls.cn/share/article/2571335?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "多个领域蝉联中国企业级应用软件市场第一，与用友网络主业一致",
+     "summary": "文中主角为用友网络（600588）：多个领域蝉联中国企业级应用软件市场第一，并推出包含65个垂直领域智能体的AI产品。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2571335?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -933,6 +1038,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 43.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.76<1.2",
+    "资讯分17.4<20",
+    "综合分43<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -947,60 +1060,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2571158?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "600111",
-   "name": "北方稀土",
-   "ts_code": "600111.SH",
-   "industry": "小金属",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.21",
-    "5日强于基准6.3%",
-    "20日强于基准11.7%"
-   ],
-   "tech_score": 58,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 34.73,
-   "pct_chg": -1.03,
-   "total_mv": 1255.5,
-   "turnover": 1.73,
-   "vol_ratio": 1.21,
-   "shrink": 1.02,
-   "ma5": 34.2,
-   "ma10": 33.89,
-   "ma20": 33.98,
-   "ret5": 4.67,
-   "ret20": 12.43,
-   "rel5": 6.25,
-   "rel20": 11.69,
-   "prior_gain60": 23.0,
-   "drawdown60": -7.2,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 17.4,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-24 08:26:42",
-     "column": "九点特供",
-     "title": "【九点特供】工信部进一步规范稀土领域相关行政处罚裁量工作，我国作为最大矿产国，海外库存见底后稀缺定价逻辑有望强化；全球网安厂商爆单了！2027年有望迎来AI安全订单和收入的真正检验期",
-     "url": "https://api3.cls.cn/share/article/2571008?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "原料来自白云鄂博，世界最大优质稀土矿床，对应稀土线索",
-     "summary": "稀土线索对应北方稀土（白云鄂博矿）；网安线索对应山石网科（防火墙PQC方案），安恒信息为同板块相关标的。",
-     "is_related": true,
-     "n_companies": 3,
-     "news_uid": "https://api3.cls.cn/share/article/2571008?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1041,6 +1100,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
+   "combo_score": 42.5,
+   "gates": [
+    "形态未确认(无)",
+    "技术分63<90",
+    "量比1.14<1.2",
+    "资讯分11.7<20",
+    "综合分42.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1055,6 +1122,67 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2571818?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "600111",
+   "name": "北方稀土",
+   "ts_code": "600111.SH",
+   "industry": "小金属",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.21",
+    "5日强于基准6.3%",
+    "20日强于基准11.7%"
+   ],
+   "tech_score": 58,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 34.73,
+   "pct_chg": -1.03,
+   "total_mv": 1255.5,
+   "turnover": 1.73,
+   "vol_ratio": 1.21,
+   "shrink": 1.02,
+   "ma5": 34.2,
+   "ma10": 33.89,
+   "ma20": 33.98,
+   "ret5": 4.67,
+   "ret20": 12.43,
+   "rel5": 6.25,
+   "rel20": 11.69,
+   "prior_gain60": 23.0,
+   "drawdown60": -7.2,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 17.4,
+   "combo_score": 41.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分58<90",
+    "资讯分17.4<20",
+    "综合分41.8<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-24 08:26:42",
+     "column": "九点特供",
+     "title": "【九点特供】工信部进一步规范稀土领域相关行政处罚裁量工作，我国作为最大矿产国，海外库存见底后稀缺定价逻辑有望强化；全球网安厂商爆单了！2027年有望迎来AI安全订单和收入的真正检验期",
+     "url": "https://api3.cls.cn/share/article/2571008?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "原料来自白云鄂博，世界最大优质稀土矿床，对应稀土线索",
+     "summary": "稀土线索对应北方稀土（白云鄂博矿）；网安线索对应山石网科（防火墙PQC方案），安恒信息为同板块相关标的。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2571008?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1095,6 +1223,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
+   "combo_score": 41.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.91<1.2",
+    "资讯分14.2<20",
+    "综合分41.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1148,6 +1284,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 40.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分55<90",
+    "量比0.73<1.2",
+    "资讯分17.4<20",
+    "综合分40<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1200,6 +1344,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 39.0,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分50<90",
+    "综合分39<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1252,6 +1403,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.6,
+   "combo_score": 34.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.50<1.2",
+    "资讯分19.6<20",
+    "综合分34.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1302,6 +1461,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 27.0,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分30<90",
+    "量比0.75<1.2",
+    "综合分27<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1348,6 +1515,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.8,
+   "combo_score": 10.3,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分4<90",
+    "量比0.76<1.2",
+    "资讯分19.8<20",
+    "综合分10.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1406,6 +1582,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 24.3,
+   "combo_score": 69.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1464,6 +1642,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 23.6,
+   "combo_score": 69.4,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1535,6 +1715,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 67.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1593,6 +1775,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
+   "combo_score": 64.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1607,120 +1791,6 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2571818?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "301080",
-   "name": "百普赛斯",
-   "ts_code": "301080.SZ",
-   "industry": "生物制药",
-   "excludes": [
-    "当日涨幅8.2%>7%，不追高"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.08",
-    "阳线收涨",
-    "5日强于基准26.3%",
-    "20日强于基准29.4%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 92.25,
-   "pct_chg": 8.16,
-   "total_mv": 154.7,
-   "turnover": 13.66,
-   "vol_ratio": 1.08,
-   "shrink": 1.58,
-   "ma5": 85.48,
-   "ma10": 78.85,
-   "ma20": 77.06,
-   "ret5": 20.83,
-   "ret20": 31.58,
-   "rel5": 26.25,
-   "rel20": 29.38,
-   "prior_gain60": 117.0,
-   "drawdown60": -34.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 38.0,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-24 10:14:08",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】湿实验成为连接AI设计与药物开发的重要环节，这家公司已开发超过80款GMP级产品，覆盖细胞因子、全能核酸酶和细胞培养基等品类，客户覆盖全球前20大制药企业",
-     "url": "https://api3.cls.cn/share/article/2571250?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "GMP级产品含细胞因子、全能核酸酶、培养基，契合公司重组蛋白主业",
-     "summary": "文中主角为百普赛斯（301080），其GMP级重组蛋白产品线覆盖细胞因子、全能核酸酶及细胞培养基，客户含全球前20大药企，与原文线索一致。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2571250?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688215",
-   "name": "瑞晟智能",
-   "ts_code": "688215.SH",
-   "industry": "专用机械",
-   "excludes": [
-    "总市值44亿<80亿"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.40",
-    "阳线收涨",
-    "5日强于基准23.2%",
-    "20日强于基准75.3%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 48.53,
-   "pct_chg": 2.8,
-   "total_mv": 43.8,
-   "turnover": 4.76,
-   "vol_ratio": 1.4,
-   "shrink": 1.14,
-   "ma5": 45.06,
-   "ma10": 43.04,
-   "ma20": 39.17,
-   "ret5": 17.73,
-   "ret20": 77.51,
-   "rel5": 23.16,
-   "rel20": 75.3,
-   "prior_gain60": 96.9,
-   "drawdown60": -5.2,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 38.0,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-24 13:25:59",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】定增加码具身智能机器人、AGV、CTU等本体，分析师强call公司此前已实现物理AI应用落地，战略布局清晰，未来业绩及估值均有增厚空间",
-     "url": "https://api3.cls.cn/share/article/2571334?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "主营智能物流装备，定增投向物流搬运机器人具身智能本体",
-     "summary": "财联社标注的关联标的仅为瑞晟智能（688215）；文中定增加码智能物流搬运机器人及系统产业化，与瑞晟智能的智能物流装备主业相契合，因此该公司即为文章主角。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2571334?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1765,6 +1835,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 60.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1823,6 +1895,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 59.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1880,6 +1954,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.5,
+   "combo_score": 57.6,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1894,6 +1970,124 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2571456?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "301080",
+   "name": "百普赛斯",
+   "ts_code": "301080.SZ",
+   "industry": "生物制药",
+   "excludes": [
+    "当日涨幅8.2%>7%，不追高"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.08",
+    "阳线收涨",
+    "5日强于基准26.3%",
+    "20日强于基准29.4%"
+   ],
+   "tech_score": 68,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 92.25,
+   "pct_chg": 8.16,
+   "total_mv": 154.7,
+   "turnover": 13.66,
+   "vol_ratio": 1.08,
+   "shrink": 1.58,
+   "ma5": 85.48,
+   "ma10": 78.85,
+   "ma20": 77.06,
+   "ret5": 20.83,
+   "ret20": 31.58,
+   "rel5": 26.25,
+   "rel20": 29.38,
+   "prior_gain60": 117.0,
+   "drawdown60": -34.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 38.0,
+   "combo_score": 56.0,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-24 10:14:08",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】湿实验成为连接AI设计与药物开发的重要环节，这家公司已开发超过80款GMP级产品，覆盖细胞因子、全能核酸酶和细胞培养基等品类，客户覆盖全球前20大制药企业",
+     "url": "https://api3.cls.cn/share/article/2571250?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "GMP级产品含细胞因子、全能核酸酶、培养基，契合公司重组蛋白主业",
+     "summary": "文中主角为百普赛斯（301080），其GMP级重组蛋白产品线覆盖细胞因子、全能核酸酶及细胞培养基，客户含全球前20大药企，与原文线索一致。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2571250?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688215",
+   "name": "瑞晟智能",
+   "ts_code": "688215.SH",
+   "industry": "专用机械",
+   "excludes": [
+    "总市值44亿<80亿"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.40",
+    "阳线收涨",
+    "5日强于基准23.2%",
+    "20日强于基准75.3%"
+   ],
+   "tech_score": 68,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 48.53,
+   "pct_chg": 2.8,
+   "total_mv": 43.8,
+   "turnover": 4.76,
+   "vol_ratio": 1.4,
+   "shrink": 1.14,
+   "ma5": 45.06,
+   "ma10": 43.04,
+   "ma20": 39.17,
+   "ret5": 17.73,
+   "ret20": 77.51,
+   "rel5": 23.16,
+   "rel20": 75.3,
+   "prior_gain60": 96.9,
+   "drawdown60": -5.2,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 38.0,
+   "combo_score": 56.0,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-24 13:25:59",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】定增加码具身智能机器人、AGV、CTU等本体，分析师强call公司此前已实现物理AI应用落地，战略布局清晰，未来业绩及估值均有增厚空间",
+     "url": "https://api3.cls.cn/share/article/2571334?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "主营智能物流装备，定增投向物流搬运机器人具身智能本体",
+     "summary": "财联社标注的关联标的仅为瑞晟智能（688215）；文中定增加码智能物流搬运机器人及系统产业化，与瑞晟智能的智能物流装备主业相契合，因此该公司即为文章主角。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2571334?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1937,6 +2131,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 30.2,
+   "combo_score": 52.9,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1994,6 +2190,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 27.4,
+   "combo_score": 51.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2065,6 +2263,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 16.7,
+   "combo_score": 51.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2075,64 +2275,6 @@
      "confidence": "中",
      "role": "相关标的",
      "reason": "文中“合作加快量子加密技术在金融场景产业化落地”，对应其金融IT场景",
-     "summary": "稿件聚焦后量子密码迁移：一家公司合作推动量子加密金融场景落地，另一家以技术研发助力金融机构加速PQC迁移；对应财联社标注的高伟达与信雅达。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2571391?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "600571",
-   "name": "信雅达",
-   "ts_code": "600571.SH",
-   "industry": "软件服务",
-   "excludes": [
-    "总市值59亿<80亿",
-    "当日涨停，次日难买入"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.49",
-    "阳线收涨",
-    "5日强于基准24.1%",
-    "20日强于基准60.3%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 12.69,
-   "pct_chg": 9.97,
-   "total_mv": 59.2,
-   "turnover": 15.57,
-   "vol_ratio": 1.49,
-   "shrink": 1.14,
-   "ma5": 11.36,
-   "ma10": 11.13,
-   "ma20": 10.41,
-   "ret5": 22.49,
-   "ret20": 61.04,
-   "rel5": 24.07,
-   "rel20": 60.3,
-   "prior_gain60": 68.8,
-   "drawdown60": -3.4,
-   "is_limit_up": true,
-   "is_yizi": false,
-   "news_score": 21.3,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-24 12:56:38",
-     "column": "电报解读",
-     "title": "【电报解读】量子等技术进管网拉动1500亿投资，机构称后量子密码的迁移对行业有望带来显著的增量空间，这家公司技术研发助力金融机构加速PQC迁移",
-     "url": "https://api3.cls.cn/share/article/2571391?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "文中“技术研发助力金融机构加速PQC迁移”对应其金融科技技术研发业务",
      "summary": "稿件聚焦后量子密码迁移：一家公司合作推动量子加密金融场景落地，另一家以技术研发助力金融机构加速PQC迁移；对应财联社标注的高伟达与信雅达。",
      "is_related": true,
      "n_companies": 2,
@@ -2180,6 +2322,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
+   "combo_score": 49.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2237,6 +2381,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 49.4,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2251,6 +2397,66 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2569672?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "600571",
+   "name": "信雅达",
+   "ts_code": "600571.SH",
+   "industry": "软件服务",
+   "excludes": [
+    "总市值59亿<80亿",
+    "当日涨停，次日难买入"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.49",
+    "阳线收涨",
+    "5日强于基准24.1%",
+    "20日强于基准60.3%"
+   ],
+   "tech_score": 68,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 12.69,
+   "pct_chg": 9.97,
+   "total_mv": 59.2,
+   "turnover": 15.57,
+   "vol_ratio": 1.49,
+   "shrink": 1.14,
+   "ma5": 11.36,
+   "ma10": 11.13,
+   "ma20": 10.41,
+   "ret5": 22.49,
+   "ret20": 61.04,
+   "rel5": 24.07,
+   "rel20": 60.3,
+   "prior_gain60": 68.8,
+   "drawdown60": -3.4,
+   "is_limit_up": true,
+   "is_yizi": false,
+   "news_score": 21.3,
+   "combo_score": 49.3,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-24 12:56:38",
+     "column": "电报解读",
+     "title": "【电报解读】量子等技术进管网拉动1500亿投资，机构称后量子密码的迁移对行业有望带来显著的增量空间，这家公司技术研发助力金融机构加速PQC迁移",
+     "url": "https://api3.cls.cn/share/article/2571391?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "文中“技术研发助力金融机构加速PQC迁移”对应其金融科技技术研发业务",
+     "summary": "稿件聚焦后量子密码迁移：一家公司合作推动量子加密金融场景落地，另一家以技术研发助力金融机构加速PQC迁移；对应财联社标注的高伟达与信雅达。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2571391?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2294,6 +2500,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 49.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2351,6 +2559,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 49.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2408,6 +2618,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.9,
+   "combo_score": 46.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2422,60 +2634,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2572104?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688787",
-   "name": "海天瑞声",
-   "ts_code": "688787.SH",
-   "industry": "软件服务",
-   "excludes": [
-    "总市值67亿<80亿"
-   ],
-   "reasons": [
-    "MA20走平/向上",
-    "阳线收涨",
-    "二波观察(前波103%/回撤-28%/缩量0.89)",
-    "5日强于基准1.9%",
-    "20日强于基准18.6%"
-   ],
-   "tech_score": 52,
-   "pattern": "二波观察",
-   "above_ma20": false,
-   "ma20_up": true,
-   "close": 111.49,
-   "pct_chg": 2.32,
-   "total_mv": 67.3,
-   "turnover": 9.19,
-   "vol_ratio": 0.87,
-   "shrink": 0.89,
-   "ma5": 111.91,
-   "ma10": 115.83,
-   "ma20": 111.65,
-   "ret5": -3.52,
-   "ret20": 20.79,
-   "rel5": 1.91,
-   "rel20": 18.59,
-   "prior_gain60": 103.2,
-   "drawdown60": -28.3,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 30.2,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-24 20:32:13",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】高性能钕铁硼磁体是人形机器人关节电机的核心材料，这家钕铁硼磁材龙头已切入特斯拉机器人供应链；A股稀缺AI训练数据服务提供商，具身智能数据需求爆发，公司率先卡位打开业务天花板",
-     "url": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "A股稀缺AI训练数据服务商，先布局具身智能",
-     "summary": "该稿为两家公司合集：一是高性能钕铁硼龙头正海磁材，切入特斯拉机器人供应链；二是AI训练数据服务商海天瑞声，布局具身智能数据。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2519,6 +2677,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 45.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2533,6 +2693,62 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2571367?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688787",
+   "name": "海天瑞声",
+   "ts_code": "688787.SH",
+   "industry": "软件服务",
+   "excludes": [
+    "总市值67亿<80亿"
+   ],
+   "reasons": [
+    "MA20走平/向上",
+    "阳线收涨",
+    "二波观察(前波103%/回撤-28%/缩量0.89)",
+    "5日强于基准1.9%",
+    "20日强于基准18.6%"
+   ],
+   "tech_score": 52,
+   "pattern": "二波观察",
+   "above_ma20": false,
+   "ma20_up": true,
+   "close": 111.49,
+   "pct_chg": 2.32,
+   "total_mv": 67.3,
+   "turnover": 9.19,
+   "vol_ratio": 0.87,
+   "shrink": 0.89,
+   "ma5": 111.91,
+   "ma10": 115.83,
+   "ma20": 111.65,
+   "ret5": -3.52,
+   "ret20": 20.79,
+   "rel5": 1.91,
+   "rel20": 18.59,
+   "prior_gain60": 103.2,
+   "drawdown60": -28.3,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 30.2,
+   "combo_score": 43.3,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-24 20:32:13",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】高性能钕铁硼磁体是人形机器人关节电机的核心材料，这家钕铁硼磁材龙头已切入特斯拉机器人供应链；A股稀缺AI训练数据服务提供商，具身智能数据需求爆发，公司率先卡位打开业务天花板",
+     "url": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "A股稀缺AI训练数据服务商，先布局具身智能",
+     "summary": "该稿为两家公司合集：一是高性能钕铁硼龙头正海磁材，切入特斯拉机器人供应链；二是AI训练数据服务商海天瑞声，布局具身智能数据。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2571488?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2574,6 +2790,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 16.9,
+   "combo_score": 42.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2630,6 +2848,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.4,
+   "combo_score": 41.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2640,6 +2860,64 @@
      "confidence": "中",
      "role": "主角",
      "reason": "镁合金精密压铸龙头，对应镁合金机器人轻量化主线",
+     "summary": "主线为镁合金机器人轻量化；主角推测为镁合金压铸企业星源卓镁，其余为压铸设备与轻量化件标的，属研报线索关联。",
+     "is_related": true,
+     "n_companies": 4,
+     "news_uid": "https://api3.cls.cn/share/article/2569672?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "000700",
+   "name": "模塑科技",
+   "ts_code": "000700.SZ",
+   "industry": "汽车配件",
+   "excludes": [
+    "当日涨停，次日难买入"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "阳线收涨",
+    "5日强于基准13.9%",
+    "20日强于基准58.3%"
+   ],
+   "tech_score": 60,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 21.45,
+   "pct_chg": 10.0,
+   "total_mv": 196.9,
+   "turnover": 8.93,
+   "vol_ratio": 0.86,
+   "shrink": 1.12,
+   "ma5": 19.35,
+   "ma10": 18.43,
+   "ma20": 17.43,
+   "ret5": 12.36,
+   "ret20": 59.01,
+   "rel5": 13.94,
+   "rel20": 58.26,
+   "prior_gain60": 120.5,
+   "drawdown60": 0.0,
+   "is_limit_up": true,
+   "is_yizi": false,
+   "news_score": 10.9,
+   "combo_score": 40.4,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-24 07:02:02",
+     "column": "研选•研报数据",
+     "title": "【研选•研报数据】镁合金是机器人轻量化优选，兼具轻量化与高散热，单机价值量有望持续提高；公司机器人业务覆盖北美与国内头部厂商，国内客户已取得订单，单台配套价值量有数倍提升空间",
+     "url": "https://api3.cls.cn/share/article/2569672?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "轻量化零部件标的，被列入镁合金机器人产业链",
      "summary": "主线为镁合金机器人轻量化；主角推测为镁合金压铸企业星源卓镁，其余为压铸设备与轻量化件标的，属研报线索关联。",
      "is_related": true,
      "n_companies": 4,
@@ -2685,6 +2963,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 40.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2699,115 +2979,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2571008?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "000700",
-   "name": "模塑科技",
-   "ts_code": "000700.SZ",
-   "industry": "汽车配件",
-   "excludes": [
-    "当日涨停，次日难买入"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "阳线收涨",
-    "5日强于基准13.9%",
-    "20日强于基准58.3%"
-   ],
-   "tech_score": 60,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 21.45,
-   "pct_chg": 10.0,
-   "total_mv": 196.9,
-   "turnover": 8.93,
-   "vol_ratio": 0.86,
-   "shrink": 1.12,
-   "ma5": 19.35,
-   "ma10": 18.43,
-   "ma20": 17.43,
-   "ret5": 12.36,
-   "ret20": 59.01,
-   "rel5": 13.94,
-   "rel20": 58.26,
-   "prior_gain60": 120.5,
-   "drawdown60": 0.0,
-   "is_limit_up": true,
-   "is_yizi": false,
-   "news_score": 10.9,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-24 07:02:02",
-     "column": "研选•研报数据",
-     "title": "【研选•研报数据】镁合金是机器人轻量化优选，兼具轻量化与高散热，单机价值量有望持续提高；公司机器人业务覆盖北美与国内头部厂商，国内客户已取得订单，单台配套价值量有数倍提升空间",
-     "url": "https://api3.cls.cn/share/article/2569672?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "轻量化零部件标的，被列入镁合金机器人产业链",
-     "summary": "主线为镁合金机器人轻量化；主角推测为镁合金压铸企业星源卓镁，其余为压铸设备与轻量化件标的，属研报线索关联。",
-     "is_related": true,
-     "n_companies": 4,
-     "news_uid": "https://api3.cls.cn/share/article/2569672?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688085",
-   "name": "三友医疗",
-   "ts_code": "688085.SH",
-   "industry": "医疗保健",
-   "excludes": [
-    "总市值46亿<80亿"
-   ],
-   "reasons": [
-    "MA20走平/向上",
-    "阳线收涨",
-    "5日强于基准2.5%",
-    "20日强于基准9.0%"
-   ],
-   "tech_score": 40,
-   "pattern": "无",
-   "above_ma20": false,
-   "ma20_up": true,
-   "close": 12.46,
-   "pct_chg": 1.22,
-   "total_mv": 46.0,
-   "turnover": 0.55,
-   "vol_ratio": 0.98,
-   "shrink": 0.68,
-   "ma5": 12.6,
-   "ma10": 12.71,
-   "ma20": 12.56,
-   "ret5": -2.96,
-   "ret20": 11.25,
-   "rel5": 2.47,
-   "rel20": 9.05,
-   "prior_gain60": 23.5,
-   "drawdown60": -8.4,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 16.9,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-24 07:41:12",
-     "column": "点金互动易",
-     "title": "【点金互动易】网络安全+鸿蒙+端侧AI，搭载的PQC密码引擎通过国际权威密码算法验证，正将自研芯片能力与鸿蒙操作系统深度协同，这家公司为六张网中的电网、水网、算力网等关键基础设施",
-     "url": "https://api3.cls.cn/share/article/2570905?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "参股企业研发多臂手术机器人，对应其医疗器械布局",
-     "summary": "文章为两则互动易合集：①网络安全+鸿蒙+端侧AI芯片指向芯海科技(688595)；②参股多臂手术机器人的医疗器械公司指向三友医疗(688085)。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2570905?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2848,6 +3019,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
+   "combo_score": 31.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2866,6 +3039,61 @@
    ]
   },
   {
+   "code": "688085",
+   "name": "三友医疗",
+   "ts_code": "688085.SH",
+   "industry": "医疗保健",
+   "excludes": [
+    "总市值46亿<80亿"
+   ],
+   "reasons": [
+    "MA20走平/向上",
+    "阳线收涨",
+    "5日强于基准2.5%",
+    "20日强于基准9.0%"
+   ],
+   "tech_score": 40,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": true,
+   "close": 12.46,
+   "pct_chg": 1.22,
+   "total_mv": 46.0,
+   "turnover": 0.55,
+   "vol_ratio": 0.98,
+   "shrink": 0.68,
+   "ma5": 12.6,
+   "ma10": 12.71,
+   "ma20": 12.56,
+   "ret5": -2.96,
+   "ret20": 11.25,
+   "rel5": 2.47,
+   "rel20": 9.05,
+   "prior_gain60": 23.5,
+   "drawdown60": -8.4,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 16.9,
+   "combo_score": 30.8,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-24 07:41:12",
+     "column": "点金互动易",
+     "title": "【点金互动易】网络安全+鸿蒙+端侧AI，搭载的PQC密码引擎通过国际权威密码算法验证，正将自研芯片能力与鸿蒙操作系统深度协同，这家公司为六张网中的电网、水网、算力网等关键基础设施",
+     "url": "https://api3.cls.cn/share/article/2570905?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "参股企业研发多臂手术机器人，对应其医疗器械布局",
+     "summary": "文章为两则互动易合集：①网络安全+鸿蒙+端侧AI芯片指向芯海科技(688595)；②参股多臂手术机器人的医疗器械公司指向三友医疗(688085)。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2570905?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
    "code": "301611",
    "name": "珂玛科技",
    "ts_code": "301611.SZ",
@@ -2879,6 +3107,8 @@
    "above_ma20": false,
    "ma20_up": false,
    "news_score": 19.8,
+   "combo_score": 7.9,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {

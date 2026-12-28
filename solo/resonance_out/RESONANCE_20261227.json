@@ -1,0 +1,770 @@
+{
+ "date": "20261227",
+ "generated_at": "2026-12-27 22:46:01",
+ "events_count": 8,
+ "signals_count": 23,
+ "market_note": "正常",
+ "items": [
+  {
+   "code": "600111",
+   "name": "北方稀土",
+   "ts_code": "600111.SH",
+   "industry": "小金属",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 30.5,
+   "combo_score": 12.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 20:05:00",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】稀土板块正从单纯价格交易转向“资源稀缺性+资产注入预期+产业链集中度提升”的重估；周策略：“春季攻势”渐行渐近，关注AI应用相关板块",
+     "url": "https://api3.cls.cn/share/article/2572381?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "原文稀土板块重估线索，对应稀土资源与冶炼龙头业务",
+     "summary": "栏目稿聚焦稀土板块重估逻辑，财联社标注关联标的为北方稀土(600111)，其稀土资源与冶炼分离业务契合“资源稀缺性+资产注入预期”线索。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2572381?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "002626",
+   "name": "金达威",
+   "ts_code": "002626.SZ",
+   "industry": "医疗保健",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 30.2,
+   "combo_score": 12.1,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:17:28",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】这家公司涂碳箔进入高速放量期，功能性胶膜向高频高速升级、有望向AI服务器及人形机器人领域拓展，技术复用、客户导入与产能扩张共振；厄尔尼诺扰动鱼油供给，这家公司10万吨藻油项目投产在即",
+     "url": "https://api3.cls.cn/share/article/2573654?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "鱼油供给波动、10万吨藻油项目投产在即",
+     "summary": "文章为两家公司合集：莱尔科技(688683)涂碳箔放量与功能性胶膜升级；金达威(002626)受益藻油替代，10万吨藻油项目2027年二季度前陆续投产。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573654?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "301661",
+   "name": "猎奇智能",
+   "ts_code": "301661.SZ",
+   "industry": "",
+   "excludes": [
+    "行情数据不足"
+   ],
+   "reasons": [
+    "日线数据不足25天"
+   ],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 30.2,
+   "combo_score": 12.1,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 17:35:11",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】公司人形机器人丝杠已具备规模化量产条件，正积极开展头部机器人客户样件开发与送样，有望逐步上量并打造第二增长曲线；另有公司多款光模块设备份额位列全球前二",
+     "url": "https://api3.cls.cn/share/article/2573684?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "多款光模块设备份额位居全球前二，并布局半导体设备",
+     "summary": "这篇稿件是两家公司的合集：线索①的人形机器人丝杠对应北特科技(603009)，线索②的光模块设备全球前二对应猎奇智能(301661)。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573684?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "603009",
+   "name": "北特科技",
+   "ts_code": "603009.SH",
+   "industry": "汽车配件",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 30.2,
+   "combo_score": 12.1,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 17:35:11",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】公司人形机器人丝杠已具备规模化量产条件，正积极开展头部机器人客户样件开发与送样，有望逐步上量并打造第二增长曲线；另有公司多款光模块设备份额位列全球前二",
+     "url": "https://api3.cls.cn/share/article/2573684?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "丝杠已具备规模化量产条件，对接头部机器人客户，对应其丝杠主业",
+     "summary": "这篇稿件是两家公司的合集：线索①的人形机器人丝杠对应北特科技(603009)，线索②的光模块设备全球前二对应猎奇智能(301661)。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573684?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688683",
+   "name": "莱尔科技",
+   "ts_code": "688683.SH",
+   "industry": "元器件",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 30.2,
+   "combo_score": 12.1,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:17:28",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】这家公司涂碳箔进入高速放量期，功能性胶膜向高频高速升级、有望向AI服务器及人形机器人领域拓展，技术复用、客户导入与产能扩张共振；厄尔尼诺扰动鱼油供给，这家公司10万吨藻油项目投产在即",
+     "url": "https://api3.cls.cn/share/article/2573654?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "涂碳箔高速放量、功能性胶膜升级高频高速",
+     "summary": "文章为两家公司合集：莱尔科技(688683)涂碳箔放量与功能性胶膜升级；金达威(002626)受益藻油替代，10万吨藻油项目2027年二季度前陆续投产。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573654?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300508",
+   "name": "维宏股份",
+   "ts_code": "300508.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 25.8,
+   "combo_score": 10.3,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 20:01:31",
+     "column": "电报解读",
+     "title": "【电报解读】特斯拉获批收购德国机床厂商，马斯克落子机器人上游设备，机构称数控系统是数控机床成本占比较高的核心零部件，具有较高的附加值，这家公司主要提供数控和驱动系统",
+     "url": "https://api3.cls.cn/share/article/2573744?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "线索称主要提供数控和驱动系统，对应公司主营运动控制及数控系统。",
+     "summary": "文中主角为提供数控与驱动系统的维宏股份（300508）；另提及产品被称为工业“牙齿”的刀具厂商恒锋工具（300488）。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573744?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300488",
+   "name": "恒锋工具",
+   "ts_code": "300488.SZ",
+   "industry": "机械基件",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 19.6,
+   "combo_score": 7.8,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 20:01:31",
+     "column": "电报解读",
+     "title": "【电报解读】特斯拉获批收购德国机床厂商，马斯克落子机器人上游设备，机构称数控系统是数控机床成本占比较高的核心零部件，具有较高的附加值，这家公司主要提供数控和驱动系统",
+     "url": "https://api3.cls.cn/share/article/2573744?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "线索称其产品被称为工业的“牙齿”，并用于高端数控机床，对应其精密刀具业务。",
+     "summary": "文中主角为提供数控与驱动系统的维宏股份（300508）；另提及产品被称为工业“牙齿”的刀具厂商恒锋工具（300488）。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573744?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "603232",
+   "name": "格尔软件",
+   "ts_code": "603232.SH",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 19.1,
+   "combo_score": 7.6,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 22:06:09",
+     "column": "公告全知道",
+     "title": "【公告全知道】华为鲲鹏+数字货币+量子科技+数据安全+AI应用！公司在抗量子密码技术领域已形成全链条技术布局",
+     "url": "https://api3.cls.cn/share/article/2573774?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "抗量子密码全链条布局对应格尔软件密码安全业务",
+     "summary": "栏目为多条公告合集：首条抗量子密码对应格尔软件，第二条7亿元装备合同对应高德红外；第三条硅材料公司未在关联标的中，暂不列。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573774?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "002414",
+   "name": "高德红外",
+   "ts_code": "002414.SZ",
+   "industry": "电器仪表",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 15.2,
+   "combo_score": 6.1,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 22:06:09",
+     "column": "公告全知道",
+     "title": "【公告全知道】华为鲲鹏+数字货币+量子科技+数据安全+AI应用！公司在抗量子密码技术领域已形成全链条技术布局",
+     "url": "https://api3.cls.cn/share/article/2573774?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "7亿元完整装备系统合同对应高德红外军工装备业务",
+     "summary": "栏目为多条公告合集：首条抗量子密码对应格尔软件，第二条7亿元装备合同对应高德红外；第三条硅材料公司未在关联标的中，暂不列。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2573774?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "301080",
+   "name": "百普赛斯",
+   "ts_code": "301080.SZ",
+   "industry": "生物制药",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 13.3,
+   "combo_score": 5.3,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 19:33:28",
+     "column": "金牌纪要库",
+     "title": "【金牌纪要库】大模型算药越快，越缺线下真实实验数据，高通量湿实验平台与临床前安评率先迎来翻倍订单",
+     "url": "https://api3.cls.cn/share/article/2573689?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "可供应5000多款重组靶点蛋白，对应文中湿实验验证刚需",
+     "summary": "线索①指向重组蛋白供应商百普赛斯，②指向自动化实验设备的华大智造，③指向头部药企恒瑞医药。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2573689?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "003029",
+   "name": "吉大正元",
+   "ts_code": "003029.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 12.9,
+   "combo_score": 5.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 21:54:23",
+     "column": "风口研报·洞察",
+     "title": "【风口研报·洞察】政策与安全事件共振，金融AI、量子安全与全栈信创迎催化，国产算力及金融软件升级需求有望进一步释放；“地量”之后，“地价”还有多远",
+     "url": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "密码安全厂商，对应文中量子安全催化",
+     "summary": "本文为多家公司合集，围绕政策与安全事件共振，主线为金融AI、量子安全、全栈信创及国产算力与金融软件升级，主要涉及吉大正元、长亮科技、宇信科技、汉得信息、亚信安全。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300170",
+   "name": "汉得信息",
+   "ts_code": "300170.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 12.9,
+   "combo_score": 5.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 21:54:23",
+     "column": "风口研报·洞察",
+     "title": "【风口研报·洞察】政策与安全事件共振，金融AI、量子安全与全栈信创迎催化，国产算力及金融软件升级需求有望进一步释放；“地量”之后，“地价”还有多远",
+     "url": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "企业数字化实施，对应全栈信创主线",
+     "summary": "本文为多家公司合集，围绕政策与安全事件共振，主线为金融AI、量子安全、全栈信创及国产算力与金融软件升级，主要涉及吉大正元、长亮科技、宇信科技、汉得信息、亚信安全。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300348",
+   "name": "长亮科技",
+   "ts_code": "300348.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 12.9,
+   "combo_score": 5.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 21:54:23",
+     "column": "风口研报·洞察",
+     "title": "【风口研报·洞察】政策与安全事件共振，金融AI、量子安全与全栈信创迎催化，国产算力及金融软件升级需求有望进一步释放；“地量”之后，“地价”还有多远",
+     "url": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "银行IT软件商，对应金融软件升级需求",
+     "summary": "本文为多家公司合集，围绕政策与安全事件共振，主线为金融AI、量子安全、全栈信创及国产算力与金融软件升级，主要涉及吉大正元、长亮科技、宇信科技、汉得信息、亚信安全。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300674",
+   "name": "宇信科技",
+   "ts_code": "300674.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 12.9,
+   "combo_score": 5.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 21:54:23",
+     "column": "风口研报·洞察",
+     "title": "【风口研报·洞察】政策与安全事件共振，金融AI、量子安全与全栈信创迎催化，国产算力及金融软件升级需求有望进一步释放；“地量”之后，“地价”还有多远",
+     "url": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "金融IT信创标的，受益金融软件升级",
+     "summary": "本文为多家公司合集，围绕政策与安全事件共振，主线为金融AI、量子安全、全栈信创及国产算力与金融软件升级，主要涉及吉大正元、长亮科技、宇信科技、汉得信息、亚信安全。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688225",
+   "name": "亚信安全",
+   "ts_code": "688225.SH",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 12.9,
+   "combo_score": 5.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 21:54:23",
+     "column": "风口研报·洞察",
+     "title": "【风口研报·洞察】政策与安全事件共振，金融AI、量子安全与全栈信创迎催化，国产算力及金融软件升级需求有望进一步释放；“地量”之后，“地价”还有多远",
+     "url": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "网络安全厂商，对应安全事件共振催化",
+     "summary": "本文为多家公司合集，围绕政策与安全事件共振，主线为金融AI、量子安全、全栈信创及国产算力与金融软件升级，主要涉及吉大正元、长亮科技、宇信科技、汉得信息、亚信安全。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2573666?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300454",
+   "name": "深信服",
+   "ts_code": "300454.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 11.8,
+   "combo_score": 4.7,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:58:24",
+     "column": "财联社早知道",
+     "title": "【财联社早知道】近期网络攻击席卷全球！机构称AI驱动下网络安全市场持续扩容，这家公司提供下一代防火墙AF、数据安全、安全SaaS及安全GPT等系列产品；2026年我国人形机器人出货量占全球九成以上",
+     "url": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "原文列AF、aTrust、XDR、安全GPT，均为深信服产品线",
+     "summary": "三条线索分别指向深信服（安全产品线）、鸣志电器（机器人电机驱动平台）与华宝股份（烟草香精），其余为关联标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300741",
+   "name": "华宝股份",
+   "ts_code": "300741.SZ",
+   "industry": "食品",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 11.8,
+   "combo_score": 4.7,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:58:24",
+     "column": "财联社早知道",
+     "title": "【财联社早知道】近期网络攻击席卷全球！机构称AI驱动下网络安全市场持续扩容，这家公司提供下一代防火墙AF、数据安全、安全SaaS及安全GPT等系列产品；2026年我国人形机器人出货量占全球九成以上",
+     "url": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "原文称加热卷烟与尼古丁袋专用香精入全球头部烟草客户供应链",
+     "summary": "三条线索分别指向深信服（安全产品线）、鸣志电器（机器人电机驱动平台）与华宝股份（烟草香精），其余为关联标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "603728",
+   "name": "鸣志电器",
+   "ts_code": "603728.SH",
+   "industry": "电气设备",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 11.8,
+   "combo_score": 4.7,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:58:24",
+     "column": "财联社早知道",
+     "title": "【财联社早知道】近期网络攻击席卷全球！机构称AI驱动下网络安全市场持续扩容，这家公司提供下一代防火墙AF、数据安全、安全SaaS及安全GPT等系列产品；2026年我国人形机器人出货量占全球九成以上",
+     "url": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "原文称已形成电机、驱动、传动和反馈产品平台，对应其业务",
+     "summary": "三条线索分别指向深信服（安全产品线）、鸣志电器（机器人电机驱动平台）与华宝股份（烟草香精），其余为关联标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "600276",
+   "name": "恒瑞医药",
+   "ts_code": "600276.SH",
+   "industry": "化学制药",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 11.4,
+   "combo_score": 4.6,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 19:33:28",
+     "column": "金牌纪要库",
+     "title": "【金牌纪要库】大模型算药越快，越缺线下真实实验数据，高通量湿实验平台与临床前安评率先迎来翻倍订单",
+     "url": "https://api3.cls.cn/share/article/2573689?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "本土头部药企，AI辅助设计的大分子与小分子新药进一期临床",
+     "summary": "线索①指向重组蛋白供应商百普赛斯，②指向自动化实验设备的华大智造，③指向头部药企恒瑞医药。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2573689?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688114",
+   "name": "华大智造",
+   "ts_code": "688114.SH",
+   "industry": "医疗保健",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 11.4,
+   "combo_score": 4.6,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 19:33:28",
+     "column": "金牌纪要库",
+     "title": "【金牌纪要库】大模型算药越快，越缺线下真实实验数据，高通量湿实验平台与临床前安评率先迎来翻倍订单",
+     "url": "https://api3.cls.cn/share/article/2573689?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "提供自动化实验设备，对应24小时机器人实验工作站建设",
+     "summary": "线索①指向重组蛋白供应商百普赛斯，②指向自动化实验设备的华大智造，③指向头部药企恒瑞医药。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2573689?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "002212",
+   "name": "天融信",
+   "ts_code": "002212.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 10.5,
+   "combo_score": 4.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:58:24",
+     "column": "财联社早知道",
+     "title": "【财联社早知道】近期网络攻击席卷全球！机构称AI驱动下网络安全市场持续扩容，这家公司提供下一代防火墙AF、数据安全、安全SaaS及安全GPT等系列产品；2026年我国人形机器人出货量占全球九成以上",
+     "url": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "财联社标注关联标的，属网络安全同业可比公司",
+     "summary": "三条线索分别指向深信服（安全产品线）、鸣志电器（机器人电机驱动平台）与华宝股份（烟草香精），其余为关联标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "603119",
+   "name": "浙江荣泰",
+   "ts_code": "603119.SH",
+   "industry": "汽车配件",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 10.5,
+   "combo_score": 4.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:58:24",
+     "column": "财联社早知道",
+     "title": "【财联社早知道】近期网络攻击席卷全球！机构称AI驱动下网络安全市场持续扩容，这家公司提供下一代防火墙AF、数据安全、安全SaaS及安全GPT等系列产品；2026年我国人形机器人出货量占全球九成以上",
+     "url": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "财联社标注关联标的，与机器人配套线索相关",
+     "summary": "三条线索分别指向深信服（安全产品线）、鸣志电器（机器人电机驱动平台）与华宝股份（烟草香精），其余为关联标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688030",
+   "name": "山石网科",
+   "ts_code": "688030.SH",
+   "industry": "软件服务",
+   "excludes": [
+    "停牌/当日无行情"
+   ],
+   "reasons": [],
+   "tech_score": 0,
+   "pattern": "",
+   "above_ma20": false,
+   "ma20_up": false,
+   "news_score": 10.5,
+   "combo_score": 4.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-27 16:58:24",
+     "column": "财联社早知道",
+     "title": "【财联社早知道】近期网络攻击席卷全球！机构称AI驱动下网络安全市场持续扩容，这家公司提供下一代防火墙AF、数据安全、安全SaaS及安全GPT等系列产品；2026年我国人形机器人出货量占全球九成以上",
+     "url": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "财联社标注关联标的，防火墙与安全业务可比",
+     "summary": "三条线索分别指向深信服（安全产品线）、鸣志电器（机器人电机驱动平台）与华宝股份（烟草香精），其余为关联标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2573445?os=web&sv=7.7.5&app="
+    }
+   ]
+  }
+ ]
+}

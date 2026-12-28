@@ -1,8 +1,9 @@
 {
  "date": "20261223",
- "generated_at": "2026-12-23 22:46:51",
- "events_count": 24,
+ "generated_at": "2026-12-27 12:16:37",
+ "events_count": 25,
  "signals_count": 65,
+ "market_note": "正常",
  "items": [
   {
    "code": "300829",
@@ -43,6 +44,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 36.0,
+   "combo_score": 70.2,
+   "gates": [],
    "bucket": "共振",
    "events": [
     {
@@ -99,6 +102,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 64.8,
+   "gates": [],
    "bucket": "共振",
    "events": [
     {
@@ -155,7 +160,12 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.9,
-   "bucket": "共振",
+   "combo_score": 63.8,
+   "gates": [
+    "量比1.10<1.2",
+    "资讯分19.9<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-23 07:41:07",
@@ -211,7 +221,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.9,
-   "bucket": "共振",
+   "combo_score": 61.0,
+   "gates": [
+    "资讯分12.9<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-23 21:44:06",
@@ -266,6 +280,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 38.0,
+   "combo_score": 60.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分75<90"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -280,61 +299,6 @@
      "is_related": true,
      "n_companies": 1,
      "news_uid": "https://api3.cls.cn/share/article/2569811?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300058",
-   "name": "蓝色光标",
-   "ts_code": "300058.SZ",
-   "industry": "广告包装",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.31",
-    "阳线收涨",
-    "5日强于基准5.8%",
-    "20日强于基准10.8%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 12.45,
-   "pct_chg": 1.55,
-   "total_mv": 447.0,
-   "turnover": 9.02,
-   "vol_ratio": 1.31,
-   "shrink": 1.13,
-   "ma5": 12.25,
-   "ma10": 12.14,
-   "ma20": 12.1,
-   "ret5": 0.24,
-   "ret20": 12.77,
-   "rel5": 5.83,
-   "rel20": 10.77,
-   "prior_gain60": 51.7,
-   "drawdown60": -22.0,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 27.3,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 14:52:20",
-     "column": "盘中宝",
-     "title": "【盘中宝】AI应用最具潜力落地场景之一，大模型能力不断突破下，机构看好该行业迎来降本增效及增量业务，这家企业AI相关收入达数十亿",
-     "url": "https://api3.cls.cn/share/article/2570135?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "AI相关收入达数十亿，营销场景与头部公司深度合作",
-     "summary": "稿件聚焦AI营销落地场景，蓝色光标AI相关收入达数十亿为主角，智度股份为文中提及的另一探索AI应用的企业。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2570135?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -376,6 +340,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 53.2,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分77<90",
+    "资讯分17.4<20",
+    "综合分53.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -390,6 +361,67 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2569798?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300058",
+   "name": "蓝色光标",
+   "ts_code": "300058.SZ",
+   "industry": "广告包装",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.31",
+    "阳线收涨",
+    "5日强于基准5.8%",
+    "20日强于基准10.8%"
+   ],
+   "tech_score": 68,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 12.45,
+   "pct_chg": 1.55,
+   "total_mv": 447.0,
+   "turnover": 9.02,
+   "vol_ratio": 1.31,
+   "shrink": 1.13,
+   "ma5": 12.25,
+   "ma10": 12.14,
+   "ma20": 12.1,
+   "ret5": 0.24,
+   "ret20": 12.77,
+   "rel5": 5.83,
+   "rel20": 10.77,
+   "prior_gain60": 51.7,
+   "drawdown60": -22.0,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 27.3,
+   "combo_score": 51.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "综合分51.7<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 14:52:20",
+     "column": "盘中宝",
+     "title": "【盘中宝】AI应用最具潜力落地场景之一，大模型能力不断突破下，机构看好该行业迎来降本增效及增量业务，这家企业AI相关收入达数十亿",
+     "url": "https://api3.cls.cn/share/article/2570135?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "AI相关收入达数十亿，营销场景与头部公司深度合作",
+     "summary": "稿件聚焦AI营销落地场景，蓝色光标AI相关收入达数十亿为主角，智度股份为文中提及的另一探索AI应用的企业。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2570135?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -430,6 +462,12 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 27.4,
+   "combo_score": 50.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分65<90",
+    "综合分50<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -497,6 +535,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.8,
+   "combo_score": 49.3,
+   "gates": [
+    "形态未确认(无)",
+    "技术分69<90",
+    "资讯分19.8<20",
+    "综合分49.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -552,6 +597,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 18.9,
+   "combo_score": 48.4,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "资讯分18.9<20",
+    "综合分48.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -579,72 +631,6 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2569697?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300017",
-   "name": "网宿科技",
-   "ts_code": "300017.SZ",
-   "industry": "软件服务",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "5日强于基准13.8%",
-    "20日强于基准39.6%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 18.81,
-   "pct_chg": -2.89,
-   "total_mv": 469.4,
-   "turnover": 4.88,
-   "vol_ratio": 0.9,
-   "shrink": 1.01,
-   "ma5": 18.41,
-   "ma10": 17.75,
-   "ma20": 17.14,
-   "ret5": 8.17,
-   "ret20": 41.64,
-   "rel5": 13.76,
-   "rel20": 39.64,
-   "prior_gain60": 55.5,
-   "drawdown60": -4.7,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 35.2,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 20:19:08",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】公司依托全球超3000个CDN节点与客户资源的数次复用，网络安全已成为第二增长曲线；酒店行业供给增速放缓、供需关系边际改善，国内酒店龙头有望迎来业绩与估值双重修复",
-     "url": "https://api3.cls.cn/share/article/2569979?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "全球超3000个CDN节点，客户资源复用，网络安全成第二增长曲线",
-     "summary": "文中①对应网宿科技，依托CDN节点与客户资源，网络安全成第二增长曲线；②对应锦江酒店，作为国内酒店龙头受益供需边际改善。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2569979?os=web&sv=7.7.5&app="
-    },
-    {
-     "time": "2026-12-23 21:26:27",
-     "column": "电报解读",
-     "title": "【电报解读】无锡首个华为昇腾950DT算力集群上线！机构称昇腾超节点部署与模型迁移有望带动服务器集成、软件适配及液冷散热需求，这家公司间接向华为提供精密连接器产品",
-     "url": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "相关标的",
-     "reason": "原文称另一家多款产品与华为鲲鹏完成互测认证，对应鲲鹏生态适配",
-     "summary": "主角为创益通(300991)，因原文“间接向华为提供精密连接器产品”与其连接器业务对应；网宿科技为另一家与华为鲲鹏互测认证的相关标的。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -686,6 +672,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.9,
+   "combo_score": 46.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "资讯分12.9<20",
+    "综合分46<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -741,6 +734,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.9,
+   "combo_score": 46.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "量比1.18<1.2",
+    "资讯分12.9<20",
+    "综合分46<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -755,59 +756,6 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2570054?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688690",
-   "name": "纳微科技",
-   "ts_code": "688690.SH",
-   "industry": "化工原料",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "5日强于基准12.2%",
-    "20日强于基准25.9%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 41.71,
-   "pct_chg": -1.91,
-   "total_mv": 168.4,
-   "turnover": 1.43,
-   "vol_ratio": 0.82,
-   "shrink": 0.98,
-   "ma5": 40.91,
-   "ma10": 39.5,
-   "ma20": 38.47,
-   "ret5": 6.65,
-   "ret20": 27.94,
-   "rel5": 12.24,
-   "rel20": 25.94,
-   "prior_gain60": 58.3,
-   "drawdown60": -17.0,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 25.6,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 17:28:39",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】创新药放量正在转化为上游耗材采购，这家公司逾60个抗体及ADC项目处于临床Ⅲ期或注册阶段，恒瑞医药、正大天晴、百利天恒等客户均有合作；另有行业受益AI算力+人形机器人共同支撑市场空间",
-     "url": "https://api3.cls.cn/share/article/2570315?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "抗体ADC项目达60余个且客户含恒瑞，对应其色谱填料耗材",
-     "summary": "第一段创新药耗材主线对应纳微科技（色谱填料，客户含恒瑞、正大天晴、百利天恒）；第二段机床行业对应沈阳机床、创世纪。",
-     "is_related": true,
-     "n_companies": 3,
-     "news_uid": "https://api3.cls.cn/share/article/2570315?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -848,6 +796,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 1.5,
+   "combo_score": 44.4,
+   "gates": [
+    "均线趋势未确认",
+    "技术分73<90",
+    "量比1.13<1.2",
+    "资讯分1.5<20",
+    "综合分44.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -866,40 +822,48 @@
    ]
   },
   {
-   "code": "600754",
-   "name": "锦江酒店",
-   "ts_code": "600754.SH",
-   "industry": "酒店餐饮",
+   "code": "300017",
+   "name": "网宿科技",
+   "ts_code": "300017.SZ",
+   "industry": "软件服务",
    "excludes": [],
    "reasons": [
     "站上MA20",
     "MA20走平/向上",
-    "二波观察(前波38%/回撤-7%/缩量0.69)",
-    "5日强于基准0.5%",
-    "20日强于基准4.6%"
+    "站上MA10",
+    "站上MA5",
+    "5日强于基准13.8%",
+    "20日强于基准39.6%"
    ],
-   "tech_score": 52,
-   "pattern": "二波观察",
+   "tech_score": 50,
+   "pattern": "无",
    "above_ma20": true,
    "ma20_up": true,
-   "close": 22.32,
-   "pct_chg": -1.06,
-   "total_mv": 237.5,
-   "turnover": 0.78,
-   "vol_ratio": 0.86,
-   "shrink": 0.69,
-   "ma5": 22.48,
-   "ma10": 22.84,
-   "ma20": 22.22,
-   "ret5": -1.11,
-   "ret20": 5.38,
-   "rel5": 0.54,
-   "rel20": 4.58,
-   "prior_gain60": 37.6,
-   "drawdown60": -6.9,
+   "close": 18.81,
+   "pct_chg": -2.89,
+   "total_mv": 469.4,
+   "turnover": 4.88,
+   "vol_ratio": 0.9,
+   "shrink": 1.01,
+   "ma5": 18.41,
+   "ma10": 17.75,
+   "ma20": 17.14,
+   "ret5": 8.17,
+   "ret20": 41.64,
+   "rel5": 13.76,
+   "rel20": 39.64,
+   "prior_gain60": 55.5,
+   "drawdown60": -4.7,
    "is_limit_up": false,
    "is_yizi": false,
-   "news_score": 22.4,
+   "news_score": 35.2,
+   "combo_score": 44.1,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.90<1.2",
+    "综合分44.1<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -908,12 +872,25 @@
      "title": "【风口研报·公司】公司依托全球超3000个CDN节点与客户资源的数次复用，网络安全已成为第二增长曲线；酒店行业供给增速放缓、供需关系边际改善，国内酒店龙头有望迎来业绩与估值双重修复",
      "url": "https://api3.cls.cn/share/article/2569979?os=web&sv=7.7.5&app=",
      "confidence": "高",
-     "role": "相关标的",
-     "reason": "酒店供给增速放缓、供需边际改善，国内酒店龙头业绩估值双修",
+     "role": "主角",
+     "reason": "全球超3000个CDN节点，客户资源复用，网络安全成第二增长曲线",
      "summary": "文中①对应网宿科技，依托CDN节点与客户资源，网络安全成第二增长曲线；②对应锦江酒店，作为国内酒店龙头受益供需边际改善。",
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2569979?os=web&sv=7.7.5&app="
+    },
+    {
+     "time": "2026-12-23 21:26:27",
+     "column": "电报解读",
+     "title": "【电报解读】无锡首个华为昇腾950DT算力集群上线！机构称昇腾超节点部署与模型迁移有望带动服务器集成、软件适配及液冷散热需求，这家公司间接向华为提供精密连接器产品",
+     "url": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "原文称另一家多款产品与华为鲲鹏完成互测认证，对应鲲鹏生态适配",
+     "summary": "主角为创益通(300991)，因原文“间接向华为提供精密连接器产品”与其连接器业务对应；网宿科技为另一家与华为鲲鹏互测认证的相关标的。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -954,6 +931,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.3,
+   "combo_score": 41.3,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.94<1.2",
+    "资讯分13.3<20",
+    "综合分41.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1008,6 +993,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.9,
+   "combo_score": 41.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.95<1.2",
+    "资讯分12.9<20",
+    "综合分41.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1061,6 +1054,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 40.7,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分60<90",
+    "资讯分11.8<20",
+    "综合分40.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1075,6 +1075,125 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2569530?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "600754",
+   "name": "锦江酒店",
+   "ts_code": "600754.SH",
+   "industry": "酒店餐饮",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "二波观察(前波38%/回撤-7%/缩量0.69)",
+    "5日强于基准0.5%",
+    "20日强于基准4.6%"
+   ],
+   "tech_score": 52,
+   "pattern": "二波观察",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 22.32,
+   "pct_chg": -1.06,
+   "total_mv": 237.5,
+   "turnover": 0.78,
+   "vol_ratio": 0.86,
+   "shrink": 0.69,
+   "ma5": 22.48,
+   "ma10": 22.84,
+   "ma20": 22.22,
+   "ret5": -1.11,
+   "ret20": 5.38,
+   "rel5": 0.54,
+   "rel20": 4.58,
+   "prior_gain60": 37.6,
+   "drawdown60": -6.9,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 22.4,
+   "combo_score": 40.2,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分52<90",
+    "量比0.86<1.2",
+    "综合分40.2<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 20:19:08",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】公司依托全球超3000个CDN节点与客户资源的数次复用，网络安全已成为第二增长曲线；酒店行业供给增速放缓、供需关系边际改善，国内酒店龙头有望迎来业绩与估值双重修复",
+     "url": "https://api3.cls.cn/share/article/2569979?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "酒店供给增速放缓、供需边际改善，国内酒店龙头业绩估值双修",
+     "summary": "文中①对应网宿科技，依托CDN节点与客户资源，网络安全成第二增长曲线；②对应锦江酒店，作为国内酒店龙头受益供需边际改善。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2569979?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688690",
+   "name": "纳微科技",
+   "ts_code": "688690.SH",
+   "industry": "化工原料",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "5日强于基准12.2%",
+    "20日强于基准25.9%"
+   ],
+   "tech_score": 50,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 41.71,
+   "pct_chg": -1.91,
+   "total_mv": 168.4,
+   "turnover": 1.43,
+   "vol_ratio": 0.82,
+   "shrink": 0.98,
+   "ma5": 40.91,
+   "ma10": 39.5,
+   "ma20": 38.47,
+   "ret5": 6.65,
+   "ret20": 27.94,
+   "rel5": 12.24,
+   "rel20": 25.94,
+   "prior_gain60": 58.3,
+   "drawdown60": -17.0,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 25.6,
+   "combo_score": 40.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.82<1.2",
+    "综合分40.2<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 17:28:39",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】创新药放量正在转化为上游耗材采购，这家公司逾60个抗体及ADC项目处于临床Ⅲ期或注册阶段，恒瑞医药、正大天晴、百利天恒等客户均有合作；另有行业受益AI算力+人形机器人共同支撑市场空间",
+     "url": "https://api3.cls.cn/share/article/2570315?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "抗体ADC项目达60余个且客户含恒瑞，对应其色谱填料耗材",
+     "summary": "第一段创新药耗材主线对应纳微科技（色谱填料，客户含恒瑞、正大天晴、百利天恒）；第二段机床行业对应沈阳机床、创世纪。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2570315?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1113,6 +1232,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.9,
+   "combo_score": 39.8,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分57<90",
+    "资讯分13.9<20",
+    "综合分39.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1166,6 +1293,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 20.5,
+   "combo_score": 38.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.70<1.2",
+    "综合分38.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1180,58 +1314,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2570135?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "000555",
-   "name": "神州信息",
-   "ts_code": "000555.SZ",
-   "industry": "软件服务",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "阳线收涨",
-    "5日强于基准5.3%",
-    "20日强于基准65.4%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 13.18,
-   "pct_chg": 0.69,
-   "total_mv": 128.6,
-   "turnover": 16.78,
-   "vol_ratio": 0.96,
-   "shrink": 1.47,
-   "ma5": 13.42,
-   "ma10": 13.85,
-   "ma20": 12.36,
-   "ret5": 3.7,
-   "ret20": 66.2,
-   "rel5": 5.34,
-   "rel20": 65.4,
-   "prior_gain60": 108.5,
-   "drawdown60": -19.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 18.6,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 19:18:15",
-     "column": "机构龙虎榜解读",
-     "title": "【机构龙虎榜解读】光刻机+半导体，系我国极少数先进制程半导体刻蚀设备核心零部件供应商，深度绑定中微公司、北方华创两大设备龙头企业，成功开发出应用于光刻、薄膜沉积的产品，机构大额净买入这家公司",
-     "url": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "相关标的",
-     "reason": "量子产业联盟首批会员，量子保密通信与昇腾AI一体机，契合第二条线索",
-     "summary": "首条光刻机+半导体零部件线索对应超纯应材(301717)，第二条量子科技+昇腾AI线索对应神州信息(000555)，均为财联社标注关联标的。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1271,6 +1353,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 38.2,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分57<90",
+    "量比0.92<1.2",
+    "资讯分10.1<20",
+    "综合分38.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1285,6 +1375,127 @@
      "is_related": true,
      "n_companies": 6,
      "news_uid": "https://api3.cls.cn/share/article/2569897?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "ts_code": "000555.SZ",
+   "industry": "软件服务",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "阳线收涨",
+    "5日强于基准5.3%",
+    "20日强于基准65.4%"
+   ],
+   "tech_score": 50,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 13.18,
+   "pct_chg": 0.69,
+   "total_mv": 128.6,
+   "turnover": 16.78,
+   "vol_ratio": 0.96,
+   "shrink": 1.47,
+   "ma5": 13.42,
+   "ma10": 13.85,
+   "ma20": 12.36,
+   "ret5": 3.7,
+   "ret20": 66.2,
+   "rel5": 5.34,
+   "rel20": 65.4,
+   "prior_gain60": 108.5,
+   "drawdown60": -19.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 18.6,
+   "combo_score": 37.4,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.96<1.2",
+    "资讯分18.6<20",
+    "综合分37.4<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 19:18:15",
+     "column": "机构龙虎榜解读",
+     "title": "【机构龙虎榜解读】光刻机+半导体，系我国极少数先进制程半导体刻蚀设备核心零部件供应商，深度绑定中微公司、北方华创两大设备龙头企业，成功开发出应用于光刻、薄膜沉积的产品，机构大额净买入这家公司",
+     "url": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "量子产业联盟首批会员，量子保密通信与昇腾AI一体机，契合第二条线索",
+     "summary": "首条光刻机+半导体零部件线索对应超纯应材(301717)，第二条量子科技+昇腾AI线索对应神州信息(000555)，均为财联社标注关联标的。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300473",
+   "name": "德尔股份",
+   "ts_code": "300473.SZ",
+   "industry": "汽车配件",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "5日强于基准14.8%",
+    "20日强于基准22.5%"
+   ],
+   "tech_score": 50,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 57.0,
+   "pct_chg": -6.02,
+   "total_mv": 98.4,
+   "turnover": 10.82,
+   "vol_ratio": 0.88,
+   "shrink": 1.13,
+   "ma5": 55.68,
+   "ma10": 52.87,
+   "ma20": 50.34,
+   "ret5": 9.22,
+   "ret20": 24.51,
+   "rel5": 14.81,
+   "rel20": 22.51,
+   "prior_gain60": 109.7,
+   "drawdown60": -11.4,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 13.9,
+   "combo_score": 35.6,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.88<1.2",
+    "资讯分13.9<20",
+    "综合分35.6<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 08:09:54",
+     "column": "九点特供",
+     "title": "【九点特供】ASML仍计划明年提高DUV浸没式光刻机产能30%，在政策、需求与验证三重驱动下，国产光刻机有望进入商业化加速阶段；多项政策举措出台支持具身智能等项目，产业或将逐步迈向“1-10”新阶段",
+     "url": "https://api3.cls.cn/share/article/2569530?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "原文称可向机器人零部件拓展、客户含特斯拉，对应其电机及汽车零部件",
+     "summary": "三条线索分别对应茂莱光学（光刻机光学产品）、德尔股份（机器人零部件及特斯拉客户）、金力永磁（稀土磁体），中国稀土为相关标的。",
+     "is_related": true,
+     "n_companies": 4,
+     "news_uid": "https://api3.cls.cn/share/article/2569530?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1323,6 +1534,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.9,
+   "combo_score": 35.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.78<1.2",
+    "资讯分19.9<20",
+    "综合分35<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1375,6 +1594,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.5,
+   "combo_score": 34.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.91<1.2",
+    "资讯分19.5<20",
+    "综合分34.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1389,59 +1616,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2570315?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300473",
-   "name": "德尔股份",
-   "ts_code": "300473.SZ",
-   "industry": "汽车配件",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "5日强于基准14.8%",
-    "20日强于基准22.5%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 57.0,
-   "pct_chg": -6.02,
-   "total_mv": 98.4,
-   "turnover": 10.82,
-   "vol_ratio": 0.88,
-   "shrink": 1.13,
-   "ma5": 55.68,
-   "ma10": 52.87,
-   "ma20": 50.34,
-   "ret5": 9.22,
-   "ret20": 24.51,
-   "rel5": 14.81,
-   "rel20": 22.51,
-   "prior_gain60": 109.7,
-   "drawdown60": -11.4,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 13.9,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 08:09:54",
-     "column": "九点特供",
-     "title": "【九点特供】ASML仍计划明年提高DUV浸没式光刻机产能30%，在政策、需求与验证三重驱动下，国产光刻机有望进入商业化加速阶段；多项政策举措出台支持具身智能等项目，产业或将逐步迈向“1-10”新阶段",
-     "url": "https://api3.cls.cn/share/article/2569530?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "原文称可向机器人零部件拓展、客户含特斯拉，对应其电机及汽车零部件",
-     "summary": "三条线索分别对应茂莱光学（光刻机光学产品）、德尔股份（机器人零部件及特斯拉客户）、金力永磁（稀土磁体），中国稀土为相关标的。",
-     "is_related": true,
-     "n_companies": 4,
-     "news_uid": "https://api3.cls.cn/share/article/2569530?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1481,6 +1655,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 34.4,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.64<1.2",
+    "资讯分10.9<20",
+    "综合分34.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1534,6 +1716,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 34.4,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.70<1.2",
+    "资讯分10.9<20",
+    "综合分34.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1587,6 +1777,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 34.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.56<1.2",
+    "资讯分10.1<20",
+    "综合分34<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1601,6 +1799,66 @@
      "is_related": true,
      "n_companies": 6,
      "news_uid": "https://api3.cls.cn/share/article/2569897?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300073",
+   "name": "当升科技",
+   "ts_code": "300073.SZ",
+   "industry": "电气设备",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "二波观察(前波48%/回撤-26%/缩量0.88)",
+    "5日强于基准3.0%",
+    "20日强于基准5.6%"
+   ],
+   "tech_score": 52,
+   "pattern": "二波观察",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 31.83,
+   "pct_chg": -1.46,
+   "total_mv": 173.2,
+   "turnover": 1.42,
+   "vol_ratio": 0.78,
+   "shrink": 0.88,
+   "ma5": 32.14,
+   "ma10": 31.94,
+   "ma20": 31.69,
+   "ret5": -2.54,
+   "ret20": 7.61,
+   "rel5": 3.05,
+   "rel20": 5.6,
+   "prior_gain60": 48.5,
+   "drawdown60": -26.1,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 1.5,
+   "combo_score": 31.8,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分52<90",
+    "量比0.78<1.2",
+    "资讯分1.5<20",
+    "综合分31.8<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 08:54:10",
+     "column": "玩转ETF",
+     "title": "【玩转ETF】政策标准密集落地，多个头部公司产线投产，该行业正进入小批量生产阶段",
+     "url": "https://api3.cls.cn/share/article/2569484?os=web&sv=7.7.5&app=",
+     "confidence": "低",
+     "role": "相关标的",
+     "reason": "固态电池正极材料小批量出货，契合小批量线索",
+     "summary": "栏目为ETF主题稿，主线指向固态电池等主题，政策标准落地、头部产线投产并进入小批量；无官方关联标的，以上仅为行业龙头候选，置信度低。",
+     "is_related": false,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2569484?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1639,6 +1897,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
+   "combo_score": 31.5,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分43<90",
+    "量比1.19<1.2",
+    "资讯分14.2<20",
+    "综合分31.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1691,6 +1958,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.3,
+   "combo_score": 31.5,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.57<1.2",
+    "资讯分11.3<20",
+    "综合分31.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1743,6 +2018,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 31.4,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.83<1.2",
+    "资讯分10.9<20",
+    "综合分31.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1795,223 +2078,16 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 13:17:50",
-     "column": "金牌纪要库·风口会议",
-     "title": "【金牌纪要库·风口会议】大模型加速迭代推动算力下沉，端侧中小芯片多个细分赛道增长100%，新形态硬件有望拉动系统级芯片盈利改善",
-     "url": "https://api3.cls.cn/share/article/2569897?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "通信模组厂商，AI玩具具先发优势",
-     "summary": "文章为多公司合集：SoC端侧芯片主角为瑞芯微，通信模组为广和通、移远通信，整机为龙旗科技、华勤技术。",
-     "is_related": true,
-     "n_companies": 6,
-     "news_uid": "https://api3.cls.cn/share/article/2569897?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300073",
-   "name": "当升科技",
-   "ts_code": "300073.SZ",
-   "industry": "电气设备",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "二波观察(前波48%/回撤-26%/缩量0.88)",
-    "5日强于基准3.0%",
-    "20日强于基准5.6%"
+   "combo_score": 31.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.43<1.2",
+    "资讯分10.1<20",
+    "综合分31<60"
    ],
-   "tech_score": 52,
-   "pattern": "二波观察",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 31.83,
-   "pct_chg": -1.46,
-   "total_mv": 173.2,
-   "turnover": 1.42,
-   "vol_ratio": 0.78,
-   "shrink": 0.88,
-   "ma5": 32.14,
-   "ma10": 31.94,
-   "ma20": 31.69,
-   "ret5": -2.54,
-   "ret20": 7.61,
-   "rel5": 3.05,
-   "rel20": 5.6,
-   "prior_gain60": 48.5,
-   "drawdown60": -26.1,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 1.5,
    "bucket": "仅资讯观察",
    "events": [
-    {
-     "time": "2026-12-23 08:54:10",
-     "column": "玩转ETF",
-     "title": "【玩转ETF】政策标准密集落地，多个头部公司产线投产，该行业正进入小批量生产阶段",
-     "url": "https://api3.cls.cn/share/article/2569484?os=web&sv=7.7.5&app=",
-     "confidence": "低",
-     "role": "相关标的",
-     "reason": "固态电池正极材料小批量出货，契合小批量线索",
-     "summary": "栏目为ETF主题稿，主线指向固态电池等主题，政策标准落地、头部产线投产并进入小批量；无官方关联标的，以上仅为行业龙头候选，置信度低。",
-     "is_related": false,
-     "n_companies": 5,
-     "news_uid": "https://api3.cls.cn/share/article/2569484?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688209",
-   "name": "英集芯",
-   "ts_code": "688209.SH",
-   "industry": "半导体",
-   "excludes": [],
-   "reasons": [
-    "MA20走平/向上",
-    "5日强于基准4.1%",
-    "20日强于基准22.7%"
-   ],
-   "tech_score": 30,
-   "pattern": "无",
-   "above_ma20": false,
-   "ma20_up": true,
-   "close": 23.84,
-   "pct_chg": -5.77,
-   "total_mv": 103.4,
-   "turnover": 2.36,
-   "vol_ratio": 0.71,
-   "shrink": 1.17,
-   "ma5": 25.47,
-   "ma10": 24.6,
-   "ma20": 23.97,
-   "ret5": -1.49,
-   "ret20": 24.75,
-   "rel5": 4.1,
-   "rel20": 22.75,
-   "prior_gain60": 101.6,
-   "drawdown60": -36.8,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 19.8,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 22:07:00",
-     "column": "公告全知道",
-     "title": "【公告全知道】人形机器人+汽车电子+第三代半导体+AI眼镜！公司通过收购进入汽车电子领域",
-     "url": "https://api3.cls.cn/share/article/2570842?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "芯片+消费电子+汽车电子，拟6亿元控股光通信企业",
-     "summary": "稿件为三家公告合集：芯导科技对应收购进入汽车电子，英集芯对应6亿元控股光通信，北方稀土对应控股股东增持。",
-     "is_related": true,
-     "n_companies": 3,
-     "news_uid": "https://api3.cls.cn/share/article/2570842?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688433",
-   "name": "华曙高科",
-   "ts_code": "688433.SH",
-   "industry": "专用机械",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "20日强于基准24.9%"
-   ],
-   "tech_score": 30,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 55.93,
-   "pct_chg": -7.11,
-   "total_mv": 232.8,
-   "turnover": 1.42,
-   "vol_ratio": 0.73,
-   "shrink": 1.05,
-   "ma5": 58.71,
-   "ma10": 57.17,
-   "ma20": 54.5,
-   "ret5": -8.3,
-   "ret20": 26.91,
-   "rel5": -2.71,
-   "rel20": 24.91,
-   "prior_gain60": 127.3,
-   "drawdown60": -39.4,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 19.6,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 12:11:20",
-     "column": "电报解读",
-     "title": "【电报解读】我国科研团队成功找到适合太空的“金属3D打印配方”，3D打印在航空、消费电子等领域应用广阔，这家公司保持3D打印钛合金转轴盖技术优势",
-     "url": "https://api3.cls.cn/share/article/2569959?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "相关标的",
-     "reason": "原文称其助力航空航天客户开展高性能3D打印创新应用",
-     "summary": "文章涉及两家3D打印关联公司：金太阳保持钛合金转轴盖技术优势，华曙高科助力航空航天高性能3D打印应用。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2569959?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "603236",
-   "name": "移远通信",
-   "ts_code": "603236.SH",
-   "industry": "通信设备",
-   "excludes": [],
-   "reasons": [
-    "MA20走平/向上",
-    "二波观察(前波64%/回撤-20%/缩量0.95)",
-    "20日强于基准1.0%"
-   ],
-   "tech_score": 32,
-   "pattern": "二波观察",
-   "above_ma20": false,
-   "ma20_up": true,
-   "close": 79.0,
-   "pct_chg": -4.84,
-   "total_mv": 321.0,
-   "turnover": 7.27,
-   "vol_ratio": 1.0,
-   "shrink": 0.95,
-   "ma5": 82.85,
-   "ma10": 82.25,
-   "ma20": 84.52,
-   "ret5": -6.52,
-   "ret20": 1.75,
-   "rel5": -4.87,
-   "rel20": 0.95,
-   "prior_gain60": 63.9,
-   "drawdown60": -19.7,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 17.4,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 07:08:58",
-     "column": "研选•研报数据",
-     "title": "【研选•研报数据】OpenAI发布GPT-Ada，模型泛化能力提升后，核心零部件供给或将成为机器人放量卡点；公司下半年新品接续落地，XR算力单元已进入商用，高阶算力模组持续发力",
-     "url": "https://api3.cls.cn/share/article/2568511?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "文中XR算力单元已商用、高阶算力模组持续发力，对应其模组业务",
-     "summary": "文中主角为移远通信：XR算力单元已商用、高阶算力模组持续发力；机器零部件供给卡点线索对应浙江荣泰、双环传动、恒立液压。",
-     "is_related": true,
-     "n_companies": 4,
-     "news_uid": "https://api3.cls.cn/share/article/2568511?os=web&sv=7.7.5&app="
-    },
     {
      "time": "2026-12-23 13:17:50",
      "column": "金牌纪要库·风口会议",
@@ -2060,6 +2136,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 26.9,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分37<90",
+    "资讯分11.8<20",
+    "综合分26.9<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2078,53 +2162,133 @@
    ]
   },
   {
-   "code": "601211",
-   "name": "国泰海通",
-   "ts_code": "601211.SH",
-   "industry": "证券",
+   "code": "603236",
+   "name": "移远通信",
+   "ts_code": "603236.SH",
+   "industry": "通信设备",
    "excludes": [],
    "reasons": [
-    "站上MA5",
-    "量比1.02",
-    "阳线收涨",
-    "5日强于基准2.3%"
+    "MA20走平/向上",
+    "二波观察(前波64%/回撤-20%/缩量0.95)",
+    "20日强于基准1.0%"
    ],
-   "tech_score": 33,
-   "pattern": "无",
+   "tech_score": 32,
+   "pattern": "二波观察",
    "above_ma20": false,
-   "ma20_up": false,
-   "close": 15.1,
-   "pct_chg": 0.13,
-   "total_mv": 2654.7,
-   "turnover": 0.38,
-   "vol_ratio": 1.02,
-   "shrink": 0.69,
-   "ma5": 15.02,
-   "ma10": 15.1,
-   "ma20": 15.49,
-   "ret5": 0.67,
-   "ret20": -5.63,
-   "rel5": 2.31,
-   "rel20": -6.43,
-   "prior_gain60": 19.9,
-   "drawdown60": -15.1,
+   "ma20_up": true,
+   "close": 79.0,
+   "pct_chg": -4.84,
+   "total_mv": 321.0,
+   "turnover": 7.27,
+   "vol_ratio": 1.0,
+   "shrink": 0.95,
+   "ma5": 82.85,
+   "ma10": 82.25,
+   "ma20": 84.52,
+   "ret5": -6.52,
+   "ret20": 1.75,
+   "rel5": -4.87,
+   "rel20": 0.95,
+   "prior_gain60": 63.9,
+   "drawdown60": -19.7,
    "is_limit_up": false,
    "is_yizi": false,
-   "news_score": 13.3,
+   "news_score": 17.4,
+   "combo_score": 26.2,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分32<90",
+    "量比1.00<1.2",
+    "资讯分17.4<20",
+    "综合分26.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
-     "time": "2026-12-23 09:15:16",
-     "column": "盘中宝",
-     "title": "【盘中宝】AI需求驱动下，该行业明年上半年高景气度有望延续，“上游扩产+技术升级”共振为细分环节带来明确增量，这家企业产品是细分领域核心部件",
-     "url": "https://api3.cls.cn/share/article/2569697?os=web&sv=7.7.5&app=",
+     "time": "2026-12-23 07:08:58",
+     "column": "研选•研报数据",
+     "title": "【研选•研报数据】OpenAI发布GPT-Ada，模型泛化能力提升后，核心零部件供给或将成为机器人放量卡点；公司下半年新品接续落地，XR算力单元已进入商用，高阶算力模组持续发力",
+     "url": "https://api3.cls.cn/share/article/2568511?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "文中XR算力单元已商用、高阶算力模组持续发力，对应其模组业务",
+     "summary": "文中主角为移远通信：XR算力单元已商用、高阶算力模组持续发力；机器零部件供给卡点线索对应浙江荣泰、双环传动、恒立液压。",
+     "is_related": true,
+     "n_companies": 4,
+     "news_uid": "https://api3.cls.cn/share/article/2568511?os=web&sv=7.7.5&app="
+    },
+    {
+     "time": "2026-12-23 13:17:50",
+     "column": "金牌纪要库·风口会议",
+     "title": "【金牌纪要库·风口会议】大模型加速迭代推动算力下沉，端侧中小芯片多个细分赛道增长100%，新形态硬件有望拉动系统级芯片盈利改善",
+     "url": "https://api3.cls.cn/share/article/2569897?os=web&sv=7.7.5&app=",
      "confidence": "中",
      "role": "相关标的",
-     "reason": "关联标的，疑为研报来源，非文中产业主角",
-     "summary": "线索指向半导体设备零部件：臻宝科技为核心部件主角，至纯科技等为关联标的；国泰海通或为研报来源。",
+     "reason": "通信模组厂商，AI玩具具先发优势",
+     "summary": "文章为多公司合集：SoC端侧芯片主角为瑞芯微，通信模组为广和通、移远通信，整机为龙旗科技、华勤技术。",
      "is_related": true,
-     "n_companies": 5,
-     "news_uid": "https://api3.cls.cn/share/article/2569697?os=web&sv=7.7.5&app="
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2569897?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688209",
+   "name": "英集芯",
+   "ts_code": "688209.SH",
+   "industry": "半导体",
+   "excludes": [],
+   "reasons": [
+    "MA20走平/向上",
+    "5日强于基准4.1%",
+    "20日强于基准22.7%"
+   ],
+   "tech_score": 30,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": true,
+   "close": 23.84,
+   "pct_chg": -5.77,
+   "total_mv": 103.4,
+   "turnover": 2.36,
+   "vol_ratio": 0.71,
+   "shrink": 1.17,
+   "ma5": 25.47,
+   "ma10": 24.6,
+   "ma20": 23.97,
+   "ret5": -1.49,
+   "ret20": 24.75,
+   "rel5": 4.1,
+   "rel20": 22.75,
+   "prior_gain60": 101.6,
+   "drawdown60": -36.8,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 19.8,
+   "combo_score": 25.9,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分30<90",
+    "量比0.71<1.2",
+    "资讯分19.8<20",
+    "综合分25.9<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 22:07:00",
+     "column": "公告全知道",
+     "title": "【公告全知道】人形机器人+汽车电子+第三代半导体+AI眼镜！公司通过收购进入汽车电子领域",
+     "url": "https://api3.cls.cn/share/article/2570842?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "芯片+消费电子+汽车电子，拟6亿元控股光通信企业",
+     "summary": "稿件为三家公告合集：芯导科技对应收购进入汽车电子，英集芯对应6亿元控股光通信，北方稀土对应控股股东增持。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2570842?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2162,6 +2326,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 1.5,
+   "combo_score": 25.8,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分42<90",
+    "量比0.85<1.2",
+    "资讯分1.5<20",
+    "综合分25.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2176,6 +2349,124 @@
      "is_related": false,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2569484?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688433",
+   "name": "华曙高科",
+   "ts_code": "688433.SH",
+   "industry": "专用机械",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "20日强于基准24.9%"
+   ],
+   "tech_score": 30,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 55.93,
+   "pct_chg": -7.11,
+   "total_mv": 232.8,
+   "turnover": 1.42,
+   "vol_ratio": 0.73,
+   "shrink": 1.05,
+   "ma5": 58.71,
+   "ma10": 57.17,
+   "ma20": 54.5,
+   "ret5": -8.3,
+   "ret20": 26.91,
+   "rel5": -2.71,
+   "rel20": 24.91,
+   "prior_gain60": 127.3,
+   "drawdown60": -39.4,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 19.6,
+   "combo_score": 25.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分30<90",
+    "量比0.73<1.2",
+    "资讯分19.6<20",
+    "综合分25.8<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 12:11:20",
+     "column": "电报解读",
+     "title": "【电报解读】我国科研团队成功找到适合太空的“金属3D打印配方”，3D打印在航空、消费电子等领域应用广阔，这家公司保持3D打印钛合金转轴盖技术优势",
+     "url": "https://api3.cls.cn/share/article/2569959?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "原文称其助力航空航天客户开展高性能3D打印创新应用",
+     "summary": "文章涉及两家3D打印关联公司：金太阳保持钛合金转轴盖技术优势，华曙高科助力航空航天高性能3D打印应用。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2569959?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "601211",
+   "name": "国泰海通",
+   "ts_code": "601211.SH",
+   "industry": "证券",
+   "excludes": [],
+   "reasons": [
+    "站上MA5",
+    "量比1.02",
+    "阳线收涨",
+    "5日强于基准2.3%"
+   ],
+   "tech_score": 33,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": false,
+   "close": 15.1,
+   "pct_chg": 0.13,
+   "total_mv": 2654.7,
+   "turnover": 0.38,
+   "vol_ratio": 1.02,
+   "shrink": 0.69,
+   "ma5": 15.02,
+   "ma10": 15.1,
+   "ma20": 15.49,
+   "ret5": 0.67,
+   "ret20": -5.63,
+   "rel5": 2.31,
+   "rel20": -6.43,
+   "prior_gain60": 19.9,
+   "drawdown60": -15.1,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 13.3,
+   "combo_score": 25.1,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分33<90",
+    "量比1.02<1.2",
+    "资讯分13.3<20",
+    "综合分25.1<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 09:15:16",
+     "column": "盘中宝",
+     "title": "【盘中宝】AI需求驱动下，该行业明年上半年高景气度有望延续，“上游扩产+技术升级”共振为细分环节带来明确增量，这家企业产品是细分领域核心部件",
+     "url": "https://api3.cls.cn/share/article/2569697?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "关联标的，疑为研报来源，非文中产业主角",
+     "summary": "线索指向半导体设备零部件：臻宝科技为核心部件主角，至纯科技等为关联标的；国泰海通或为研报来源。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2569697?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2212,6 +2503,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 22.7,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分30<90",
+    "资讯分11.8<20",
+    "综合分22.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2222,6 +2521,65 @@
      "confidence": "高",
      "role": "相关标的",
      "reason": "EDA与晶圆级电性测试设备，对应真实硅片数据排查缺陷",
+     "summary": "首段指向综合型EDA龙头华大九天，第二段对应EDA+晶圆级电性测试的广立微，第三段对应提供软件生态定制服务的芯原股份，概伦电子同属EDA受益链。",
+     "is_related": true,
+     "n_companies": 4,
+     "news_uid": "https://api3.cls.cn/share/article/2570336?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688521",
+   "name": "芯原股份",
+   "ts_code": "688521.SH",
+   "industry": "半导体",
+   "excludes": [],
+   "reasons": [
+    "MA20走平/向上",
+    "量比1.04",
+    "20日强于基准4.5%"
+   ],
+   "tech_score": 28,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": true,
+   "close": 80.5,
+   "pct_chg": -6.29,
+   "total_mv": 423.4,
+   "turnover": 2.61,
+   "vol_ratio": 1.04,
+   "shrink": 0.66,
+   "ma5": 87.7,
+   "ma10": 89.86,
+   "ma20": 92.05,
+   "ret5": -13.63,
+   "ret20": 6.55,
+   "rel5": -8.04,
+   "rel20": 4.55,
+   "prior_gain60": 200.4,
+   "drawdown60": -63.2,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 11.8,
+   "combo_score": 21.5,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分28<90",
+    "量比1.04<1.2",
+    "资讯分11.8<20",
+    "综合分21.5<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-23 19:20:36",
+     "column": "金牌纪要库",
+     "title": "【金牌纪要库】大模型跑通芯片前端设计带动仿真验证调用增至5—10倍，国产芯片软件渗透率或可加速渗透",
+     "url": "https://api3.cls.cn/share/article/2570336?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "芯片设计服务与软件生态定制，对应自研专用芯片生态",
      "summary": "首段指向综合型EDA龙头华大九天，第二段对应EDA+晶圆级电性测试的广立微，第三段对应提供软件生态定制服务的芯原股份，概伦电子同属EDA受益链。",
      "is_related": true,
      "n_companies": 4,
@@ -2261,6 +2619,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.5,
+   "combo_score": 21.0,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分22<90",
+    "量比0.99<1.2",
+    "资讯分19.5<20",
+    "综合分21<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2275,56 +2642,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2570315?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688521",
-   "name": "芯原股份",
-   "ts_code": "688521.SH",
-   "industry": "半导体",
-   "excludes": [],
-   "reasons": [
-    "MA20走平/向上",
-    "量比1.04",
-    "20日强于基准4.5%"
-   ],
-   "tech_score": 28,
-   "pattern": "无",
-   "above_ma20": false,
-   "ma20_up": true,
-   "close": 80.5,
-   "pct_chg": -6.29,
-   "total_mv": 423.4,
-   "turnover": 2.61,
-   "vol_ratio": 1.04,
-   "shrink": 0.66,
-   "ma5": 87.7,
-   "ma10": 89.86,
-   "ma20": 92.05,
-   "ret5": -13.63,
-   "ret20": 6.55,
-   "rel5": -8.04,
-   "rel20": 4.55,
-   "prior_gain60": 200.4,
-   "drawdown60": -63.2,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 11.8,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-23 19:20:36",
-     "column": "金牌纪要库",
-     "title": "【金牌纪要库】大模型跑通芯片前端设计带动仿真验证调用增至5—10倍，国产芯片软件渗透率或可加速渗透",
-     "url": "https://api3.cls.cn/share/article/2570336?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "相关标的",
-     "reason": "芯片设计服务与软件生态定制，对应自研专用芯片生态",
-     "summary": "首段指向综合型EDA龙头华大九天，第二段对应EDA+晶圆级电性测试的广立微，第三段对应提供软件生态定制服务的芯原股份，概伦电子同属EDA受益链。",
-     "is_related": true,
-     "n_companies": 4,
-     "news_uid": "https://api3.cls.cn/share/article/2570336?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2360,6 +2677,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 16.1,
+   "combo_score": 18.4,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分20<90",
+    "量比0.90<1.2",
+    "资讯分16.1<20",
+    "综合分18.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2409,6 +2735,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 1.5,
+   "combo_score": 13.8,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分22<90",
+    "量比0.82<1.2",
+    "资讯分1.5<20",
+    "综合分13.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2458,6 +2793,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 1.5,
+   "combo_score": 12.6,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分20<90",
+    "量比0.71<1.2",
+    "资讯分1.5<20",
+    "综合分12.6<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2506,6 +2850,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 10.0,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分10<90",
+    "量比0.75<1.2",
+    "资讯分10.1<20",
+    "综合分10<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -2564,6 +2917,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 38.0,
+   "combo_score": 75.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2578,64 +2933,6 @@
      "is_related": true,
      "n_companies": 1,
      "news_uid": "https://api3.cls.cn/share/article/2569863?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300991",
-   "name": "创益通",
-   "ts_code": "300991.SZ",
-   "industry": "元器件",
-   "excludes": [
-    "总市值38亿<80亿"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.23",
-    "阳线收涨",
-    "二波启动(前波82%/回撤-18%/缩量0.74)",
-    "5日强于基准8.2%",
-    "20日强于基准30.9%"
-   ],
-   "tech_score": 93,
-   "pattern": "二波启动",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 26.15,
-   "pct_chg": 4.68,
-   "total_mv": 37.7,
-   "turnover": 9.62,
-   "vol_ratio": 1.23,
-   "shrink": 0.74,
-   "ma5": 25.7,
-   "ma10": 26.15,
-   "ma20": 24.97,
-   "ret5": 2.59,
-   "ret20": 32.94,
-   "rel5": 8.18,
-   "rel20": 30.94,
-   "prior_gain60": 81.6,
-   "drawdown60": -17.7,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 25.8,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-23 21:26:27",
-     "column": "电报解读",
-     "title": "【电报解读】无锡首个华为昇腾950DT算力集群上线！机构称昇腾超节点部署与模型迁移有望带动服务器集成、软件适配及液冷散热需求，这家公司间接向华为提供精密连接器产品",
-     "url": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "原文称间接向华为提供精密连接器产品，对应其连接器业务",
-     "summary": "主角为创益通(300991)，因原文“间接向华为提供精密连接器产品”与其连接器业务对应；网宿科技为另一家与华为鲲鹏互测认证的相关标的。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2680,6 +2977,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 16.7,
+   "combo_score": 66.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2694,6 +2993,66 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2569629?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300991",
+   "name": "创益通",
+   "ts_code": "300991.SZ",
+   "industry": "元器件",
+   "excludes": [
+    "总市值38亿<80亿"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.23",
+    "阳线收涨",
+    "二波启动(前波82%/回撤-18%/缩量0.74)",
+    "5日强于基准8.2%",
+    "20日强于基准30.9%"
+   ],
+   "tech_score": 93,
+   "pattern": "二波启动",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 26.15,
+   "pct_chg": 4.68,
+   "total_mv": 37.7,
+   "turnover": 9.62,
+   "vol_ratio": 1.23,
+   "shrink": 0.74,
+   "ma5": 25.7,
+   "ma10": 26.15,
+   "ma20": 24.97,
+   "ret5": 2.59,
+   "ret20": 32.94,
+   "rel5": 8.18,
+   "rel20": 30.94,
+   "prior_gain60": 81.6,
+   "drawdown60": -17.7,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 25.8,
+   "combo_score": 66.1,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-23 21:26:27",
+     "column": "电报解读",
+     "title": "【电报解读】无锡首个华为昇腾950DT算力集群上线！机构称昇腾超节点部署与模型迁移有望带动服务器集成、软件适配及液冷散热需求，这家公司间接向华为提供精密连接器产品",
+     "url": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "原文称间接向华为提供精密连接器产品，对应其连接器业务",
+     "summary": "主角为创益通(300991)，因原文“间接向华为提供精密连接器产品”与其连接器业务对应；网宿科技为另一家与华为鲲鹏互测认证的相关标的。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2570782?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2738,6 +3097,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.3,
+   "combo_score": 65.3,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2795,6 +3156,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 25.8,
+   "combo_score": 52.3,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2852,6 +3215,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 24.0,
+   "combo_score": 50.4,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2908,6 +3273,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 45.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2935,60 +3302,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2570422?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "301717",
-   "name": "超纯应材",
-   "ts_code": "301717.SZ",
-   "industry": "",
-   "excludes": [
-    "当日涨幅8.3%>7%，不追高"
-   ],
-   "reasons": [
-    "站上MA5",
-    "量比2.53放大",
-    "阳线收涨",
-    "5日强于基准5.1%",
-    "20日强于基准11.0%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": false,
-   "ma20_up": false,
-   "close": 249.7,
-   "pct_chg": 8.33,
-   "total_mv": 254.3,
-   "turnover": 31.45,
-   "vol_ratio": 2.53,
-   "shrink": 0.84,
-   "ma5": 243.61,
-   "ma10": 251.0,
-   "ma20": 263.92,
-   "ret5": -0.51,
-   "ret20": 12.98,
-   "rel5": 5.08,
-   "rel20": 10.97,
-   "prior_gain60": 81.7,
-   "drawdown60": -35.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 24.3,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-23 19:18:15",
-     "column": "机构龙虎榜解读",
-     "title": "【机构龙虎榜解读】光刻机+半导体，系我国极少数先进制程半导体刻蚀设备核心零部件供应商，深度绑定中微公司、北方华创两大设备龙头企业，成功开发出应用于光刻、薄膜沉积的产品，机构大额净买入这家公司",
-     "url": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "刻蚀设备核心零部件供应商，绑定中微、北方华创，契合首条线索",
-     "summary": "首条光刻机+半导体零部件线索对应超纯应材(301717)，第二条量子科技+昇腾AI线索对应神州信息(000555)，均为财联社标注关联标的。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -3031,6 +3344,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.9,
+   "combo_score": 41.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -3049,54 +3364,58 @@
    ]
   },
   {
-   "code": "688138",
-   "name": "清溢光电",
-   "ts_code": "688138.SH",
-   "industry": "半导体",
+   "code": "301717",
+   "name": "超纯应材",
+   "ts_code": "301717.SZ",
+   "industry": "",
    "excludes": [
-    "总市值77亿<80亿"
+    "当日涨幅8.3%>7%，不追高"
    ],
    "reasons": [
-    "量比1.12",
-    "5日强于基准0.8%",
-    "20日强于基准10.1%"
+    "站上MA5",
+    "量比2.53放大",
+    "阳线收涨",
+    "5日强于基准5.1%",
+    "20日强于基准11.0%"
    ],
-   "tech_score": 28,
+   "tech_score": 50,
    "pattern": "无",
    "above_ma20": false,
    "ma20_up": false,
-   "close": 24.33,
-   "pct_chg": -1.54,
-   "total_mv": 76.6,
-   "turnover": 1.77,
-   "vol_ratio": 1.12,
-   "shrink": 0.66,
-   "ma5": 25.14,
-   "ma10": 25.46,
-   "ma20": 25.99,
-   "ret5": -4.77,
-   "ret20": 12.12,
-   "rel5": 0.82,
-   "rel20": 10.12,
-   "prior_gain60": 97.0,
-   "drawdown60": -43.0,
+   "close": 249.7,
+   "pct_chg": 8.33,
+   "total_mv": 254.3,
+   "turnover": 31.45,
+   "vol_ratio": 2.53,
+   "shrink": 0.84,
+   "ma5": 243.61,
+   "ma10": 251.0,
+   "ma20": 263.92,
+   "ret5": -0.51,
+   "ret20": 12.98,
+   "rel5": 5.08,
+   "rel20": 10.97,
+   "prior_gain60": 81.7,
+   "drawdown60": -35.6,
    "is_limit_up": false,
    "is_yizi": false,
-   "news_score": 36.0,
+   "news_score": 24.3,
+   "combo_score": 39.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
-     "time": "2026-12-23 12:52:35",
-     "column": "机构调研",
-     "title": "【机构调研】这家公司半导体掩膜版业务覆盖国内主流晶圆厂和封测厂，55nmBinary掩膜版量产",
-     "url": "https://api3.cls.cn/share/article/2569997?os=web&sv=7.7.5&app=",
+     "time": "2026-12-23 19:18:15",
+     "column": "机构龙虎榜解读",
+     "title": "【机构龙虎榜解读】光刻机+半导体，系我国极少数先进制程半导体刻蚀设备核心零部件供应商，深度绑定中微公司、北方华创两大设备龙头企业，成功开发出应用于光刻、薄膜沉积的产品，机构大额净买入这家公司",
+     "url": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app=",
      "confidence": "高",
      "role": "主角",
-     "reason": "原文称半导体掩膜版覆盖主流晶圆厂和封测厂，高端掩膜版基地一期投产、55nm Binary量产，与公司业务对应。",
-     "summary": "文中主角为清溢光电(688138)：半导体掩膜版业务覆盖国内主流晶圆厂和封测厂，高端半导体掩膜版基地一期投产，55nm Binary掩膜版已量产。",
+     "reason": "刻蚀设备核心零部件供应商，绑定中微、北方华创，契合首条线索",
+     "summary": "首条光刻机+半导体零部件线索对应超纯应材(301717)，第二条量子科技+昇腾AI线索对应神州信息(000555)，均为财联社标注关联标的。",
      "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2569997?os=web&sv=7.7.5&app="
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2570682?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -3138,6 +3457,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.0,
+   "combo_score": 34.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -3191,6 +3512,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.8,
+   "combo_score": 31.9,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -3205,6 +3528,60 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2570842?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688138",
+   "name": "清溢光电",
+   "ts_code": "688138.SH",
+   "industry": "半导体",
+   "excludes": [
+    "总市值77亿<80亿"
+   ],
+   "reasons": [
+    "量比1.12",
+    "5日强于基准0.8%",
+    "20日强于基准10.1%"
+   ],
+   "tech_score": 28,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": false,
+   "close": 24.33,
+   "pct_chg": -1.54,
+   "total_mv": 76.6,
+   "turnover": 1.77,
+   "vol_ratio": 1.12,
+   "shrink": 0.66,
+   "ma5": 25.14,
+   "ma10": 25.46,
+   "ma20": 25.99,
+   "ret5": -4.77,
+   "ret20": 12.12,
+   "rel5": 0.82,
+   "rel20": 10.12,
+   "prior_gain60": 97.0,
+   "drawdown60": -43.0,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 36.0,
+   "combo_score": 31.2,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-23 12:52:35",
+     "column": "机构调研",
+     "title": "【机构调研】这家公司半导体掩膜版业务覆盖国内主流晶圆厂和封测厂，55nmBinary掩膜版量产",
+     "url": "https://api3.cls.cn/share/article/2569997?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "原文称半导体掩膜版覆盖主流晶圆厂和封测厂，高端掩膜版基地一期投产、55nm Binary量产，与公司业务对应。",
+     "summary": "文中主角为清溢光电(688138)：半导体掩膜版业务覆盖国内主流晶圆厂和封测厂，高端半导体掩膜版基地一期投产，55nm Binary掩膜版已量产。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2569997?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -3243,6 +3620,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 21.3,
+   "combo_score": 25.3,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {

@@ -17,7 +17,9 @@
 
 规则说明：
   - 硬门槛：非北交所 / 非ST / 总市值≥80亿 / 当日涨停或一字板→跳过 / 当日涨幅>7%不追
-  - 共振：技术分≥60 且 站上MA20、MA20走平或向上，且形态为「放量突破」或「二波启动」
+  - 共振（2026-12-27 收紧）：站上MA20 且 MA20走平/向上，形态为「放量突破」或「二波启动」，
+    且 技术分≥90、量比≥1.2、资讯分≥20、综合分(资讯×0.4+技术×0.6)≥60；
+    另加大盘风控：创业板指收盘<MA20 且 MA20向下时暂停共振
   - 纯记录不下单；T+1 开盘后的实际表现由 --stats 统计
   - 默认把「共振」档写入 Web 选股跟踪池（stock_pick.strategy_id='resonance'），
     写入后调用 pick_web/sync_db.py 同步服务器副本，选股页即可看到
@@ -74,7 +76,12 @@ COLUMN_WEIGHTS = {
 # 技术门槛参数
 MIN_TOTAL_MV = 80.0          # 总市值下限（亿元）
 MAX_CHASE_PCT = 7.0          # 当日涨幅超过此值视为追高
-TECH_SCORE_MIN = 60          # 共振需要的最低技术分
+
+# 共振门槛（2026-12-27 收紧：按 12-18~12-25 实盘信号复盘，缩量/低分/低质资讯是主要亏损源）
+TECH_SCORE_MIN = 90          # 最低技术分（原 60）
+VOL_RATIO_MIN = 1.2          # 量能确认：量比必须 >= 1.2（缩量"二波启动"不算）
+NEWS_SCORE_MIN = 20          # 资讯质量：资讯分 >= 20（主角级或高权重栏目高置信度）
+COMBO_SCORE_MIN = 60         # 综合分（资讯×0.4 + 技术×0.6）下限
 
 # 说明：用户偏好 双创 优先，这里只用于基准指数选择，不直接加减分
 BM_GEM = "399006.SZ"         # 创业板指
@@ -310,6 +317,20 @@ class MarketData:
         r20 = closes.iloc[-1] / closes.iloc[-21] - 1 if len(df) >= 21 else 0.0
         return float(r5), float(r20)
 
+    def market_regime(self) -> tuple[bool, str]:
+        """大盘风控：创业板指收盘 < MA20 且 MA20 拐头向下 → 趋势破坏，暂停共振。"""
+        df = self.index_df(BM_GEM)
+        if df is None or len(df) < 26 or str(df.iloc[-1]["trade_date"]) != self.date:
+            return True, ""
+        closes = df["close"].astype(float)
+        ma20 = closes.rolling(20).mean()
+        c = float(closes.iloc[-1])
+        m = float(ma20.iloc[-1])
+        m_prev5 = float(ma20.iloc[-6])
+        if c < m and m < m_prev5:
+            return False, "创业板指%.0f<MA20 %.0f且MA20向下，大盘趋势破坏" % (c, m)
+        return True, ""
+
 
 def evaluate_tech(code: str, name: str, date: str, md: MarketData) -> dict:
     """硬门槛 + 技术评分。返回 dict（含排除原因 / 技术分 / 形态 / 关键指标）。"""
@@ -541,21 +562,43 @@ def build_pool(date: str, no_ai: bool = False, no_pool: bool = False,
         item["events"].append(ev)
 
     md = MarketData(date)
+    mkt_ok, mkt_note = md.market_regime()
+    if not mkt_ok:
+        _log("[风控] %s" % mkt_note)
     results = []
     for code, item in sorted(by_code.items()):
         events_c = item["events"]
         news_score = calc_news_score(events_c)
         tech = evaluate_tech(code, item["name"], date, md)
+        tscore = tech.get("tech_score") or 0
+        combo = round(news_score * 0.4 + tscore * 0.6, 1)
+        gates: list[str] = []
         bucket = "仅资讯观察"
         if tech["excludes"]:
             bucket = "放弃"
-        elif (tech["tech_score"] >= TECH_SCORE_MIN and tech["above_ma20"] and tech["ma20_up"]
-              and tech["pattern"] in ("放量突破", "二波启动")):
-            bucket = "共振"
+        else:
+            if not (tech["above_ma20"] and tech["ma20_up"]):
+                gates.append("均线趋势未确认")
+            if tech["pattern"] not in ("放量突破", "二波启动"):
+                gates.append("形态未确认(%s)" % (tech["pattern"] or "无"))
+            if tscore < TECH_SCORE_MIN:
+                gates.append("技术分%d<%d" % (tscore, TECH_SCORE_MIN))
+            if (tech.get("vol_ratio") or 0) < VOL_RATIO_MIN:
+                gates.append("量比%.2f<%g" % (tech.get("vol_ratio") or 0, VOL_RATIO_MIN))
+            if news_score < NEWS_SCORE_MIN:
+                gates.append("资讯分%g<%d" % (news_score, NEWS_SCORE_MIN))
+            if combo < COMBO_SCORE_MIN:
+                gates.append("综合分%g<%d" % (combo, COMBO_SCORE_MIN))
+            if not mkt_ok:
+                gates.append(mkt_note)
+            if not gates:
+                bucket = "共振"
         rec = dict(tech)
         rec.update({
             "name": tech.get("name") or item["name"],
             "news_score": news_score,
+            "combo_score": combo,
+            "gates": gates,
             "bucket": bucket,
             "events": events_c,
         })
@@ -563,12 +606,13 @@ def build_pool(date: str, no_ai: bool = False, no_pool: bool = False,
 
     order = {"共振": 0, "仅资讯观察": 1, "放弃": 2}
     results.sort(key=lambda r: (order.get(r["bucket"], 9),
-                                -(r.get("tech_score") or 0) - (r.get("news_score") or 0)))
+                                -(r.get("combo_score") or 0)))
     pool = {
         "date": date,
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "events_count": len(events),
         "signals_count": len(signals),
+        "market_note": mkt_note or "正常",
         "items": results,
     }
     save_outputs(pool)
@@ -610,6 +654,10 @@ def save_outputs(pool: dict) -> None:
         pool.get("generated_at", ""), pool.get("events_count", 0),
         pool.get("signals_count", 0), len(pool.get("items", []))))
     lines.append("")
+    lines.append("大盘风控：%s ｜ 共振门槛：技术分≥%d、量比≥%g、资讯分≥%d、综合分≥%d" % (
+        pool.get("market_note") or "正常", TECH_SCORE_MIN, VOL_RATIO_MIN,
+        NEWS_SCORE_MIN, COMBO_SCORE_MIN))
+    lines.append("")
     lines.append("（仅纸上记录观察，不下单；次日不追高，回踩5日线/开盘观察）")
     lines.append("")
 
@@ -622,20 +670,23 @@ def save_outputs(pool: dict) -> None:
             lines.append("无")
             lines.append("")
             continue
-        lines.append("| 代码 | 名称 | 资讯分 | 技术分 | 形态 | 收盘 | 涨幅 | 量比 | 市值(亿) |")
-        lines.append("|---|---|---|---|---|---|---|---|---|")
+        lines.append("| 代码 | 名称 | 资讯分 | 技术分 | 综合分 | 形态 | 收盘 | 涨幅 | 量比 | 市值(亿) |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|")
         for it in items:
-            lines.append("| %s | %s | %s | %s | %s | %s | %s%% | %s | %s |" % (
+            lines.append("| %s | %s | %s | %s | %s | %s | %s | %s%% | %s | %s |" % (
                 it["code"], it.get("name") or "", it.get("news_score", ""),
-                it.get("tech_score", ""), it.get("pattern") or "",
+                it.get("tech_score", ""), it.get("combo_score", ""), it.get("pattern") or "",
                 it.get("close", ""), it.get("pct_chg", ""),
                 it.get("vol_ratio", ""), it.get("total_mv", "")))
         lines.append("")
         for it in items:
-            lines.append("**[%s %s] 资讯%s / 技术%s**" % (
-                it["code"], it.get("name") or "", it.get("news_score"), it.get("tech_score")))
+            lines.append("**[%s %s] 资讯%s / 技术%s / 综合%s**" % (
+                it["code"], it.get("name") or "", it.get("news_score"),
+                it.get("tech_score"), it.get("combo_score", "")))
             if it.get("excludes"):
                 lines.append("- 剔除原因：%s" % "；".join(it["excludes"]))
+            if it.get("gates"):
+                lines.append("- 未达共振门槛：%s" % "；".join(it["gates"]))
             if it.get("reasons"):
                 lines.append("- 技术：%s" % "；".join(it["reasons"]))
             for ev in it.get("events", []):

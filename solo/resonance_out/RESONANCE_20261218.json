@@ -1,8 +1,9 @@
 {
  "date": "20261218",
- "generated_at": "2026-12-19 11:07:21",
+ "generated_at": "2026-12-27 12:16:14",
  "events_count": 16,
  "signals_count": 42,
+ "market_note": "正常",
  "items": [
   {
    "code": "000818",
@@ -43,6 +44,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 30.0,
+   "combo_score": 72.0,
+   "gates": [],
    "bucket": "共振",
    "events": [
     {
@@ -99,7 +102,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.5,
-   "bucket": "共振",
+   "combo_score": 66.2,
+   "gates": [
+    "资讯分15.5<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-18 09:56:19",
@@ -113,164 +120,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2565635?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300017",
-   "name": "网宿科技",
-   "ts_code": "300017.SZ",
-   "industry": "软件服务",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "5日强于基准1.7%",
-    "20日强于基准25.5%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 17.54,
-   "pct_chg": -1.35,
-   "total_mv": 437.7,
-   "turnover": 2.91,
-   "vol_ratio": 0.6,
-   "shrink": 0.97,
-   "ma5": 17.18,
-   "ma10": 17.27,
-   "ma20": 16.38,
-   "ret5": 2.63,
-   "ret20": 31.19,
-   "rel5": 1.71,
-   "rel20": 25.48,
-   "prior_gain60": 47.4,
-   "drawdown60": -6.2,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 38.0,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-18 11:27:11",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】AI应用拉动CDN需求高速增长，提升网络安全防护与采购需求，这家公司布局3000全球接入点、具备跨区域提供交付能力",
-     "url": "https://api3.cls.cn/share/article/2565740?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "布局3000全球接入点，提供CDN与边缘AI服务",
-     "summary": "文中主角为网宿科技（300017），其CDN全球接入点规模、边缘AI执行引擎及网关、绿色Token工厂合作均与公司业务对应。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2565740?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "301529",
-   "name": "福赛科技",
-   "ts_code": "301529.SZ",
-   "industry": "汽车配件",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "量比1.07",
-    "二波观察(前波88%/回撤-11%/缩量0.87)",
-    "20日强于基准38.7%"
-   ],
-   "tech_score": 50,
-   "pattern": "二波观察",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 186.3,
-   "pct_chg": -8.46,
-   "total_mv": 220.6,
-   "turnover": 7.04,
-   "vol_ratio": 1.07,
-   "shrink": 0.87,
-   "ma5": 196.63,
-   "ma10": 187.77,
-   "ma20": 177.48,
-   "ret5": 0.07,
-   "ret20": 44.42,
-   "rel5": -0.86,
-   "rel20": 38.71,
-   "prior_gain60": 87.5,
-   "drawdown60": -11.3,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 38.0,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-18 13:12:27",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】这家公司汽车主业全球开花，机器人第二曲线渐入兑现期",
-     "url": "https://api3.cls.cn/share/article/2565731?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "机器人零部件已送样并有正式订单、少量收入，与原文第二曲线吻合",
-     "summary": "文中主角为福赛科技(301529)。其汽车主业客户以全球一级供应商为主、终端配套北美大客户，机器人零部件已完成研发送样并获正式订单实现少量收入，对应原文线索。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2565731?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688313",
-   "name": "仕佳光子",
-   "ts_code": "688313.SH",
-   "industry": "通信设备",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "5日强于基准8.1%",
-    "20日强于基准19.6%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 94.0,
-   "pct_chg": -2.28,
-   "total_mv": 424.9,
-   "turnover": 4.16,
-   "vol_ratio": 0.8,
-   "shrink": 0.96,
-   "ma5": 92.79,
-   "ma10": 90.86,
-   "ma20": 89.55,
-   "ret5": 9.0,
-   "ret20": 25.33,
-   "rel5": 8.07,
-   "rel20": 19.63,
-   "prior_gain60": 150.9,
-   "drawdown60": -47.1,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 36.0,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-18 12:48:22",
-     "column": "机构调研",
-     "title": "【机构调研】这家有源+无源双平台IDM稀缺企业数通市场营收占比已超八成",
-     "url": "https://api3.cls.cn/share/article/2565821?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "有源+无源双平台IDM，光互联产品布局与原文吻合",
-     "summary": "财联社标注关联标的为仕佳光子，公司具备有源+无源双平台IDM能力，全面布局光互联产品，数通市场营收占比超八成，与原文线索一致。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2565821?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -312,6 +161,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.4,
+   "combo_score": 47.0,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分70<90",
+    "量比1.12<1.2",
+    "资讯分12.4<20",
+    "综合分47<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -367,6 +224,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.4,
+   "combo_score": 46.2,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分70<90",
+    "资讯分10.4<20",
+    "综合分46.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -381,6 +245,125 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2565369?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300017",
+   "name": "网宿科技",
+   "ts_code": "300017.SZ",
+   "industry": "软件服务",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "5日强于基准1.7%",
+    "20日强于基准25.5%"
+   ],
+   "tech_score": 50,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 17.54,
+   "pct_chg": -1.35,
+   "total_mv": 437.7,
+   "turnover": 2.91,
+   "vol_ratio": 0.6,
+   "shrink": 0.97,
+   "ma5": 17.18,
+   "ma10": 17.27,
+   "ma20": 16.38,
+   "ret5": 2.63,
+   "ret20": 31.19,
+   "rel5": 1.71,
+   "rel20": 25.48,
+   "prior_gain60": 47.4,
+   "drawdown60": -6.2,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 38.0,
+   "combo_score": 45.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.60<1.2",
+    "综合分45.2<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-18 11:27:11",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】AI应用拉动CDN需求高速增长，提升网络安全防护与采购需求，这家公司布局3000全球接入点、具备跨区域提供交付能力",
+     "url": "https://api3.cls.cn/share/article/2565740?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "布局3000全球接入点，提供CDN与边缘AI服务",
+     "summary": "文中主角为网宿科技（300017），其CDN全球接入点规模、边缘AI执行引擎及网关、绿色Token工厂合作均与公司业务对应。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2565740?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "301529",
+   "name": "福赛科技",
+   "ts_code": "301529.SZ",
+   "industry": "汽车配件",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "量比1.07",
+    "二波观察(前波88%/回撤-11%/缩量0.87)",
+    "20日强于基准38.7%"
+   ],
+   "tech_score": 50,
+   "pattern": "二波观察",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 186.3,
+   "pct_chg": -8.46,
+   "total_mv": 220.6,
+   "turnover": 7.04,
+   "vol_ratio": 1.07,
+   "shrink": 0.87,
+   "ma5": 196.63,
+   "ma10": 187.77,
+   "ma20": 177.48,
+   "ret5": 0.07,
+   "ret20": 44.42,
+   "rel5": -0.86,
+   "rel20": 38.71,
+   "prior_gain60": 87.5,
+   "drawdown60": -11.3,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 38.0,
+   "combo_score": 45.2,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分50<90",
+    "量比1.07<1.2",
+    "综合分45.2<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-18 13:12:27",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】这家公司汽车主业全球开花，机器人第二曲线渐入兑现期",
+     "url": "https://api3.cls.cn/share/article/2565731?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "机器人零部件已送样并有正式订单、少量收入，与原文第二曲线吻合",
+     "summary": "文中主角为福赛科技(301529)。其汽车主业客户以全球一级供应商为主、终端配套北美大客户，机器人零部件已完成研发送样并获正式订单实现少量收入，对应原文线索。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2565731?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -421,6 +404,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
+   "combo_score": 44.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分65<90",
+    "资讯分14.2<20",
+    "综合分44.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -435,6 +425,66 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2565597?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688313",
+   "name": "仕佳光子",
+   "ts_code": "688313.SH",
+   "industry": "通信设备",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "5日强于基准8.1%",
+    "20日强于基准19.6%"
+   ],
+   "tech_score": 50,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 94.0,
+   "pct_chg": -2.28,
+   "total_mv": 424.9,
+   "turnover": 4.16,
+   "vol_ratio": 0.8,
+   "shrink": 0.96,
+   "ma5": 92.79,
+   "ma10": 90.86,
+   "ma20": 89.55,
+   "ret5": 9.0,
+   "ret20": 25.33,
+   "rel5": 8.07,
+   "rel20": 19.63,
+   "prior_gain60": 150.9,
+   "drawdown60": -47.1,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 36.0,
+   "combo_score": 44.4,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.80<1.2",
+    "综合分44.4<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-18 12:48:22",
+     "column": "机构调研",
+     "title": "【机构调研】这家有源+无源双平台IDM稀缺企业数通市场营收占比已超八成",
+     "url": "https://api3.cls.cn/share/article/2565821?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "有源+无源双平台IDM，光互联产品布局与原文吻合",
+     "summary": "财联社标注关联标的为仕佳光子，公司具备有源+无源双平台IDM能力，全面布局光互联产品，数通市场营收占比超八成，与原文线索一致。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2565821?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -474,6 +524,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.9,
+   "combo_score": 42.2,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分57<90",
+    "量比0.85<1.2",
+    "资讯分19.9<20",
+    "综合分42.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -527,6 +585,12 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 21.8,
+   "combo_score": 40.5,
+   "gates": [
+    "形态未确认(无)",
+    "技术分53<90",
+    "综合分40.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -606,6 +670,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 21.3,
+   "combo_score": 39.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分52<90",
+    "量比1.07<1.2",
+    "综合分39.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -620,72 +691,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2565602?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "002472",
-   "name": "双环传动",
-   "ts_code": "002472.SZ",
-   "industry": "汽车配件",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "5日强于基准12.8%",
-    "20日强于基准33.5%"
-   ],
-   "tech_score": 50,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 47.66,
-   "pct_chg": -3.05,
-   "total_mv": 405.1,
-   "turnover": 5.55,
-   "vol_ratio": 0.82,
-   "shrink": 1.43,
-   "ma5": 47.14,
-   "ma10": 44.15,
-   "ma20": 41.75,
-   "ret5": 12.83,
-   "ret20": 34.44,
-   "rel5": 12.81,
-   "rel20": 33.53,
-   "prior_gain60": 58.6,
-   "drawdown60": -7.0,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 16.8,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-18 08:57:27",
-     "column": "玩转ETF",
-     "title": "【玩转ETF】产业链延续高景气，该领域产品有望密集进入上市销售阶段，机构预计明年或将是产业全球商业化元年",
-     "url": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app=",
-     "confidence": "低",
-     "role": "相关标的",
-     "reason": "RV减速器配套机器人关节，对应零部件放量线索",
-     "summary": "原文未标注关联标的，据“产业链高景气、产品密集上市销售、明年商业化元年”推断主题更可能指人形机器人，上述六家公司仅供低置信度参考。",
-     "is_related": false,
-     "n_companies": 6,
-     "news_uid": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app="
-    },
-    {
-     "time": "2026-12-18 11:17:00",
-     "column": "研选•行业数据",
-     "title": "【研选•行业数据】高盛调研上调2027年人形机器人出货预期，最新整理人形机器人减速器与传感器相关上市公司市占率、产能等（附表）",
-     "url": "https://api3.cls.cn/share/article/2565349?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "相关标的",
-     "reason": "减速器环节，齿轮/RV减速器产能受益",
-     "summary": "本文为人形机器人减速器与传感器产业链合集，非单一公司，关联标的为双环传动、兆威机电、奥比中光、柯力传感。",
-     "is_related": true,
-     "n_companies": 4,
-     "news_uid": "https://api3.cls.cn/share/article/2565349?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -726,6 +731,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 1.3,
+   "combo_score": 39.5,
+   "gates": [
+    "形态未确认(无)",
+    "技术分65<90",
+    "资讯分1.3<20",
+    "综合分39.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -740,6 +752,80 @@
      "is_related": false,
      "n_companies": 6,
      "news_uid": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "002472",
+   "name": "双环传动",
+   "ts_code": "002472.SZ",
+   "industry": "汽车配件",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "5日强于基准12.8%",
+    "20日强于基准33.5%"
+   ],
+   "tech_score": 50,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 47.66,
+   "pct_chg": -3.05,
+   "total_mv": 405.1,
+   "turnover": 5.55,
+   "vol_ratio": 0.82,
+   "shrink": 1.43,
+   "ma5": 47.14,
+   "ma10": 44.15,
+   "ma20": 41.75,
+   "ret5": 12.83,
+   "ret20": 34.44,
+   "rel5": 12.81,
+   "rel20": 33.53,
+   "prior_gain60": 58.6,
+   "drawdown60": -7.0,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 16.8,
+   "combo_score": 36.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.82<1.2",
+    "资讯分16.8<20",
+    "综合分36.7<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-18 08:57:27",
+     "column": "玩转ETF",
+     "title": "【玩转ETF】产业链延续高景气，该领域产品有望密集进入上市销售阶段，机构预计明年或将是产业全球商业化元年",
+     "url": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app=",
+     "confidence": "低",
+     "role": "相关标的",
+     "reason": "RV减速器配套机器人关节，对应零部件放量线索",
+     "summary": "原文未标注关联标的，据“产业链高景气、产品密集上市销售、明年商业化元年”推断主题更可能指人形机器人，上述六家公司仅供低置信度参考。",
+     "is_related": false,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app="
+    },
+    {
+     "time": "2026-12-18 11:17:00",
+     "column": "研选•行业数据",
+     "title": "【研选•行业数据】高盛调研上调2027年人形机器人出货预期，最新整理人形机器人减速器与传感器相关上市公司市占率、产能等（附表）",
+     "url": "https://api3.cls.cn/share/article/2565349?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "相关标的",
+     "reason": "减速器环节，齿轮/RV减速器产能受益",
+     "summary": "本文为人形机器人减速器与传感器产业链合集，非单一公司，关联标的为双环传动、兆威机电、奥比中光、柯力传感。",
+     "is_related": true,
+     "n_companies": 4,
+     "news_uid": "https://api3.cls.cn/share/article/2565349?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -778,6 +864,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.4,
+   "combo_score": 34.8,
+   "gates": [
+    "形态未确认(二波观察)",
+    "技术分51<90",
+    "量比0.88<1.2",
+    "资讯分10.4<20",
+    "综合分34.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -788,58 +882,6 @@
      "confidence": "中",
      "role": "相关标的",
      "reason": "消费电子热点关联标的，连接器",
-     "summary": "本文是五大热点融资净买入数据的合集，涉及电力、机器人、消费电子、网络安全、芯片。原文标注五家关联标的：兆威机电、瑞芯微、五洲新春、华新精科、胜蓝股份；没有单一主角。",
-     "is_related": true,
-     "n_companies": 5,
-     "news_uid": "https://api3.cls.cn/share/article/2565369?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "603667",
-   "name": "五洲新春",
-   "ts_code": "603667.SH",
-   "industry": "机械基件",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "5日强于基准12.0%",
-    "20日强于基准48.5%"
-   ],
-   "tech_score": 45,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 62.17,
-   "pct_chg": -3.33,
-   "total_mv": 238.2,
-   "turnover": 16.09,
-   "vol_ratio": 0.95,
-   "shrink": 1.81,
-   "ma5": 62.74,
-   "ma10": 57.37,
-   "ma20": 53.64,
-   "ret5": 12.04,
-   "ret20": 49.45,
-   "rel5": 12.01,
-   "rel20": 48.53,
-   "prior_gain60": 70.9,
-   "drawdown60": -8.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 10.4,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-18 12:20:26",
-     "column": "研选•两融数据",
-     "title": "【研选•两融数据】电力+机器人+消费电子+网络安全+芯片，五大热点一周以来获融资净买入情况（附表）",
-     "url": "https://api3.cls.cn/share/article/2565369?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "机器人热点关联标的，轴承及丝杠",
      "summary": "本文是五大热点融资净买入数据的合集，涉及电力、机器人、消费电子、网络安全、芯片。原文标注五家关联标的：兆威机电、瑞芯微、五洲新春、华新精科、胜蓝股份；没有单一主角。",
      "is_related": true,
      "n_companies": 5,
@@ -883,6 +925,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 1.3,
+   "combo_score": 32.3,
+   "gates": [
+    "形态未确认(无)",
+    "技术分53<90",
+    "量比1.03<1.2",
+    "资讯分1.3<20",
+    "综合分32.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -893,6 +943,127 @@
      "confidence": "低",
      "role": "相关标的",
      "reason": "布局机器人机电执行器，契合产品密集进入量产销售阶段预期",
+     "summary": "原文未标注关联标的，据“产业链高景气、产品密集上市销售、明年商业化元年”推断主题更可能指人形机器人，上述六家公司仅供低置信度参考。",
+     "is_related": false,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "603667",
+   "name": "五洲新春",
+   "ts_code": "603667.SH",
+   "industry": "机械基件",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "5日强于基准12.0%",
+    "20日强于基准48.5%"
+   ],
+   "tech_score": 45,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 62.17,
+   "pct_chg": -3.33,
+   "total_mv": 238.2,
+   "turnover": 16.09,
+   "vol_ratio": 0.95,
+   "shrink": 1.81,
+   "ma5": 62.74,
+   "ma10": 57.37,
+   "ma20": 53.64,
+   "ret5": 12.04,
+   "ret20": 49.45,
+   "rel5": 12.01,
+   "rel20": 48.53,
+   "prior_gain60": 70.9,
+   "drawdown60": -8.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 10.4,
+   "combo_score": 31.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分45<90",
+    "量比0.95<1.2",
+    "资讯分10.4<20",
+    "综合分31.2<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-18 12:20:26",
+     "column": "研选•两融数据",
+     "title": "【研选•两融数据】电力+机器人+消费电子+网络安全+芯片，五大热点一周以来获融资净买入情况（附表）",
+     "url": "https://api3.cls.cn/share/article/2565369?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "机器人热点关联标的，轴承及丝杠",
+     "summary": "本文是五大热点融资净买入数据的合集，涉及电力、机器人、消费电子、网络安全、芯片。原文标注五家关联标的：兆威机电、瑞芯微、五洲新春、华新精科、胜蓝股份；没有单一主角。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2565369?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "601689",
+   "name": "拓普集团",
+   "ts_code": "601689.SH",
+   "industry": "汽车配件",
+   "excludes": [],
+   "reasons": [
+    "MA20走平/向上",
+    "站上MA10",
+    "量比1.09",
+    "5日强于基准1.5%",
+    "20日强于基准2.5%"
+   ],
+   "tech_score": 43,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": true,
+   "close": 49.75,
+   "pct_chg": -5.38,
+   "total_mv": 864.6,
+   "turnover": 2.65,
+   "vol_ratio": 1.09,
+   "shrink": 0.97,
+   "ma5": 51.28,
+   "ma10": 49.33,
+   "ma20": 50.11,
+   "ret5": 1.49,
+   "ret20": 3.41,
+   "rel5": 1.47,
+   "rel20": 2.5,
+   "prior_gain60": 49.1,
+   "drawdown60": -11.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 1.3,
+   "combo_score": 26.3,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分43<90",
+    "量比1.09<1.2",
+    "资讯分1.3<20",
+    "综合分26.3<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-18 08:57:27",
+     "column": "玩转ETF",
+     "title": "【玩转ETF】产业链延续高景气，该领域产品有望密集进入上市销售阶段，机构预计明年或将是产业全球商业化元年",
+     "url": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app=",
+     "confidence": "低",
+     "role": "相关标的",
+     "reason": "研发机器人直线执行器，符合机构对产业全球商业化元年判断",
      "summary": "原文未标注关联标的，据“产业链高景气、产品密集上市销售、明年商业化元年”推断主题更可能指人形机器人，上述六家公司仅供低置信度参考。",
      "is_related": false,
      "n_companies": 6,
@@ -933,6 +1104,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
+   "combo_score": 26.1,
+   "gates": [
+    "形态未确认(无)",
+    "技术分34<90",
+    "量比0.65<1.2",
+    "资讯分14.2<20",
+    "综合分26.1<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -984,6 +1163,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 25.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分35<90",
+    "量比0.76<1.2",
+    "资讯分11.8<20",
+    "综合分25.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1034,6 +1221,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 16.7,
+   "combo_score": 24.7,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分30<90",
+    "量比0.92<1.2",
+    "资讯分16.7<20",
+    "综合分24.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1084,6 +1280,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.6,
+   "combo_score": 24.2,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分32<90",
+    "量比0.77<1.2",
+    "资讯分12.6<20",
+    "综合分24.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1098,58 +1303,6 @@
      "is_related": true,
      "n_companies": 3,
      "news_uid": "https://api3.cls.cn/share/article/2565509?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "601689",
-   "name": "拓普集团",
-   "ts_code": "601689.SH",
-   "industry": "汽车配件",
-   "excludes": [],
-   "reasons": [
-    "MA20走平/向上",
-    "站上MA10",
-    "量比1.09",
-    "5日强于基准1.5%",
-    "20日强于基准2.5%"
-   ],
-   "tech_score": 43,
-   "pattern": "无",
-   "above_ma20": false,
-   "ma20_up": true,
-   "close": 49.75,
-   "pct_chg": -5.38,
-   "total_mv": 864.6,
-   "turnover": 2.65,
-   "vol_ratio": 1.09,
-   "shrink": 0.97,
-   "ma5": 51.28,
-   "ma10": 49.33,
-   "ma20": 50.11,
-   "ret5": 1.49,
-   "ret20": 3.41,
-   "rel5": 1.47,
-   "rel20": 2.5,
-   "prior_gain60": 49.1,
-   "drawdown60": -11.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 1.3,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-18 08:57:27",
-     "column": "玩转ETF",
-     "title": "【玩转ETF】产业链延续高景气，该领域产品有望密集进入上市销售阶段，机构预计明年或将是产业全球商业化元年",
-     "url": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app=",
-     "confidence": "低",
-     "role": "相关标的",
-     "reason": "研发机器人直线执行器，符合机构对产业全球商业化元年判断",
-     "summary": "原文未标注关联标的，据“产业链高景气、产品密集上市销售、明年商业化元年”推断主题更可能指人形机器人，上述六家公司仅供低置信度参考。",
-     "is_related": false,
-     "n_companies": 6,
-     "news_uid": "https://api3.cls.cn/share/article/2565442?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1186,6 +1339,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 23.6,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(二波观察)",
+    "技术分32<90",
+    "量比0.94<1.2",
+    "资讯分10.9<20",
+    "综合分23.6<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1236,6 +1398,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 2.0,
+   "combo_score": 18.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分30<90",
+    "量比0.86<1.2",
+    "资讯分2<20",
+    "综合分18.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1285,6 +1455,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 16.7,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分20<90",
+    "量比0.79<1.2",
+    "资讯分11.8<20",
+    "综合分16.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1343,6 +1522,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 20.5,
+   "combo_score": 68.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1401,6 +1582,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 15.5,
+   "combo_score": 66.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1458,6 +1641,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 27.3,
+   "combo_score": 55.9,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1472,62 +1657,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2565741?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "301513",
-   "name": "尚水智能",
-   "ts_code": "301513.SZ",
-   "industry": "专用机械",
-   "excludes": [
-    "总市值58亿<80亿"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.04",
-    "5日强于基准14.5%",
-    "20日强于基准17.5%"
-   ],
-   "tech_score": 62,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 58.4,
-   "pct_chg": 1.2,
-   "total_mv": 58.4,
-   "turnover": 30.7,
-   "vol_ratio": 1.04,
-   "shrink": 1.35,
-   "ma5": 56.32,
-   "ma10": 53.78,
-   "ma20": 53.04,
-   "ret5": 15.42,
-   "ret20": 23.21,
-   "rel5": 14.49,
-   "rel20": 17.5,
-   "prior_gain60": 83.4,
-   "drawdown60": -24.9,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 24.0,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-18 11:32:48",
-     "column": "掘金行业龙头",
-     "title": "【掘金行业龙头】固态电池+高端装备，设备交付宁德、珠海冠宇等用于固态电池研发制造，细分锂电设备市占率稳居国内第一，这家公司前端设备已交付产线超500条",
-     "url": "https://api3.cls.cn/share/article/2565766?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "前端锂电制浆设备交付超500条产线，与原文线索一致。",
-     "summary": "财联社标注关联标的为尚水智能(301513)；其锂电前端制浆设备交付宁德等客户，并覆盖固态电池与新材料制备。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2565766?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1571,6 +1700,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 47.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1585,6 +1716,64 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2565914?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "301513",
+   "name": "尚水智能",
+   "ts_code": "301513.SZ",
+   "industry": "专用机械",
+   "excludes": [
+    "总市值58亿<80亿"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.04",
+    "5日强于基准14.5%",
+    "20日强于基准17.5%"
+   ],
+   "tech_score": 62,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 58.4,
+   "pct_chg": 1.2,
+   "total_mv": 58.4,
+   "turnover": 30.7,
+   "vol_ratio": 1.04,
+   "shrink": 1.35,
+   "ma5": 56.32,
+   "ma10": 53.78,
+   "ma20": 53.04,
+   "ret5": 15.42,
+   "ret20": 23.21,
+   "rel5": 14.49,
+   "rel20": 17.5,
+   "prior_gain60": 83.4,
+   "drawdown60": -24.9,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 24.0,
+   "combo_score": 46.8,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-18 11:32:48",
+     "column": "掘金行业龙头",
+     "title": "【掘金行业龙头】固态电池+高端装备，设备交付宁德、珠海冠宇等用于固态电池研发制造，细分锂电设备市占率稳居国内第一，这家公司前端设备已交付产线超500条",
+     "url": "https://api3.cls.cn/share/article/2565766?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "前端锂电制浆设备交付超500条产线，与原文线索一致。",
+     "summary": "财联社标注关联标的为尚水智能(301513)；其锂电前端制浆设备交付宁德等客户，并覆盖固态电池与新材料制备。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2565766?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1627,6 +1816,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 43.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1641,61 +1832,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2565914?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688137",
-   "name": "近岸蛋白",
-   "ts_code": "688137.SH",
-   "industry": "生物制药",
-   "excludes": [
-    "总市值74亿<80亿"
-   ],
-   "reasons": [
-    "站上MA10",
-    "站上MA5",
-    "量比2.05放大",
-    "阳线收涨",
-    "5日强于基准7.4%",
-    "20日强于基准2.7%"
-   ],
-   "tech_score": 55,
-   "pattern": "无",
-   "above_ma20": false,
-   "ma20_up": false,
-   "close": 105.2,
-   "pct_chg": 6.94,
-   "total_mv": 73.6,
-   "turnover": 10.57,
-   "vol_ratio": 2.05,
-   "shrink": 0.64,
-   "ma5": 99.19,
-   "ma10": 99.13,
-   "ma20": 105.5,
-   "ret5": 8.32,
-   "ret20": 8.45,
-   "rel5": 7.39,
-   "rel20": 2.75,
-   "prior_gain60": 84.1,
-   "drawdown60": -37.4,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 15.1,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-18 08:06:01",
-     "column": "九点特供",
-     "title": "【九点特供】Moderna癌症疫苗早期试验数据展现积极前景，随着商业价值的不断提升，产业链上游卖水人有望持续获益；AI推理引爆KVCache容量，SSD承接KV Cache卸载有望成为明年存储技术主线",
-     "url": "https://api3.cls.cn/share/article/2565509?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "疫苗上游原料酶供应商，对应“RNA序列设计算法”线索",
-     "summary": "三条线索中，①对应mRNA疫苗上游的近岸蛋白（并涉及键凯科技），③对应HBM封装材料的华海诚科；②AI SSD联盟在关联标的中无明确存储厂商对应，存疑。",
-     "is_related": true,
-     "n_companies": 3,
-     "news_uid": "https://api3.cls.cn/share/article/2565509?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1738,6 +1874,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 39.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1752,6 +1890,63 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2563555?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688137",
+   "name": "近岸蛋白",
+   "ts_code": "688137.SH",
+   "industry": "生物制药",
+   "excludes": [
+    "总市值74亿<80亿"
+   ],
+   "reasons": [
+    "站上MA10",
+    "站上MA5",
+    "量比2.05放大",
+    "阳线收涨",
+    "5日强于基准7.4%",
+    "20日强于基准2.7%"
+   ],
+   "tech_score": 55,
+   "pattern": "无",
+   "above_ma20": false,
+   "ma20_up": false,
+   "close": 105.2,
+   "pct_chg": 6.94,
+   "total_mv": 73.6,
+   "turnover": 10.57,
+   "vol_ratio": 2.05,
+   "shrink": 0.64,
+   "ma5": 99.19,
+   "ma10": 99.13,
+   "ma20": 105.5,
+   "ret5": 8.32,
+   "ret20": 8.45,
+   "rel5": 7.39,
+   "rel20": 2.75,
+   "prior_gain60": 84.1,
+   "drawdown60": -37.4,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 15.1,
+   "combo_score": 39.0,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-18 08:06:01",
+     "column": "九点特供",
+     "title": "【九点特供】Moderna癌症疫苗早期试验数据展现积极前景，随着商业价值的不断提升，产业链上游卖水人有望持续获益；AI推理引爆KVCache容量，SSD承接KV Cache卸载有望成为明年存储技术主线",
+     "url": "https://api3.cls.cn/share/article/2565509?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "疫苗上游原料酶供应商，对应“RNA序列设计算法”线索",
+     "summary": "三条线索中，①对应mRNA疫苗上游的近岸蛋白（并涉及键凯科技），③对应HBM封装材料的华海诚科；②AI SSD联盟在关联标的中无明确存储厂商对应，存疑。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2565509?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1793,6 +1988,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.9,
+   "combo_score": 38.6,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1807,60 +2004,6 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2563555?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688157",
-   "name": "松井股份",
-   "ts_code": "688157.SH",
-   "industry": "染料涂料",
-   "excludes": [
-    "总市值31亿<80亿"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "5日强于基准5.8%",
-    "20日强于基准13.0%"
-   ],
-   "tech_score": 45,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 16.35,
-   "pct_chg": -4.27,
-   "total_mv": 30.7,
-   "turnover": 2.88,
-   "vol_ratio": 0.94,
-   "shrink": 1.47,
-   "ma5": 16.75,
-   "ma10": 15.92,
-   "ma20": 15.67,
-   "ret5": 6.72,
-   "ret20": 18.74,
-   "rel5": 5.8,
-   "rel20": 13.03,
-   "prior_gain60": 55.2,
-   "drawdown60": -18.5,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 19.9,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-18 07:50:48",
-     "column": "点金互动易",
-     "title": "【点金互动易】机器人+固态电池，核心产品供应亚马逊家用机器人等多款机器人，卡位机器人仿生皮肤材料环节，这家公司全固态电池设备材料已配合多家电池厂完成样机交付与材料测试认证",
-     "url": "https://api3.cls.cn/share/article/2565406?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "仿生皮肤涂料及固态电池设备材料配合电池厂认证，对应线索①",
-     "summary": "两条线索分别对应松井股份（机器人仿生皮肤材料、固态电池材料）与达瑞电子（字节XR结构件、液冷散热）。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2565406?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1902,6 +2045,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.4,
+   "combo_score": 36.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1916,6 +2061,62 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2565369?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688157",
+   "name": "松井股份",
+   "ts_code": "688157.SH",
+   "industry": "染料涂料",
+   "excludes": [
+    "总市值31亿<80亿"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "5日强于基准5.8%",
+    "20日强于基准13.0%"
+   ],
+   "tech_score": 45,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 16.35,
+   "pct_chg": -4.27,
+   "total_mv": 30.7,
+   "turnover": 2.88,
+   "vol_ratio": 0.94,
+   "shrink": 1.47,
+   "ma5": 16.75,
+   "ma10": 15.92,
+   "ma20": 15.67,
+   "ret5": 6.72,
+   "ret20": 18.74,
+   "rel5": 5.8,
+   "rel20": 13.03,
+   "prior_gain60": 55.2,
+   "drawdown60": -18.5,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 19.9,
+   "combo_score": 35.0,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-18 07:50:48",
+     "column": "点金互动易",
+     "title": "【点金互动易】机器人+固态电池，核心产品供应亚马逊家用机器人等多款机器人，卡位机器人仿生皮肤材料环节，这家公司全固态电池设备材料已配合多家电池厂完成样机交付与材料测试认证",
+     "url": "https://api3.cls.cn/share/article/2565406?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "仿生皮肤涂料及固态电池设备材料配合电池厂认证，对应线索①",
+     "summary": "两条线索分别对应松井股份（机器人仿生皮肤材料、固态电池材料）与达瑞电子（字节XR结构件、液冷散热）。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2565406?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1955,6 +2156,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.5,
+   "combo_score": 31.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2007,6 +2210,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 12.6,
+   "combo_score": 26.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2059,6 +2264,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.5,
+   "combo_score": 25.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2111,6 +2318,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 14.2,
+   "combo_score": 20.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {

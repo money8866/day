@@ -1,8 +1,9 @@
 {
  "date": "20261221",
- "generated_at": "2026-12-21 22:46:09",
+ "generated_at": "2026-12-27 12:16:24",
  "events_count": 23,
  "signals_count": 59,
+ "market_note": "正常",
  "items": [
   {
    "code": "002544",
@@ -43,7 +44,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.6,
-   "bucket": "共振",
+   "combo_score": 67.8,
+   "gates": [
+    "资讯分19.6<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-21 08:55:59",
@@ -99,7 +104,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
-   "bucket": "共振",
+   "combo_score": 64.7,
+   "gates": [
+    "资讯分11.7<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-21 21:52:15",
@@ -155,7 +164,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
-   "bucket": "共振",
+   "combo_score": 60.5,
+   "gates": [
+    "资讯分11.8<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-21 07:57:10",
@@ -211,7 +224,11 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.7,
-   "bucket": "共振",
+   "combo_score": 60.5,
+   "gates": [
+    "资讯分11.7<20"
+   ],
+   "bucket": "仅资讯观察",
    "events": [
     {
      "time": "2026-12-21 21:52:15",
@@ -266,6 +283,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.9,
+   "combo_score": 57.8,
+   "gates": [
+    "均线趋势未确认",
+    "技术分83<90",
+    "量比1.06<1.2",
+    "资讯分19.9<20",
+    "综合分57.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -320,6 +345,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 38.0,
+   "combo_score": 51.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.96<1.2",
+    "综合分51.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -334,60 +366,6 @@
      "is_related": true,
      "n_companies": 1,
      "news_uid": "https://api3.cls.cn/share/article/2567339?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688279",
-   "name": "峰岹科技",
-   "ts_code": "688279.SH",
-   "industry": "半导体",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "阳线收涨",
-    "5日强于基准6.5%",
-    "20日强于基准24.5%"
-   ],
-   "tech_score": 60,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 221.79,
-   "pct_chg": 5.11,
-   "total_mv": 255.3,
-   "turnover": 3.52,
-   "vol_ratio": 0.96,
-   "shrink": 0.96,
-   "ma5": 217.05,
-   "ma10": 208.71,
-   "ma20": 189.83,
-   "ret5": 8.39,
-   "ret20": 28.21,
-   "rel5": 6.55,
-   "rel20": 24.48,
-   "prior_gain60": 62.3,
-   "drawdown60": -4.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 30.2,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-21 17:36:54",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】人形机器人灵巧手热管理难度上升，这家公司拥有ME内核、电机控制算法和电机方案能力，向微型热管理与AI服务器领域延伸；另有公司受益3D打印带来的提价，且高纯产品正进行试生产和产能释放",
-     "url": "https://api3.cls.cn/share/article/2567843?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "拥有ME内核与电机控制算法，切入微型热管理与AI服务器",
-     "summary": "①对应峰岹科技，ME内核与电机控制方案延伸至灵巧手微型热管理；②对应金丹科技，乳酸龙头高纯产品试生产受益3D打印提价。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2567843?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -429,6 +407,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 21.3,
+   "combo_score": 49.3,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "量比1.02<1.2",
+    "综合分49.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -443,6 +428,67 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2568119?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688279",
+   "name": "峰岹科技",
+   "ts_code": "688279.SH",
+   "industry": "半导体",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "阳线收涨",
+    "5日强于基准6.5%",
+    "20日强于基准24.5%"
+   ],
+   "tech_score": 60,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 221.79,
+   "pct_chg": 5.11,
+   "total_mv": 255.3,
+   "turnover": 3.52,
+   "vol_ratio": 0.96,
+   "shrink": 0.96,
+   "ma5": 217.05,
+   "ma10": 208.71,
+   "ma20": 189.83,
+   "ret5": 8.39,
+   "ret20": 28.21,
+   "rel5": 6.55,
+   "rel20": 24.48,
+   "prior_gain60": 62.3,
+   "drawdown60": -4.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 30.2,
+   "combo_score": 48.1,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.96<1.2",
+    "综合分48.1<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-21 17:36:54",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】人形机器人灵巧手热管理难度上升，这家公司拥有ME内核、电机控制算法和电机方案能力，向微型热管理与AI服务器领域延伸；另有公司受益3D打印带来的提价，且高纯产品正进行试生产和产能释放",
+     "url": "https://api3.cls.cn/share/article/2567843?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "拥有ME内核与电机控制算法，切入微型热管理与AI服务器",
+     "summary": "①对应峰岹科技，ME内核与电机控制方案延伸至灵巧手微型热管理；②对应金丹科技，乳酸龙头高纯产品试生产受益3D打印提价。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2567843?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -484,6 +530,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.1,
+   "combo_score": 46.8,
+   "gates": [
+    "形态未确认(无)",
+    "技术分68<90",
+    "量比1.08<1.2",
+    "资讯分15.1<20",
+    "综合分46.8<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -538,6 +592,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.9,
+   "combo_score": 44.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.73<1.2",
+    "资讯分19.9<20",
+    "综合分44<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -592,6 +654,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.1,
+   "combo_score": 42.0,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.88<1.2",
+    "资讯分15.1<20",
+    "综合分42<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -646,6 +716,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 40.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分60<90",
+    "量比0.99<1.2",
+    "资讯分11.8<20",
+    "综合分40.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -700,6 +778,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.3,
+   "combo_score": 39.3,
+   "gates": [
+    "形态未确认(无)",
+    "技术分58<90",
+    "量比1.07<1.2",
+    "资讯分11.3<20",
+    "综合分39.3<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -714,56 +800,6 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2567822?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "688798",
-   "name": "艾为电子",
-   "ts_code": "688798.SH",
-   "industry": "半导体",
-   "excludes": [],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10"
-   ],
-   "tech_score": 29,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 61.62,
-   "pct_chg": 1.02,
-   "total_mv": 143.7,
-   "turnover": 3.92,
-   "vol_ratio": 0.59,
-   "shrink": 1.2,
-   "ma5": 62.84,
-   "ma10": 60.99,
-   "ma20": 58.58,
-   "ret5": -2.19,
-   "ret20": 1.27,
-   "rel5": -4.03,
-   "rel20": -2.47,
-   "prior_gain60": 50.4,
-   "drawdown60": -10.3,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 38.0,
-   "bucket": "仅资讯观察",
-   "events": [
-    {
-     "time": "2026-12-21 13:31:14",
-     "column": "风口研报·公司",
-     "title": "【风口研报·公司】苹果Siri团队正研发新一代AI智能体，公司消费电子构成业务基本盘，并通过端侧AI拓宽收入来源，有望同时迎来出货增长与单机配套价值提升",
-     "url": "https://api3.cls.cn/share/article/2567472?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "消费电子构成业务基本盘，符合其模拟芯片主业",
-     "summary": "文章主角为艾为电子(688798)，依托消费电子客户提升单机配套价值，并以端侧AI、汽车及工业应用拓宽收入，打造平台型公司。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2567472?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -803,6 +839,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 34.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.81<1.2",
+    "资讯分11.8<20",
+    "综合分34.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -856,6 +900,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 34.7,
+   "gates": [
+    "形态未确认(无)",
+    "技术分50<90",
+    "量比0.98<1.2",
+    "资讯分11.8<20",
+    "综合分34.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -870,6 +922,63 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2565839?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "688798",
+   "name": "艾为电子",
+   "ts_code": "688798.SH",
+   "industry": "半导体",
+   "excludes": [],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10"
+   ],
+   "tech_score": 29,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 61.62,
+   "pct_chg": 1.02,
+   "total_mv": 143.7,
+   "turnover": 3.92,
+   "vol_ratio": 0.59,
+   "shrink": 1.2,
+   "ma5": 62.84,
+   "ma10": 60.99,
+   "ma20": 58.58,
+   "ret5": -2.19,
+   "ret20": 1.27,
+   "rel5": -4.03,
+   "rel20": -2.47,
+   "prior_gain60": 50.4,
+   "drawdown60": -10.3,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 38.0,
+   "combo_score": 32.6,
+   "gates": [
+    "形态未确认(无)",
+    "技术分29<90",
+    "量比0.59<1.2",
+    "综合分32.6<60"
+   ],
+   "bucket": "仅资讯观察",
+   "events": [
+    {
+     "time": "2026-12-21 13:31:14",
+     "column": "风口研报·公司",
+     "title": "【风口研报·公司】苹果Siri团队正研发新一代AI智能体，公司消费电子构成业务基本盘，并通过端侧AI拓宽收入来源，有望同时迎来出货增长与单机配套价值提升",
+     "url": "https://api3.cls.cn/share/article/2567472?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "消费电子构成业务基本盘，符合其模拟芯片主业",
+     "summary": "文章主角为艾为电子(688798)，依托消费电子客户提升单机配套价值，并以端侧AI、汽车及工业应用拓宽收入，打造平台型公司。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2567472?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -907,6 +1016,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 32.4,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分39<90",
+    "量比0.63<1.2",
+    "综合分32.4<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -971,6 +1088,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.1,
+   "combo_score": 29.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分40<90",
+    "量比0.49<1.2",
+    "资讯分13.1<20",
+    "综合分29.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1022,6 +1147,13 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 27.5,
+   "gates": [
+    "形态未确认(无)",
+    "技术分38<90",
+    "资讯分11.8<20",
+    "综合分27.5<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1072,6 +1204,14 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.6,
+   "combo_score": 24.2,
+   "gates": [
+    "形态未确认(无)",
+    "技术分30<90",
+    "量比0.60<1.2",
+    "资讯分15.6<20",
+    "综合分24.2<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1121,6 +1261,15 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.8,
+   "combo_score": 13.7,
+   "gates": [
+    "均线趋势未确认",
+    "形态未确认(无)",
+    "技术分15<90",
+    "量比0.92<1.2",
+    "资讯分11.8<20",
+    "综合分13.7<60"
+   ],
    "bucket": "仅资讯观察",
    "events": [
     {
@@ -1180,6 +1329,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 36.0,
+   "combo_score": 74.4,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1238,6 +1389,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 21.3,
+   "combo_score": 68.5,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1252,102 +1405,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2567572?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "002212",
-   "name": "天融信",
-   "ts_code": "002212.SZ",
-   "industry": "软件服务",
-   "excludes": [
-    "当日涨停，次日难买入"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.08",
-    "阳线收涨",
-    "5日强于基准15.0%",
-    "20日强于基准49.4%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 7.55,
-   "pct_chg": 10.06,
-   "total_mv": 89.0,
-   "turnover": 12.81,
-   "vol_ratio": 1.08,
-   "shrink": 1.15,
-   "ma5": 6.96,
-   "ma10": 6.82,
-   "ma20": 6.27,
-   "ret5": 14.74,
-   "ret20": 50.1,
-   "rel5": 15.01,
-   "rel20": 49.36,
-   "prior_gain60": 65.9,
-   "drawdown60": -4.2,
-   "is_limit_up": true,
-   "is_yizi": false,
-   "news_score": 51.0,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-21 07:57:10",
-     "column": "九点特供",
-     "title": "【九点特供】英伟达GEAR实验室推出SuperSONIC，机构称大模型有望突破机器人泛化能力瓶颈，加速规模商业化；国家数据局强调培育壮大数据基础设施企业，数据要素流通与基础设施建设迎来加速契机",
-     "url": "https://api3.cls.cn/share/article/2567133?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "相关标的",
-     "reason": "数据安全业务受益数据基础设施培育",
-     "summary": "文中主角为移远通信与电科数字，分别对应机器人大脑方案和数据中心智能化；数据港、每日互动、天融信、瑞芯微为相关标的。",
-     "is_related": true,
-     "n_companies": 6,
-     "news_uid": "https://api3.cls.cn/share/article/2567133?os=web&sv=7.7.5&app="
-    },
-    {
-     "time": "2026-12-21 09:17:11",
-     "column": "盘中宝",
-     "title": "【盘中宝】全球AI产业高速发展，该领域已成为头部厂商战略布局的核心赛道，未来行业市场规模或超300亿，这家企业具备全链路能力",
-     "url": "https://api3.cls.cn/share/article/2567222?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "网络安全头部厂商，具备AI安全全链路能力，对应文中赛道",
-     "summary": "文中主角应为天融信，AI安全赛道头部厂商且具备全链路能力；移远通信为另一家已发布多款AI产品、拥有相关技术的企业。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2567222?os=web&sv=7.7.5&app="
-    },
-    {
-     "time": "2026-12-21 10:28:02",
-     "column": "研选•行业数据",
-     "title": "【研选•行业数据】AI安全不是大模型的“下一个”应用场景，而是第一个已经完成从技术验证到商业验证闭环的企业级场景",
-     "url": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "网络安全平台厂商，对应大模型推理层结构",
-     "summary": "栏目为行业数据综述，未点名单一企业，论述AI安全已成企业级商业闭环，关联标的中绿盟、启明星辰、三六零、天融信、安恒、深信服均属安全平台及安全大模型方向。",
-     "is_related": true,
-     "n_companies": 6,
-     "news_uid": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app="
-    },
-    {
-     "time": "2026-12-21 19:31:44",
-     "column": "机构调研",
-     "title": "【机构调研】这家网安厂商在AI赋能安全上构建全栈产品和服务体系，已推出量子VPN、量子密码服务平台",
-     "url": "https://api3.cls.cn/share/article/2568056?os=web&sv=7.7.5&app=",
-     "confidence": "高",
-     "role": "主角",
-     "reason": "原文称防火墙连续26年市占第一，与天融信防火墙业务对应",
-     "summary": "文中本土网安厂商为天融信（002212），防火墙连续26年市占第一，并已推出量子VPN、量子密码服务平台。",
-     "is_related": true,
-     "n_companies": 1,
-     "news_uid": "https://api3.cls.cn/share/article/2568056?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1392,6 +1449,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 25.8,
+   "combo_score": 66.1,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1406,6 +1465,127 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2567233?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300454",
+   "name": "深信服",
+   "ts_code": "300454.SZ",
+   "industry": "软件服务",
+   "excludes": [
+    "当日涨幅7.1%>7%，不追高"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.90放大",
+    "阳线收涨",
+    "放量突破20日新高",
+    "5日强于基准10.1%",
+    "20日强于基准36.9%"
+   ],
+   "tech_score": 100,
+   "pattern": "放量突破",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 152.95,
+   "pct_chg": 7.06,
+   "total_mv": 660.1,
+   "turnover": 6.19,
+   "vol_ratio": 1.9,
+   "shrink": 0.77,
+   "ma5": 143.79,
+   "ma10": 139.91,
+   "ma20": 130.45,
+   "ret5": 11.94,
+   "ret20": 40.62,
+   "rel5": 10.1,
+   "rel20": 36.89,
+   "prior_gain60": 59.4,
+   "drawdown60": -3.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 10.1,
+   "combo_score": 64.0,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-21 10:28:02",
+     "column": "研选•行业数据",
+     "title": "【研选•行业数据】AI安全不是大模型的“下一个”应用场景，而是第一个已经完成从技术验证到商业验证闭环的企业级场景",
+     "url": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "安全与AI平台兼备，对应账单归平台线索",
+     "summary": "栏目为行业数据综述，未点名单一企业，论述AI安全已成企业级商业闭环，关联标的中绿盟、启明星辰、三六零、天融信、安恒、深信服均属安全平台及安全大模型方向。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300546",
+   "name": "雄帝科技",
+   "ts_code": "300546.SZ",
+   "industry": "IT设备",
+   "excludes": [
+    "总市值32亿<80亿",
+    "当日涨幅7.1%>7%，不追高"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.34",
+    "阳线收涨",
+    "二波启动(前波50%/回撤-7%/缩量0.93)",
+    "5日强于基准5.1%",
+    "20日强于基准24.6%"
+   ],
+   "tech_score": 93,
+   "pattern": "二波启动",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 17.15,
+   "pct_chg": 7.12,
+   "total_mv": 32.2,
+   "turnover": 8.82,
+   "vol_ratio": 1.34,
+   "shrink": 0.93,
+   "ma5": 15.9,
+   "ma10": 16.07,
+   "ma20": 15.31,
+   "ret5": 6.92,
+   "ret20": 28.37,
+   "rel5": 5.08,
+   "rel20": 24.64,
+   "prior_gain60": 49.5,
+   "drawdown60": -6.9,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 16.7,
+   "combo_score": 62.5,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-21 21:33:11",
+     "column": "电报解读",
+     "title": "【电报解读】随着模型竞争向高价值专业任务延伸，该细分领域有望成为继AI Coding之后，高价值企业级Agent商业化的重要突破方向，这家公司在国内首创提供相关完整解决方案",
+     "url": "https://api3.cls.cn/share/article/2568119?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "另一家，其相关产品通过权威机构检测",
+     "summary": "该文解读企业级Agent高价值专业任务方向，主角为东土科技（首创完整解决方案），雄帝科技为另一家产品通过权威检测的公司。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2568119?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1449,6 +1629,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 30.8,
+   "combo_score": 62.1,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1519,6 +1701,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 27.4,
+   "combo_score": 62.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1546,64 +1730,6 @@
      "is_related": true,
      "n_companies": 4,
      "news_uid": "https://api3.cls.cn/share/article/2567822?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300454",
-   "name": "深信服",
-   "ts_code": "300454.SZ",
-   "industry": "软件服务",
-   "excludes": [
-    "当日涨幅7.1%>7%，不追高"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.90放大",
-    "阳线收涨",
-    "放量突破20日新高",
-    "5日强于基准10.1%",
-    "20日强于基准36.9%"
-   ],
-   "tech_score": 100,
-   "pattern": "放量突破",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 152.95,
-   "pct_chg": 7.06,
-   "total_mv": 660.1,
-   "turnover": 6.19,
-   "vol_ratio": 1.9,
-   "shrink": 0.77,
-   "ma5": 143.79,
-   "ma10": 139.91,
-   "ma20": 130.45,
-   "ret5": 11.94,
-   "ret20": 40.62,
-   "rel5": 10.1,
-   "rel20": 36.89,
-   "prior_gain60": 59.4,
-   "drawdown60": -3.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 10.1,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-21 10:28:02",
-     "column": "研选•行业数据",
-     "title": "【研选•行业数据】AI安全不是大模型的“下一个”应用场景，而是第一个已经完成从技术验证到商业验证闭环的企业级场景",
-     "url": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "安全与AI平台兼备，对应账单归平台线索",
-     "summary": "栏目为行业数据综述，未点名单一企业，论述AI安全已成企业级商业闭环，关联标的中绿盟、启明星辰、三六零、天融信、安恒、深信服均属安全平台及安全大模型方向。",
-     "is_related": true,
-     "n_companies": 6,
-     "news_uid": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1648,6 +1774,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.8,
+   "combo_score": 61.9,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1666,61 +1794,100 @@
    ]
   },
   {
-   "code": "300546",
-   "name": "雄帝科技",
-   "ts_code": "300546.SZ",
-   "industry": "IT设备",
+   "code": "002212",
+   "name": "天融信",
+   "ts_code": "002212.SZ",
+   "industry": "软件服务",
    "excludes": [
-    "总市值32亿<80亿",
-    "当日涨幅7.1%>7%，不追高"
+    "当日涨停，次日难买入"
    ],
    "reasons": [
     "站上MA20",
     "MA20走平/向上",
     "站上MA10",
     "站上MA5",
-    "量比1.34",
+    "量比1.08",
     "阳线收涨",
-    "二波启动(前波50%/回撤-7%/缩量0.93)",
-    "5日强于基准5.1%",
-    "20日强于基准24.6%"
+    "5日强于基准15.0%",
+    "20日强于基准49.4%"
    ],
-   "tech_score": 93,
-   "pattern": "二波启动",
+   "tech_score": 68,
+   "pattern": "无",
    "above_ma20": true,
    "ma20_up": true,
-   "close": 17.15,
-   "pct_chg": 7.12,
-   "total_mv": 32.2,
-   "turnover": 8.82,
-   "vol_ratio": 1.34,
-   "shrink": 0.93,
-   "ma5": 15.9,
-   "ma10": 16.07,
-   "ma20": 15.31,
-   "ret5": 6.92,
-   "ret20": 28.37,
-   "rel5": 5.08,
-   "rel20": 24.64,
-   "prior_gain60": 49.5,
-   "drawdown60": -6.9,
-   "is_limit_up": false,
+   "close": 7.55,
+   "pct_chg": 10.06,
+   "total_mv": 89.0,
+   "turnover": 12.81,
+   "vol_ratio": 1.08,
+   "shrink": 1.15,
+   "ma5": 6.96,
+   "ma10": 6.82,
+   "ma20": 6.27,
+   "ret5": 14.74,
+   "ret20": 50.1,
+   "rel5": 15.01,
+   "rel20": 49.36,
+   "prior_gain60": 65.9,
+   "drawdown60": -4.2,
+   "is_limit_up": true,
    "is_yizi": false,
-   "news_score": 16.7,
+   "news_score": 51.0,
+   "combo_score": 61.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
-     "time": "2026-12-21 21:33:11",
-     "column": "电报解读",
-     "title": "【电报解读】随着模型竞争向高价值专业任务延伸，该细分领域有望成为继AI Coding之后，高价值企业级Agent商业化的重要突破方向，这家公司在国内首创提供相关完整解决方案",
-     "url": "https://api3.cls.cn/share/article/2568119?os=web&sv=7.7.5&app=",
-     "confidence": "中",
+     "time": "2026-12-21 07:57:10",
+     "column": "九点特供",
+     "title": "【九点特供】英伟达GEAR实验室推出SuperSONIC，机构称大模型有望突破机器人泛化能力瓶颈，加速规模商业化；国家数据局强调培育壮大数据基础设施企业，数据要素流通与基础设施建设迎来加速契机",
+     "url": "https://api3.cls.cn/share/article/2567133?os=web&sv=7.7.5&app=",
+     "confidence": "高",
      "role": "相关标的",
-     "reason": "另一家，其相关产品通过权威机构检测",
-     "summary": "该文解读企业级Agent高价值专业任务方向，主角为东土科技（首创完整解决方案），雄帝科技为另一家产品通过权威检测的公司。",
+     "reason": "数据安全业务受益数据基础设施培育",
+     "summary": "文中主角为移远通信与电科数字，分别对应机器人大脑方案和数据中心智能化；数据港、每日互动、天融信、瑞芯微为相关标的。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2567133?os=web&sv=7.7.5&app="
+    },
+    {
+     "time": "2026-12-21 09:17:11",
+     "column": "盘中宝",
+     "title": "【盘中宝】全球AI产业高速发展，该领域已成为头部厂商战略布局的核心赛道，未来行业市场规模或超300亿，这家企业具备全链路能力",
+     "url": "https://api3.cls.cn/share/article/2567222?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "网络安全头部厂商，具备AI安全全链路能力，对应文中赛道",
+     "summary": "文中主角应为天融信，AI安全赛道头部厂商且具备全链路能力；移远通信为另一家已发布多款AI产品、拥有相关技术的企业。",
      "is_related": true,
      "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2568119?os=web&sv=7.7.5&app="
+     "news_uid": "https://api3.cls.cn/share/article/2567222?os=web&sv=7.7.5&app="
+    },
+    {
+     "time": "2026-12-21 10:28:02",
+     "column": "研选•行业数据",
+     "title": "【研选•行业数据】AI安全不是大模型的“下一个”应用场景，而是第一个已经完成从技术验证到商业验证闭环的企业级场景",
+     "url": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "网络安全平台厂商，对应大模型推理层结构",
+     "summary": "栏目为行业数据综述，未点名单一企业，论述AI安全已成企业级商业闭环，关联标的中绿盟、启明星辰、三六零、天融信、安恒、深信服均属安全平台及安全大模型方向。",
+     "is_related": true,
+     "n_companies": 6,
+     "news_uid": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app="
+    },
+    {
+     "time": "2026-12-21 19:31:44",
+     "column": "机构调研",
+     "title": "【机构调研】这家网安厂商在AI赋能安全上构建全栈产品和服务体系，已推出量子VPN、量子密码服务平台",
+     "url": "https://api3.cls.cn/share/article/2568056?os=web&sv=7.7.5&app=",
+     "confidence": "高",
+     "role": "主角",
+     "reason": "原文称防火墙连续26年市占第一，与天融信防火墙业务对应",
+     "summary": "文中本土网安厂商为天融信（002212），防火墙连续26年市占第一，并已推出量子VPN、量子密码服务平台。",
+     "is_related": true,
+     "n_companies": 1,
+     "news_uid": "https://api3.cls.cn/share/article/2568056?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -1764,6 +1931,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.5,
+   "combo_score": 60.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1822,6 +1991,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 59.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1880,6 +2051,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 59.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1937,6 +2110,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 11.7,
+   "combo_score": 58.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -1951,63 +2126,6 @@
      "is_related": true,
      "n_companies": 5,
      "news_uid": "https://api3.cls.cn/share/article/2567846?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "300007",
-   "name": "汉威科技",
-   "ts_code": "300007.SZ",
-   "industry": "电器仪表",
-   "excludes": [
-    "当日涨幅8.6%>7%，不追高"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比1.08",
-    "阳线收涨",
-    "5日强于基准7.7%",
-    "20日强于基准12.8%"
-   ],
-   "tech_score": 68,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 42.06,
-   "pct_chg": 8.63,
-   "total_mv": 137.7,
-   "turnover": 13.05,
-   "vol_ratio": 1.08,
-   "shrink": 1.07,
-   "ma5": 40.79,
-   "ma10": 39.83,
-   "ma20": 39.54,
-   "ret5": 9.56,
-   "ret20": 16.51,
-   "rel5": 7.72,
-   "rel20": 12.78,
-   "prior_gain60": 79.3,
-   "drawdown60": -7.4,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 22.4,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-21 11:09:05",
-     "column": "盘中宝",
-     "title": "【盘中宝】机器人成为智能体的关键路径，这类产品产业化按下加速键，这家公司具身智能领域已构建起多维产品矩阵",
-     "url": "https://api3.cls.cn/share/article/2567460?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "具身智能多维产品矩阵，对应其柔性触觉传感器、电子皮肤等布局",
-     "summary": "文中主角应为汉威科技，其在具身智能领域以柔性传感等构建多维产品矩阵；泛亚微透为相关标的。",
-     "is_related": true,
-     "n_companies": 2,
-     "news_uid": "https://api3.cls.cn/share/article/2567460?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2051,6 +2169,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.8,
+   "combo_score": 50.5,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2108,6 +2228,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.6,
+   "combo_score": 50.4,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2118,6 +2240,124 @@
      "confidence": "中",
      "role": "主角",
      "reason": "论文提及国内科研试剂品牌，公司主营科研试剂，受益湿实验需求",
+     "summary": "栏目聚焦Anthropic加码AI4S，论文提及国内科研试剂品牌，指向阿拉丁；AIDD驱动湿实验需求，带动近岸蛋白、百奥赛图、华大智造、贝瑞基因等。",
+     "is_related": true,
+     "n_companies": 5,
+     "news_uid": "https://api3.cls.cn/share/article/2567846?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "300007",
+   "name": "汉威科技",
+   "ts_code": "300007.SZ",
+   "industry": "电器仪表",
+   "excludes": [
+    "当日涨幅8.6%>7%，不追高"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比1.08",
+    "阳线收涨",
+    "5日强于基准7.7%",
+    "20日强于基准12.8%"
+   ],
+   "tech_score": 68,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 42.06,
+   "pct_chg": 8.63,
+   "total_mv": 137.7,
+   "turnover": 13.05,
+   "vol_ratio": 1.08,
+   "shrink": 1.07,
+   "ma5": 40.79,
+   "ma10": 39.83,
+   "ma20": 39.54,
+   "ret5": 9.56,
+   "ret20": 16.51,
+   "rel5": 7.72,
+   "rel20": 12.78,
+   "prior_gain60": 79.3,
+   "drawdown60": -7.4,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 22.4,
+   "combo_score": 49.8,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-21 11:09:05",
+     "column": "盘中宝",
+     "title": "【盘中宝】机器人成为智能体的关键路径，这类产品产业化按下加速键，这家公司具身智能领域已构建起多维产品矩阵",
+     "url": "https://api3.cls.cn/share/article/2567460?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "具身智能多维产品矩阵，对应其柔性触觉传感器、电子皮肤等布局",
+     "summary": "文中主角应为汉威科技，其在具身智能领域以柔性传感等构建多维产品矩阵；泛亚微透为相关标的。",
+     "is_related": true,
+     "n_companies": 2,
+     "news_uid": "https://api3.cls.cn/share/article/2567460?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "000710",
+   "name": "贝瑞基因",
+   "ts_code": "000710.SZ",
+   "industry": "医疗保健",
+   "excludes": [
+    "总市值33亿<80亿"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "量比2.34放大",
+    "阳线收涨",
+    "5日强于基准12.6%",
+    "20日强于基准15.4%"
+   ],
+   "tech_score": 75,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 9.28,
+   "pct_chg": 3.0,
+   "total_mv": 32.8,
+   "turnover": 22.08,
+   "vol_ratio": 2.34,
+   "shrink": 1.54,
+   "ma5": 8.58,
+   "ma10": 8.32,
+   "ma20": 8.13,
+   "ret5": 12.35,
+   "ret20": 16.15,
+   "rel5": 12.62,
+   "rel20": 15.41,
+   "prior_gain60": 70.4,
+   "drawdown60": -24.6,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 11.7,
+   "combo_score": 49.7,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-21 21:52:15",
+     "column": "风口研报·洞察",
+     "title": "【风口研报·洞察】Anthropic加码AI4S布局，技术论文提及国内科研试剂品牌，AIDD有望驱动湿实验相关需求持续释放；跨年行情弱修复，配置转向“新杠铃”",
+     "url": "https://api3.cls.cn/share/article/2567846?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "相关标的",
+     "reason": "基因测序服务商，AI+实验数据闭环的AIDD相关标的",
      "summary": "栏目聚焦Anthropic加码AI4S，论文提及国内科研试剂品牌，指向阿拉丁；AIDD驱动湿实验需求，带动近岸蛋白、百奥赛图、华大智造、贝瑞基因等。",
      "is_related": true,
      "n_companies": 5,
@@ -2165,6 +2405,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 20.2,
+   "combo_score": 48.9,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2179,63 +2421,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2568023?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "000710",
-   "name": "贝瑞基因",
-   "ts_code": "000710.SZ",
-   "industry": "医疗保健",
-   "excludes": [
-    "总市值33亿<80亿"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "量比2.34放大",
-    "阳线收涨",
-    "5日强于基准12.6%",
-    "20日强于基准15.4%"
-   ],
-   "tech_score": 75,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 9.28,
-   "pct_chg": 3.0,
-   "total_mv": 32.8,
-   "turnover": 22.08,
-   "vol_ratio": 2.34,
-   "shrink": 1.54,
-   "ma5": 8.58,
-   "ma10": 8.32,
-   "ma20": 8.13,
-   "ret5": 12.35,
-   "ret20": 16.15,
-   "rel5": 12.62,
-   "rel20": 15.41,
-   "prior_gain60": 70.4,
-   "drawdown60": -24.6,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 11.7,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-21 21:52:15",
-     "column": "风口研报·洞察",
-     "title": "【风口研报·洞察】Anthropic加码AI4S布局，技术论文提及国内科研试剂品牌，AIDD有望驱动湿实验相关需求持续释放；跨年行情弱修复，配置转向“新杠铃”",
-     "url": "https://api3.cls.cn/share/article/2567846?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "相关标的",
-     "reason": "基因测序服务商，AI+实验数据闭环的AIDD相关标的",
-     "summary": "栏目聚焦Anthropic加码AI4S，论文提及国内科研试剂品牌，指向阿拉丁；AIDD驱动湿实验需求，带动近岸蛋白、百奥赛图、华大智造、贝瑞基因等。",
-     "is_related": true,
-     "n_companies": 5,
-     "news_uid": "https://api3.cls.cn/share/article/2567846?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2279,6 +2464,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 15.9,
+   "combo_score": 47.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2293,62 +2480,6 @@
      "is_related": true,
      "n_companies": 2,
      "news_uid": "https://api3.cls.cn/share/article/2568023?os=web&sv=7.7.5&app="
-    }
-   ]
-  },
-  {
-   "code": "301231",
-   "name": "荣信文化",
-   "ts_code": "301231.SZ",
-   "industry": "出版业",
-   "excludes": [
-    "总市值24亿<80亿"
-   ],
-   "reasons": [
-    "站上MA20",
-    "MA20走平/向上",
-    "站上MA10",
-    "站上MA5",
-    "阳线收涨",
-    "5日强于基准14.3%",
-    "20日强于基准3.6%"
-   ],
-   "tech_score": 60,
-   "pattern": "无",
-   "above_ma20": true,
-   "ma20_up": true,
-   "close": 27.97,
-   "pct_chg": 4.44,
-   "total_mv": 23.6,
-   "turnover": 7.51,
-   "vol_ratio": 0.86,
-   "shrink": 1.07,
-   "ma5": 26.55,
-   "ma10": 25.22,
-   "ma20": 25.27,
-   "ret5": 16.11,
-   "ret20": 7.33,
-   "rel5": 14.27,
-   "rel20": 3.6,
-   "prior_gain60": 52.5,
-   "drawdown60": -19.1,
-   "is_limit_up": false,
-   "is_yizi": false,
-   "news_score": 19.5,
-   "bucket": "放弃",
-   "events": [
-    {
-     "time": "2026-12-21 14:49:03",
-     "column": "盘中宝",
-     "title": "【盘中宝】增速超150%，AI技术加持下该行业有望迎来高增长，用户规模或在未来几年实现近10倍增长，这家企业旗下公司与头部知名企业深度合作",
-     "url": "https://api3.cls.cn/share/article/2567645?os=web&sv=7.7.5&app=",
-     "confidence": "中",
-     "role": "主角",
-     "reason": "对应文中'旗下公司业务布局完整、与头部知名企业深度合作'的AI儿童内容主体",
-     "summary": "文章为合集稿，主线公司疑为荣信文化（旗下公司布局完整、与头部企业深度合作），南威软件为'已推出多个产品'的另一企业，德才股份为关联标的；线索有限，置信度中。",
-     "is_related": true,
-     "n_companies": 3,
-     "news_uid": "https://api3.cls.cn/share/article/2567645?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2392,6 +2523,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 11.3,
+   "combo_score": 45.3,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2449,6 +2582,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 44.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2507,6 +2642,8 @@
    "is_limit_up": true,
    "is_yizi": false,
    "news_score": 10.1,
+   "combo_score": 44.8,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2521,6 +2658,64 @@
      "is_related": true,
      "n_companies": 6,
      "news_uid": "https://api3.cls.cn/share/article/2567231?os=web&sv=7.7.5&app="
+    }
+   ]
+  },
+  {
+   "code": "301231",
+   "name": "荣信文化",
+   "ts_code": "301231.SZ",
+   "industry": "出版业",
+   "excludes": [
+    "总市值24亿<80亿"
+   ],
+   "reasons": [
+    "站上MA20",
+    "MA20走平/向上",
+    "站上MA10",
+    "站上MA5",
+    "阳线收涨",
+    "5日强于基准14.3%",
+    "20日强于基准3.6%"
+   ],
+   "tech_score": 60,
+   "pattern": "无",
+   "above_ma20": true,
+   "ma20_up": true,
+   "close": 27.97,
+   "pct_chg": 4.44,
+   "total_mv": 23.6,
+   "turnover": 7.51,
+   "vol_ratio": 0.86,
+   "shrink": 1.07,
+   "ma5": 26.55,
+   "ma10": 25.22,
+   "ma20": 25.27,
+   "ret5": 16.11,
+   "ret20": 7.33,
+   "rel5": 14.27,
+   "rel20": 3.6,
+   "prior_gain60": 52.5,
+   "drawdown60": -19.1,
+   "is_limit_up": false,
+   "is_yizi": false,
+   "news_score": 19.5,
+   "combo_score": 43.8,
+   "gates": [],
+   "bucket": "放弃",
+   "events": [
+    {
+     "time": "2026-12-21 14:49:03",
+     "column": "盘中宝",
+     "title": "【盘中宝】增速超150%，AI技术加持下该行业有望迎来高增长，用户规模或在未来几年实现近10倍增长，这家企业旗下公司与头部知名企业深度合作",
+     "url": "https://api3.cls.cn/share/article/2567645?os=web&sv=7.7.5&app=",
+     "confidence": "中",
+     "role": "主角",
+     "reason": "对应文中'旗下公司业务布局完整、与头部知名企业深度合作'的AI儿童内容主体",
+     "summary": "文章为合集稿，主线公司疑为荣信文化（旗下公司布局完整、与头部企业深度合作），南威软件为'已推出多个产品'的另一企业，德才股份为关联标的；线索有限，置信度中。",
+     "is_related": true,
+     "n_companies": 3,
+     "news_uid": "https://api3.cls.cn/share/article/2567645?os=web&sv=7.7.5&app="
     }
    ]
   },
@@ -2563,6 +2758,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 43.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2619,6 +2816,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 16.7,
+   "combo_score": 42.7,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2675,6 +2874,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.6,
+   "combo_score": 42.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2730,6 +2931,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.6,
+   "combo_score": 40.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2785,6 +2988,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 22.4,
+   "combo_score": 39.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2839,6 +3044,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 17.4,
+   "combo_score": 38.2,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2894,6 +3101,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 19.0,
+   "combo_score": 37.6,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2948,6 +3157,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 15.5,
+   "combo_score": 29.0,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {
@@ -2998,6 +3209,8 @@
    "is_limit_up": false,
    "is_yizi": false,
    "news_score": 13.9,
+   "combo_score": 11.6,
+   "gates": [],
    "bucket": "放弃",
    "events": [
     {

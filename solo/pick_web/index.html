@@ -148,7 +148,7 @@ a.scode:hover,a.name:hover{text-decoration:underline;color:var(--brand)}
       <tbody id="stbody"></tbody>
     </table></div></div>
     <div class="note">胜率主口径为 <b>ret_1d &gt; 0</b>（全量样本可用）；3日/5日胜率随回填推进样本逐步增加，已标注样本数；<b>20日均值</b>需回填满 20 个交易日才有值，覆盖样本最少。达标/止损为跟踪状态统计。未以「最大浮盈」作为胜率口径，避免最大值期望偏差。<br>
-      <b>注意样本不可比</b>：3日/5日胜率只覆盖已回填满对应天数的较早批次，与全量样本不是同一批票，不能直接横向比较「拿得越久越好」。当前全量 1 日胜率 34.0%，而「有 3 日样本」那一批（n=142）自身的 1 日胜率是 56.3%——差异主要来自批次构成，而非持有期长短。</div>
+      <b>注意样本不可比</b>：3日/5日胜率只覆盖已回填满对应天数的较早批次，与全量样本不是同一批票，不能直接横向比较「拿得越久越好」。<span id="note-cmp"></span></div>
   </div>
 
   <div class="foot" id="foot"></div>
@@ -325,6 +325,15 @@ async function loadStat() {
   const days = $('#scope').value;
   const d = await jget('api/stats' + (days ? '?days=' + days : ''));
   const o = d.overall;
+  const cmp = $('#note-cmp');
+  if (cmp) {
+    if (o && o.n && o.batch3_n) {
+      cmp.textContent = '当前全量 1 日胜率 ' + Number(o.w1).toFixed(1) + '%（n=' + o.n + '），而「有 3 日样本」那一批（n=' + o.batch3_n + '）自身的 1 日胜率是 ' +
+        (o.batch3_w1 == null ? '—' : Number(o.batch3_w1).toFixed(1) + '%') + '——差异主要来自批次构成，而非持有期长短。';
+    } else {
+      cmp.textContent = '';
+    }
+  }
   if (!d.rows.length) { $('#stbody').innerHTML = '<tr><td colspan="13" class="empty">暂无跟踪样本</td></tr>'; return; }
 
   const short = d.rows.filter(r => !r.sample_ok);
