@@ -1,0 +1,44 @@
+{
+ "date": "20261229",
+ "sh_close": 3562.5,
+ "breakdown": {
+  "active": true,
+  "key_low": 3578.0,
+  "close": 3562.5,
+  "seg_start": "20261225",
+  "seg_days": 3,
+  "need_pct": 0.44
+ },
+ "history": {
+  "segments": 14,
+  "done_segments": 13,
+  "dur_median": 6,
+  "dur_min": 1,
+  "dur_max": 19,
+  "relief_r5_mean": 2.47,
+  "relief_r5_win": 69.0,
+  "relief_n": 13
+ },
+ "sentiment": {
+  "up": 62.3,
+  "zb": 19.5,
+  "zt": 62,
+  "height": 4
+ },
+ "level1": {
+  "up_gt55": true,
+  "zb_lt25": true,
+  "mainline_strong": false,
+  "l1_pass": true
+ },
+ "level2": {
+  "up_gt60": true,
+  "zb_lt20": true,
+  "zt_gt60": true,
+  "top1_gt80": false,
+  "l2_pass": true
+ },
+ "gate1_clear": false,
+ "gate2_clear": true,
+ "gate3_clear": true
+}
