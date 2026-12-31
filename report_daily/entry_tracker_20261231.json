@@ -1,0 +1,44 @@
+{
+ "date": "20261231",
+ "sh_close": 3610.97,
+ "breakdown": {
+  "active": false,
+  "key_low": 3578.0,
+  "close": 3610.97,
+  "seg_start": null,
+  "seg_days": 0,
+  "need_pct": null
+ },
+ "history": {
+  "segments": 14,
+  "done_segments": 14,
+  "dur_median": 5,
+  "dur_min": 1,
+  "dur_max": 19,
+  "relief_r5_mean": 2.47,
+  "relief_r5_win": 69.0,
+  "relief_n": 13
+ },
+ "sentiment": {
+  "up": 85.3,
+  "zb": 18.6,
+  "zt": 79,
+  "height": 3
+ },
+ "level1": {
+  "up_gt55": true,
+  "zb_lt25": true,
+  "mainline_strong": false,
+  "l1_pass": true
+ },
+ "level2": {
+  "up_gt60": true,
+  "zb_lt20": true,
+  "zt_gt60": true,
+  "top1_gt80": false,
+  "l2_pass": true
+ },
+ "gate1_clear": true,
+ "gate2_clear": true,
+ "gate3_clear": true
+}
