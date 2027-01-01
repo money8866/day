@@ -341,3 +341,9 @@
 - 前日对照 20261230：广度 24.8%、涨停 39、跌停 45、炸板率 31.6%、晋级率 11.3%、全日成交 12576.0 亿、建议仓位 20% → 上一交易日 S4（持续 3 日），当前仍 **S4**，参考仓位 10%（消息明确「仅预警参考、非最终仓位建议」，时点折扣已计入）。
 - 盘后仓位基准不可用（基准日 20261103 距今 58 自然日 > max_age_days 7）→ 未额外收紧。
 - **微信推送成功**：bridge_status session_active=true、token 3.26h（basis=msg）、push_count=0/10、credentials_stale=false、token_near_expiry=false、quota_warning=false → 直推 HTTP 200，无需 acquire_token、无需邮件兜底。
+
+### 2027-01-01 11:30（slot=1130）— 休市日：跳过虚假预警，改推休市提示
+- 脚本照常运行并生成 `realtime_20270101.csv` / `etf_realtime_20270101.csv`，但输出读数与前日对照（20261231）几乎完全一致（广度 87.0%、涨停 79、跌停 11、成交 13184 亿、S4 / 10%），属数据源回退。
+- 核实：`_realtime_snapshot.py` 直接取新浪实时行情，元旦休市时新浪返回 2026-12-31 16:19/16:30 收盘快照；`_daily_push_wechat.is_trading_day('20270101')` 经 tushare trade_cal 确认为 False，下一交易日 20270104。
+- **处理**：未按模板推送虚假盘中预警与仓位参考，改推简洁休市提示（含 12-31 收盘留档、下一交易日 1/4、14:30 决策折扣声明）。bridge_status session_active=true、token 2.98h → 直推 HTTP 200。
+- **经验（重要）**：`_intraday_monitor.py` 无交易日历校验，非交易日会把上一交易日收盘快照误标为当日午盘读数。今后节假日/周末触发本任务时，先用 `is_trading_day()` 或核对新浪返回 date 字段，非交易日只推休市提示，切勿按模板输出读数与仓位。

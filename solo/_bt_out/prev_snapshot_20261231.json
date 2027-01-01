@@ -1,6 +1,6 @@
 {
  "trade_date": "20261231",
- "built_at": "2026-12-31T19:12:26",
+ "built_at": "2027-01-01T19:10:29",
  "v10": {
   "_file": "d:\\mystock\\solo\\cache_backbone_tushare\\market_regime_v10_20261231.txt",
   "state": "S4",
@@ -95,8 +95,8 @@
    "短线赚钱效应": true,
    "主线持续性": true
   },
-  "mainline_text": "食品饮料：连续强态 80 日｜超额20日 7.9%｜超额60日 22.1%｜近20日 4.8%｜量能 0.61倍",
-  "portfolio_risk_pct": 1.42,
+  "mainline_text": "交通运输：连续强态 90 日｜超额20日 8.9%｜超额60日 14.3%｜近20日 6.0%｜量能 1.36倍",
+  "portfolio_risk_pct": 1.29,
   "risk_budget_pct": 1.5
  },
  "state_row": {
